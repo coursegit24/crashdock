@@ -1,0 +1,18 @@
+Subject: Dispute of invoice INV-19054, shipment SHP-30522
+
+To the billing team at Alder Transport,
+
+You billed $375.00. The amount due is $300.00, so $75.00 should be credited.
+
+What we relied on:
+* Detention, Alder Transport transport agreement, section 6.2: The first 2 hours after gate in are free. After that, detention is 75 dollars for each started hour until gate out.
+* Evidence, Alder Transport transport agreement, section 6.4: If records disagree, the gate_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.
+
+Shipment records:
+* gate in, from carrier feed: at 2026-06-19T12:00Z
+* gate out, from gate log: at 2026-06-19T17:40Z
+* gate out, from carrier feed: at 2026-06-19T18:40Z
+
+Please reply with a credit note or the record you rely on.
+
+Thank you
