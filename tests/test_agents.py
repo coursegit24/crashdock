@@ -42,6 +42,18 @@ def test_openai_loop_recovers_from_bad_json():
     assert "not valid JSON" in seen[1]["messages"][-1]["content"]
 
 
+def test_a_busy_provider_is_retried_not_scored_as_a_failure(monkeypatch):
+    waits = []
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    done = {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "x", "type": "function", "function": {"name": "submit_decision", "arguments": json.dumps(DONE)}}]}
+    replies = [httpx.Response(429, headers={"retry-after": "7"}), httpx.Response(503),
+               httpx.Response(200, json={"choices": [{"message": done}]})]
+    client = httpx.Client(base_url="http://model/v1", transport=httpx.MockTransport(lambda _: replies.pop(0)))
+    row = run_case(llm.agent("openai", "m", client), *CASE)
+    assert row["passed"] and row["error"] == "" and waits == [7, 2]
+
+
 def test_mcp_agent_can_take_the_whole_test(monkeypatch, tmp_path):
     pytest.importorskip("mcp")
     from mcp import Client
