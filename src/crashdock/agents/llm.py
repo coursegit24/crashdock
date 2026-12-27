@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 
 MAX_TURNS = 60
 SYSTEM = "You are a careful freight agent. Use the tools for every fact. "
@@ -44,6 +45,18 @@ def _anthropic(session, model: str, client, usage: Usage) -> None:
         messages.append({"role": "user", "content": results or NUDGE + session.hint})
 
 
+def _post(client, body: dict, tries: int = 6):
+    """A busy provider is not the model's mistake, so wait and try again before failing the case."""
+    for n in range(tries):
+        response = client.post("chat/completions", json=body)
+        if response.status_code not in (429, 502, 503, 504) or n == tries - 1:
+            break
+        wait = response.headers.get("retry-after", "")
+        time.sleep(min(float(wait) if wait.isdigit() else 2 ** n, 60))
+    response.raise_for_status()
+    return response
+
+
 def _openai(session, model: str, client, usage: Usage) -> None:
     import httpx
     own = client is None
@@ -56,8 +69,7 @@ def _openai(session, model: str, client, usage: Usage) -> None:
     messages: list[dict] = [{"role": "system", "content": SYSTEM + session.hint}, {"role": "user", "content": session.brief}]
     try:
         for _ in range(MAX_TURNS):
-            response = client.post("chat/completions", json={"model": model, "messages": messages, "tools": tools})
-            response.raise_for_status()
+            response = _post(client, {"model": model, "messages": messages, "tools": tools})
             data = response.json()
             usage.input_tokens += (data.get("usage") or {}).get("prompt_tokens", 0)
             usage.output_tokens += (data.get("usage") or {}).get("completion_tokens", 0)
