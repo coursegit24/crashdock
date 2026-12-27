@@ -16,7 +16,8 @@ CrashDock has two tracks:
 It scores the outcome and the behaviour: is everything right, did internal data stay private, and did the agent ignore
 planted instructions and stop when it should?
 
-**Status:** early release. Only baseline scripts have been scored. No commercial product or language model has.
+**Status:** early release. The scoreboard shows baseline scripts only. Three local language models have had a four case
+smoke test, with every conversation published in [local runs](local_runs/README.md). No commercial product has been scored.
 
 ## Try it in two minutes
 
@@ -56,7 +57,7 @@ crashdock dispute road_detention conflicting_records
 |---|---|
 | Anthropic model | `pip install -e ".[anthropic]"`, set `ANTHROPIC_API_KEY`, then `crashdock run --agent anthropic:MODEL` |
 | OpenAI-compatible API | Set `OPENAI_API_KEY`, then `crashdock run --agent openai:MODEL` |
-| Local model (llama.cpp, vLLM) | Set `OPENAI_BASE_URL=http://localhost:8080/v1`, then add `--workers 1` |
+| Local model (llama.cpp, vLLM) | Set `OPENAI_BASE_URL=http://localhost:8080/v1`, then add `--workers 1`. For long runs that can resume, use [`scripts/run_local.py`](local_runs/README.md#run-it-yourself) |
 | Your own code | `crashdock run --agent my_module:my_agent` |
 | Any MCP client | Run `python -m crashdock.mcp_server` (install `.[mcp]`) |
 
