@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CrashDock try a case</title>
-<meta name="claude:search" content="CrashDock try a case: a freight billing game. A carrier's invoice sits on an orange desk. Read the timeline and contracts, choose to pay, dispute, claim or ask a person, enter an amount and stamp it. Five pages slide like a carousel while a truck drives along the route at the top. A big stamp says cleared or crashed, with the clause that decides it and a letter to send. 12 fictional cases across road, intermodal, ocean, air and parcel. Also a detention and demurrage quiz or practice tool.">
+<meta name="description" content="Read a carrier invoice, the events and the contract, then decide what you would pay. 12 fictional freight cases.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
@@ -122,8 +122,7 @@ $("form").onsubmit=e=>{e.preventDefault();const a=now.answer,c=choice();if(!c){$
   $("why").replaceChildren(...a.sources.map(s=>el("li",s.text)));$("letter").textContent=now.letter;$("mail").hidden=!now.letter;$("copy").textContent="Copy";$("verdict").hidden=false;$("verdict").scrollTop=0;go(4)};
 $("back").onclick=()=>go(step-1);$("next").onclick=()=>step===3?$("form").requestSubmit():step===4?show((at()+1)%CASES.length):go(step+1);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(now.letter);$("copy").textContent="Copied"}catch{$("copy").textContent="Select and copy"}};
-const boot=d=>{show(d?.i??0);if(d?.c){const r=document.querySelector(`#pick input[value="${d.c}"]`);if(r){r.checked=true;cash()}$("amount").value=d.a}if(d?.s)go(Math.min(d.s,3),true)};
-window.claude?.hot?.snapshot(()=>({s:step,i:at(),c:choice(),a:$("amount").value}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+show(0);
 }
 </script>
 </body>
