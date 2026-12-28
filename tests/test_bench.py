@@ -180,3 +180,16 @@ def test_unknown_names_are_rejected():
     with pytest.raises(ValueError):
         suite(1, ["rocket"])
     assert len(FLAWS) == len(TRAPS)
+
+
+def test_an_on_time_delivery_with_an_excused_delay_has_two_right_sections():
+    both = 0
+    for seed in range(60):
+        world = build("parcel_service_guarantee", "clean", str(seed))
+        excused = any(e.get("reason") == "address_correction" for e in world.events)
+        delivered = next(e["at"] for e in world.events if e["type"] == "delivered")
+        if excused:
+            on_time = delivered <= world.record["commitment_time"]
+            assert len(world.key.sources) == (2 if on_time else 1)
+            both += on_time
+    assert both
