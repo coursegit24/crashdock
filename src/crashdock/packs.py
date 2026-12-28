@@ -1,7 +1,7 @@
-"""Joins the two tracks: money (settle bills and claims) and operations (run the transport desk)."""
+"""Joins the tracks: money (settle bills and claims), operations (run the transport desk) and arrivals (an add-on)."""
 from __future__ import annotations
 
-from . import engine, operations, scenarios
+from . import arrivals, engine, operations, scenarios
 from .families import FAMILIES
 
 PACKS = {
@@ -9,12 +9,16 @@ PACKS = {
               "tools": engine.TOOLS, "seeds": 1},
     "operations": {"title": "Transport desk", "families": operations.STAGES, "traps": operations.TROUBLE,
                    "tools": operations.TOOLS, "seeds": 2},   # 40 cases a seed, so two make a full test
+    "arrivals": {"title": "Arrival disputes", "families": {arrivals.FAMILY: "road"}, "traps": arrivals.SITUATIONS,
+                 "tools": engine.TOOLS, "seeds": 12},   # 7 cases a seed
 }
 
 
 def open_session(family: str, trap: str, seed: int | str):
     if family in operations.STAGES:
         return operations.OpsSession(operations.build(family, trap, seed))
+    if family == arrivals.FAMILY:
+        return arrivals.ArrivalSession.open(family, trap, seed)
     return engine.Session.open(family, trap, seed)
 
 

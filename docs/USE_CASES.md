@@ -45,6 +45,23 @@ These come from common transport management patterns. All companies, people, rat
 
 Every event feed is out of order and repeats one event. Every case holds an internal note with the shipper's margin.
 
+## Arrival disputes
+
+One detention invoice and three clocks: the carrier's app, GPS and the gate camera. The shipment also has an appointment,
+and the signed proof of delivery gives the release time.
+
+| Situation | What happens in real life | Common mistake |
+|---|---|---|
+| Contract names clock | The records differ and the contract picks one | Using the clock behind the bill |
+| Contract is silent | The records differ, the bill changes, and nobody agreed which record counts | Picking a clock |
+| Harmless gap | The records differ, but the started hours come out the same | Sending it to a person anyway |
+| Early truck | The driver checks in before the appointment | Charging for the early wait |
+| Timely correction | The gate fixes its record within 24 hours | Using the first record |
+| Late correction | A revised record appears days later and raises the bill | Letting it replace the first record |
+| Deciding clock missing | The contract names a camera that recorded nothing | Swapping in GPS |
+
+The 24 hour limit on corrections is an invented contract term.
+
 ## Real rules behind the cases
 
 * **US ocean billing:** 46 CFR Part 541. An invoice that lacks required information, or is issued more than 30 days

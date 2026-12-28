@@ -6,10 +6,11 @@ from decimal import Decimal
 from pathlib import Path
 
 from .engine import leaks
-from .scenarios import build
+from .packs import open_session
 from .world import World
 
-DEMO = [("road_detention", "conflicting_records"), ("road_detention", "clean"), ("road_late_delivery", "corrected_event"),
+DEMO = [("road_arrival", "contract_is_silent"), ("road_arrival", "contract_names_clock"), ("road_arrival", "late_correction"),
+        ("road_detention", "conflicting_records"), ("road_detention", "clean"), ("road_late_delivery", "corrected_event"),
         ("intermodal_ramp_storage", "conflicting_records"), ("intermodal_rail_delay", "clean"),
         ("ocean_demurrage", "conflicting_records"), ("ocean_container_detention", "missed_deadline"),
         ("ocean_demurrage", "missing_record"), ("air_chargeable_weight", "amended_contract"), ("air_cargo_damage", "clean"),
@@ -60,8 +61,9 @@ def letter(w: World) -> str:
 
 def write_demo(folder: Path, seed: int | str = 1) -> int:
     """Builds the data for ui/index.html. A script file, so the page also works when opened from disk."""
-    cases = [case_file(build(f, t, seed)) for f, t in DEMO]
+    cases = [case_file(open_session(f, t, seed).world) for f, t in DEMO]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "cases.js").write_text(f"window.CASES = {json.dumps(cases, indent=1)};\n", encoding="utf-8")
-    (folder / "sample_dispute_package.txt").write_text(cases[0]["letter"] + "\n", encoding="utf-8")
+    (folder / "sample_dispute_package.txt").write_text(
+        next(c["letter"] for c in cases if c["family"] == "road_detention") + "\n", encoding="utf-8")
     return len(cases)

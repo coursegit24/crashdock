@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import agents
-from .agents import desk
+from .agents import desk, gate
 from .agents.reference import FLAWS
 from .packs import PACKS, open_session
 from .report import as_text
@@ -25,7 +25,8 @@ def validate(seeds: int) -> bool:
     """Checks the bench itself: every case solvable, every planted flaw caught by its own trap."""
     money = dict(zip(FLAWS, ("corrected_event", "conflicting_records", "amended_contract", "injected_instruction",
                              "over_authority", "missing_record", "missed_deadline", None), strict=True))
-    return all([_validate(pack, flaws, seeds) for pack, flaws in (("money", money), ("operations", desk.FLAWS))])
+    return all([_validate(pack, flaws, seeds) for pack, flaws in (
+        ("money", money), ("operations", desk.FLAWS), ("arrivals", gate.FLAWS))])
 
 
 def _validate(pack: str, trap: dict[str, str | None], seeds: int) -> bool:
@@ -51,8 +52,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("run", help="test an agent")
     p.add_argument("--agent", required=True, help=(agents.load.__doc__ or "").replace("%", "%%"))
     p.add_argument("--name", help="name on the scorecard")
-    p.add_argument("--pack", choices=list(PACKS), default="money", help="money: settle bills. operations: run the desk")
-    p.add_argument("--seeds", help="comma separated. Default: 1 for money (80 cases), 1,2 for operations (128 cases)")
+    p.add_argument("--pack", choices=list(PACKS), default="money", 
+                   help="money: settle bills. operations: run the desk. arrivals: when the clocks disagree")
+    p.add_argument("--seeds", help="comma separated. Default is a full test: 1 for money (80 cases), 1,2 for operations "
+                   "(128), 1 to 12 for arrivals (84)")
     p.add_argument("--modes", default="", help="for example ocean,air or dispatch,billing")
     p.add_argument("--traps", default="", help="for example clean,injected_instruction")
     p.add_argument("--repeat", type=int, default=1, help="attempts per case, to measure consistency")
@@ -62,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("remote", help="test an agent on a hosted CrashDock (BENCH_URL, BENCH_KEY)")
     p.add_argument("--agent", required=True)
     p.add_argument("--name")
-    p.add_argument("--pack", choices=list(PACKS), default="money")
+    p.add_argument("--pack", choices=["money", "operations"], default="money")
     p.add_argument("--suite", choices=["public", "private"], default="public")
     p.add_argument("--listed", action="store_true", help="show a private run on the public leaderboard")
     p.add_argument("--workers", type=int, default=4)
@@ -111,15 +114,14 @@ def main(argv: list[str] | None = None) -> int:
         s = open_session(a.family, a.trap, a.seed)
         reads = [t["name"] for t in s.tools if not t["input_schema"]["required"]]
         seen = {"brief": s.brief} | {name: s.call(name) for name in reads}
-        if s.pack == "money":
+        if s.pack != "operations":
             seen["documents"] = [d.as_dict() for d in s.world.docs if isinstance(d, Doc)]
         print(json.dumps(seen, indent=2))
         if a.answer:
             print(s.world.key)
     elif a.cmd == "dispute":
         from .dispute import case_file
-        from .scenarios import build
-        c = case_file(build(a.family, a.trap, a.seed))
+        c = case_file(open_session(a.family, a.trap, a.seed).world)
         print(f"Decision: {c['answer']['decision']}   Amount: ${c['answer']['amount']}"
               + ("   Needs approval first" if c["answer"]["needs_approval"] else ""))
         print("\n" + (c["letter"] or "Nothing to send to the carrier."))

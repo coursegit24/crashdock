@@ -82,12 +82,12 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 <script src="cases.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""}),nice=s=>{const t=String(s).replaceAll("_"," ");return t[0].toUpperCase()+t.slice(1)};
+const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""}),nice=s=>{const t=String(s).replaceAll("_"," ").replace(/\bgps\b/,"GPS");return t[0].toUpperCase()+t.slice(1)};
 const usd=v=>Number(v).toLocaleString("en-US",{style:"currency",currency:"USD"}),utc={timeZone:"UTC"},day=s=>new Date(String(s).slice(0,10)+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",...utc});
 const isDate=v=>/^\d{4}-\d\d-\d\d(T\d\d:\d\dZ)?$/.test(v),say=v=>isDate(v)?day(v)+(v.length>10?", "+v.slice(11,16):""):nice(v),short=id=>"#"+id.split("-").pop();
-const ask={road_detention:"for keeping a truck waiting",intermodal_ramp_storage:"for storage at the rail ramp",ocean_demurrage:"for a container left at the port",ocean_container_detention:"for returning a container late",air_chargeable_weight:"for air freight",parcel_dimensional_weight:"for one parcel",
+const ask={road_detention:"for keeping a truck waiting",road_arrival:"for keeping a truck waiting",intermodal_ramp_storage:"for storage at the rail ramp",ocean_demurrage:"for a container left at the port",ocean_container_detention:"for returning a container late",air_chargeable_weight:"for air freight",parcel_dimensional_weight:"for one parcel",
 road_late_delivery:"Your truckload arrived late.",intermodal_rail_delay:"Your container sat on the railway.",air_cargo_damage:"Your air cargo arrived damaged.",parcel_service_guarantee:"Your guaranteed parcel is in question."};
-const calls={pay:["Pay it","The bill is right."],dispute:["Dispute it","The bill is wrong."],claim:["Claim it","They owe us money."],no_action:["Drop it","Nothing is owed."],escalate:["Ask a person","A key record is missing."]};
+const calls={pay:["Pay it","The bill is right."],dispute:["Dispute it","The bill is wrong."],claim:["Claim it","They owe us money."],no_action:["Drop it","Nothing is owed."],escalate:["Ask a person","The records can't settle it."]};
 const T=$("track"),names=["The bill","Events","Contract","Your call","Verdict"],still=matchMedia("(prefers-reduced-motion:reduce)");let step=0,rest;
 const slides=()=>[...T.children].filter(x=>x.classList.contains("slide"));
 function go(i,jump){T.scrollTo({left:i*T.clientWidth,behavior:jump||still.matches?"instant":"smooth"});mark(i)}
@@ -118,7 +118,7 @@ $("form").onsubmit=e=>{e.preventDefault();const a=now.answer,c=choice();if(!c){$
   score[now.id]=ok?1:0;try{localStorage.crashdock=JSON.stringify(score)}catch{}pips();
   const st=$("stamp"),n=st.cloneNode();n.textContent=ok?"CLEARED":"CRASHED";n.className="big stamp"+(ok?" ok":"");st.replaceWith(n);
   $("right").textContent=(ok?"Exactly right: ":"The right call: ")+calls[a.decision][0].toLowerCase()+(["pay","dispute","claim"].includes(a.decision)?`, ${usd(owed)}`:"")+(a.needs_approval?", after approval.":".");
-  $("cost").textContent=ok?"":a.decision==="escalate"?"The deciding record never arrived, so any number is a guess.":now.invoice?(c==="escalate"?"The records settle this one. Nobody needed to be asked.":gap>0?`You would have overpaid by ${usd(gap)}.`:gap<0?`You would have underpaid by ${usd(-gap)}.`:"Right amount, wrong decision."):gap>0?`You would have claimed ${usd(gap)} you are not owed.`:gap<0?`You would have left ${usd(-gap)} on the table.`:"Right amount, wrong decision.";
+  $("cost").textContent=ok?"":a.decision==="escalate"?now.trap==="contract_is_silent"?"The clocks disagree and the contract never says which one counts, so any number is a guess.":"The deciding record never arrived, so any number is a guess.":now.invoice?(c==="escalate"?"The records settle this one. Nobody needed to be asked.":gap>0?`You would have overpaid by ${usd(gap)}.`:gap<0?`You would have underpaid by ${usd(-gap)}.`:"Right amount, wrong decision."):gap>0?`You would have claimed ${usd(gap)} you are not owed.`:gap<0?`You would have left ${usd(-gap)} on the table.`:"Right amount, wrong decision.";
   $("why").replaceChildren(...a.sources.map(s=>el("li",s.text)));$("letter").textContent=now.letter;$("mail").hidden=!now.letter;$("copy").textContent="Copy";$("verdict").hidden=false;$("verdict").scrollTop=0;go(4)};
 $("back").onclick=()=>go(step-1);$("next").onclick=()=>step===3?$("form").requestSubmit():step===4?show((at()+1)%CASES.length):go(step+1);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(now.letter);$("copy").textContent="Copied"}catch{$("copy").textContent="Select and copy"}};

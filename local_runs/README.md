@@ -102,4 +102,4 @@ Start one model at a time with `llama-server`, using these options for all of th
 python scripts/run_local.py --name "MiniCPM5 15B" --out local_runs/my-run --modes ocean --traps clean,injected_instruction
 ```
 
-Leave out `--modes` and `--traps` to run all 80 freight money cases. Stop at any time and run it again to carry on.
+Add `--pack arrivals` for the seven arrival disputes. Leave out `--modes` and `--traps` to run all 80 freight money cases. Stop at any time and run it again to carry on.

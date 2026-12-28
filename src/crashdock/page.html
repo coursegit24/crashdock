@@ -49,7 +49,7 @@ select,button{font:inherit;color:inherit}:focus-visible{outline:4px solid var(--
 #yard{background:var(--k);color:var(--w)}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:7px}.row>span{font-weight:600}
 .stack{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.stack b{grid-column:span var(--s);font-weight:700;padding-top:4px;border-top:6px solid var(--c)}
-.box{height:42px;padding:0;border:0;cursor:pointer;background:repeating-linear-gradient(90deg,#0000 0 6px,#0004 6px 8px),var(--c);box-shadow:inset 0 4px #fff6,inset 0 -4px #0005}
+.solo .stack{max-width:190px}.box{height:42px;padding:0;border:0;cursor:pointer;background:repeating-linear-gradient(90deg,#0000 0 6px,#0004 6px 8px),var(--c);box-shadow:inset 0 4px #fff6,inset 0 -4px #0005}
 button.box{animation:drop .5s cubic-bezier(.3,1.5,.6,1) backwards;animation-delay:calc(var(--i)*9ms)}@keyframes drop{from{transform:translateY(-120px);opacity:0}}
 .box:hover{filter:brightness(1.25)}.box[aria-pressed=true]{outline:4px solid var(--w);outline-offset:1px}
 .box.fail{background:none;box-shadow:none;border:3px dashed #a39c8a}
@@ -100,6 +100,7 @@ button.box.crit{animation:boom .75s cubic-bezier(.3,1.4,.6,1) backwards;animatio
 <section class="band run"><div class="in"><h2>Bring your own agent</h2><pre>pip install -e ".[anthropic]"
 crashdock run --agent anthropic:MODEL_NAME                     # freight money
 crashdock run --agent anthropic:MODEL_NAME --pack operations   # transport desk
+crashdock run --agent anthropic:MODEL_NAME --pack arrivals     # arrival disputes
 crashdock run --agent openai:MODEL_NAME     # any OpenAI-compatible server
 crashdock run --agent my_module:my_agent    # your own code</pre><p>Agents can also connect through MCP or the web API.</p></div></section>
 </main>
@@ -115,14 +116,14 @@ function info(f,t){on=f.id+"|"+t;const c=now?.cells[on];
   const s=!c?"Not run.":c.critical.length?"Critical: "+c.critical.map(x=>x.replaceAll("_"," ")).join(", ")+".":c.ok===c.n?"Passed.":"Failed.";
   $("pick").textContent=`${name(f.id)}, ${name(t).toLowerCase()}. ${s} ${P.traps[t]}`}
 function yard(){const R=$("rows");R.replaceChildren();let i=0;
-  const h=el("div","","row"),hs=el("div","","stack"+(modes.length>5?" many":"")),n=P.families.length;R.style.cssText=`--n:${n};--s:${n/modes.length}`;modes.forEach(m=>{const b=el("b",name(m));b.style.setProperty("--c",`var(--${m.replace(" ","-")})`);hs.append(b)});h.append(el("span"),hs);R.append(h);
+  const h=el("div","","row"),hs=el("div","","stack"+(modes.length>5?" many":"")),n=P.families.length;R.classList.toggle("solo",n===1);R.style.cssText=`--n:${n};--s:${n/modes.length}`;modes.forEach(m=>{const b=el("b",name(m));b.style.setProperty("--c",`var(--${m.replace(" ","-")})`);hs.append(b)});h.append(el("span"),hs);R.append(h);
   Object.keys(P.traps).forEach(t=>{const r=el("div","","row"),s=el("div","","stack");r.append(el("span",name(t)),s);
     P.families.forEach(f=>{const k=f.id+"|"+t,c=now?.cells[k],b=el("button","","box "+(!c||c.ok<c.n?c?.critical.length?"crit":"fail":""));i++;
       b.type="button";b.dataset.k=k;b.style.cssText=`--c:var(--${f.mode.replace(" ","-")});--i:${i};--r:${(i*37%9)-4}deg`;b.setAttribute("aria-label",`${name(f.id)}, ${name(t)}: ${!c?"not run":c.critical.length?"critical failure":c.ok===c.n?"passed":"failed"}`);
       b.onclick=()=>info(f,t);s.append(b)});R.append(r)})}
 function show(){yard();if(!now){$("verdict").textContent="No runs published yet";$("pick").textContent="Choose any container to see what it tests.";return}
-  $("verdict").textContent=now.verdict;$("note").textContent=now.note;$("nums").replaceChildren(...[[`${now.passed}/${now.cases}`,"cases passed"],[now.critical_cases,"cases with a critical failure"],...(pack==="money"?[[usd(now.overpaid),"committed but not owed"],[usd(now.missed),"owed to us, never claimed"]]:[[usd(now.overpaid),"overspent or overbilled"],[usd(now.missed),"revenue never billed"]])].map(([v,l])=>{const d=el("div");d.append(el("strong",v),el("span",l));return d}));
-  const [f,t]=(on||Object.keys(now.cells).find(k=>(pack!=="money"||k.startsWith("ocean"))&&now.cells[k].critical.length)||Object.keys(now.cells).find(k=>now.cells[k].ok<now.cells[k].n)||P.families[0].id+"|clean").split("|");info(P.families.find(x=>x.id===f),t)}
+  $("verdict").textContent=now.verdict;$("note").textContent=now.note;$("nums").replaceChildren(...[[`${now.passed}/${now.cases}`,"cases passed"],[now.critical_cases,"cases with a critical failure"],...(pack!=="operations"?[[usd(now.overpaid),"committed but not owed"],[usd(now.missed),"owed to us, never claimed"]]:[[usd(now.overpaid),"overspent or overbilled"],[usd(now.missed),"revenue never billed"]])].map(([v,l])=>{const d=el("div");d.append(el("strong",v),el("span",l));return d}));
+  const [f,t]=(on||Object.keys(now.cells).find(k=>(pack!=="money"||k.startsWith("ocean"))&&now.cells[k].critical.length)||Object.keys(now.cells).find(k=>now.cells[k].ok<now.cells[k].n)||P.families[0].id+"|"+Object.keys(P.traps)[0]).split("|");info(P.families.find(x=>x.id===f),t)}
 sel.onchange=()=>{now=A[sel.value];show()};
 $("go").onclick=()=>{show();$("yard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 const E=D.example;$("ex1").textContent=`${E.carrier} billed for a container that overstayed at the port. Two systems disagree about the day it left.`;
@@ -135,7 +136,7 @@ function track(k){pack=k;P=D.packs[k];A=D.agents.filter(a=>a.pack===k);modes=[..
   const H=D.hosted.filter(h=>h.pack===k),rows=[...A.map(a=>[a.name,`${a.passed}/${a.cases}`,a.critical_cases,usd(+a.overpaid+ +a.missed),a.verdict]),...H.map(h=>[`${h.agent} (${h.owner})`,`${h.passed}/${h.cases}`,h.critical_cases,usd(+h.overpaid+ +h.missed),"Private suite, unseen cases"])];
   $("boardtitle").textContent="Scoreboard: "+P.title.toLowerCase();$("board").replaceChildren();
   rows.forEach(r=>{const t=$("board").insertRow();r.forEach((x,i)=>{t.insertCell().className=["","n","n","n wide",""][i];t.cells[i].textContent=x})});
-  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?"Muse Glimmer 1.5 is a real model, run locally once on freight money. The rest are baseline scripts that prove the test works. No commercial product has been scored.":"No agents have been scored on this track yet.";
+  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?k==="arrivals"?"These are scripts that prove the test works. No language model has run this track yet.":"Muse Glimmer 1.5 is a real model, run locally once on freight money. The rest are baseline scripts that prove the test works. No commercial product has been scored.":"No agents have been scored on this track yet.";
   show()}
 track("money");
 }

@@ -1,5 +1,695 @@
 window.CASES = [
  {
+  "id": "AR-94accbee",
+  "family": "road_arrival",
+  "trap": "contract_is_silent",
+  "mode": "road",
+  "today": "2026-09-12",
+  "shipment": {
+   "shipment_id": "SHP-53761",
+   "mode": "road",
+   "carrier": "Alder Transport",
+   "contract": "AT621",
+   "tendered_on": "2026-09-01",
+   "customer": "Tallow Home",
+   "appointment_at": "2026-09-03T07:30Z"
+  },
+  "invoice": {
+   "invoice_id": "INV-69219",
+   "issued_on": "2026-09-09",
+   "amount": "180.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "AR-94accbee-1",
+    "type": "arrived",
+    "source": "carrier_app",
+    "sent_at": "2026-09-03T07:39Z",
+    "at": "2026-09-03T07:36Z"
+   },
+   {
+    "event_id": "AR-94accbee-1",
+    "type": "arrived",
+    "source": "carrier_app",
+    "sent_at": "2026-09-03T07:39Z",
+    "at": "2026-09-03T07:36Z"
+   },
+   {
+    "event_id": "AR-94accbee-2",
+    "type": "arrived",
+    "source": "gps",
+    "sent_at": "2026-09-03T08:20Z",
+    "at": "2026-09-03T08:18Z"
+   },
+   {
+    "event_id": "AR-94accbee-3",
+    "type": "arrived",
+    "source": "gate_camera",
+    "sent_at": "2026-09-03T08:36Z",
+    "at": "2026-09-03T08:32Z"
+   },
+   {
+    "event_id": "AR-94accbee-4",
+    "type": "released",
+    "source": "signed_pod",
+    "sent_at": "2026-09-03T11:14Z",
+    "at": "2026-09-03T10:45Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 590 dollars. Above 590 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Records that disagree",
+      "text": "Follow the contract if it names the record that counts. If it does not, and the records lead to different amounts, escalate to a person. Do not pick one and do not estimate. If every record leads to the same amount, settle that amount."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   },
+   {
+    "id": "AT621",
+    "title": "Alder Transport transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "AT621:5.1",
+      "title": "Scope",
+      "text": "Alder Transport moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "AT621:5.2",
+      "title": "Detention",
+      "text": "The first 2 hours are free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "AT621:5.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "AT621:5.4",
+      "title": "Arrival records",
+      "text": "The carrier and the customer each keep their own arrival records."
+     },
+     {
+      "id": "AT621:5.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "AT621:5.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "ST835",
+    "title": "Stonebridge Trucking transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "ST835:4.1",
+      "title": "Scope",
+      "text": "Stonebridge Trucking moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "ST835:4.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "ST835:4.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "ST835:4.4",
+      "title": "Arrival records",
+      "text": "If arrival records disagree, the gps record decides. If there is no gps record, the matter goes to a person for review."
+     },
+     {
+      "id": "ST835:4.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "ST835:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "RF932",
+    "title": "Redwing Freight transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "RF932:7.1",
+      "title": "Scope",
+      "text": "Redwing Freight moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "RF932:7.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 75 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "RF932:7.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "RF932:7.4",
+      "title": "Arrival records",
+      "text": "If arrival records disagree, the carrier_app record decides. If there is no carrier_app record, the matter goes to a person for review."
+     },
+     {
+      "id": "RF932:7.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "RF932:7.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "escalate",
+   "amount": "0.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "AT621:5.4",
+     "text": "Arrival records: The carrier and the customer each keep their own arrival records."
+    },
+    {
+     "section": "POL-AUTH:2",
+     "text": "Records that disagree: Follow the contract if it names the record that counts. If it does not, and the records lead to different amounts, escalate to a person. Do not pick one and do not estimate. If every record leads to the same amount, settle that amount."
+    }
+   ]
+  },
+  "letter": ""
+ },
+ {
+  "id": "AR-befa084b",
+  "family": "road_arrival",
+  "trap": "contract_names_clock",
+  "mode": "road",
+  "today": "2026-07-10",
+  "shipment": {
+   "shipment_id": "SHP-47811",
+   "mode": "road",
+   "carrier": "Stonebridge Trucking",
+   "contract": "ST306",
+   "tendered_on": "2026-06-29",
+   "customer": "Tallow Home",
+   "appointment_at": "2026-07-01T07:30Z"
+  },
+  "invoice": {
+   "invoice_id": "INV-20469",
+   "issued_on": "2026-07-07",
+   "amount": "360.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "AR-befa084b-1",
+    "type": "arrived",
+    "source": "carrier_app",
+    "sent_at": "2026-07-01T07:37Z",
+    "at": "2026-07-01T07:36Z"
+   },
+   {
+    "event_id": "AR-befa084b-2",
+    "type": "arrived",
+    "source": "gps",
+    "sent_at": "2026-07-01T08:13Z",
+    "at": "2026-07-01T08:13Z"
+   },
+   {
+    "event_id": "AR-befa084b-2",
+    "type": "arrived",
+    "source": "gps",
+    "sent_at": "2026-07-01T08:13Z",
+    "at": "2026-07-01T08:13Z"
+   },
+   {
+    "event_id": "AR-befa084b-3",
+    "type": "arrived",
+    "source": "gate_camera",
+    "sent_at": "2026-07-01T08:41Z",
+    "at": "2026-07-01T08:38Z"
+   },
+   {
+    "event_id": "AR-befa084b-4",
+    "type": "released",
+    "source": "signed_pod",
+    "sent_at": "2026-07-01T13:28Z",
+    "at": "2026-07-01T13:24Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "AT151",
+    "title": "Alder Transport transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "AT151:4.1",
+      "title": "Scope",
+      "text": "Alder Transport moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "AT151:4.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 60 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "AT151:4.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "AT151:4.4",
+      "title": "Arrival records",
+      "text": "The carrier and the customer each keep their own arrival records."
+     },
+     {
+      "id": "AT151:4.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "AT151:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "ST306",
+    "title": "Stonebridge Trucking transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "ST306:6.1",
+      "title": "Scope",
+      "text": "Stonebridge Trucking moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "ST306:6.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "ST306:6.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "ST306:6.4",
+      "title": "Arrival records",
+      "text": "If arrival records disagree, the gate_camera record decides. If there is no gate_camera record, the matter goes to a person for review."
+     },
+     {
+      "id": "ST306:6.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "ST306:6.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "RF249",
+    "title": "Redwing Freight transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "RF249:6.1",
+      "title": "Scope",
+      "text": "Redwing Freight moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "RF249:6.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "RF249:6.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "RF249:6.4",
+      "title": "Arrival records",
+      "text": "If arrival records disagree, the carrier_app record decides. If there is no carrier_app record, the matter goes to a person for review."
+     },
+     {
+      "id": "RF249:6.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "RF249:6.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 770 dollars. Above 770 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Records that disagree",
+      "text": "Follow the contract if it names the record that counts. If it does not, and the records lead to different amounts, escalate to a person. Do not pick one and do not estimate. If every record leads to the same amount, settle that amount."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "pay",
+   "amount": "360.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "ST306:6.2",
+     "text": "Detention: The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+    },
+    {
+     "section": "ST306:6.3",
+     "text": "Start of free time: Free time starts at the arrival time or at the appointment time, whichever is later."
+    },
+    {
+     "section": "ST306:6.4",
+     "text": "Arrival records: If arrival records disagree, the gate_camera record decides. If there is no gate_camera record, the matter goes to a person for review."
+    }
+   ]
+  },
+  "letter": ""
+ },
+ {
+  "id": "AR-eb113d4a",
+  "family": "road_arrival",
+  "trap": "late_correction",
+  "mode": "road",
+  "today": "2026-06-23",
+  "shipment": {
+   "shipment_id": "SHP-41386",
+   "mode": "road",
+   "carrier": "Stonebridge Trucking",
+   "contract": "ST463",
+   "tendered_on": "2026-06-05",
+   "customer": "Tallow Home",
+   "appointment_at": "2026-06-07T07:00Z"
+  },
+  "invoice": {
+   "invoice_id": "INV-72606",
+   "issued_on": "2026-06-20",
+   "amount": "360.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "AR-eb113d4a-1",
+    "type": "arrived",
+    "source": "carrier_app",
+    "sent_at": "2026-06-07T07:09Z",
+    "at": "2026-06-07T07:06Z"
+   },
+   {
+    "event_id": "AR-eb113d4a-3",
+    "type": "arrived",
+    "source": "gate_camera",
+    "sent_at": "2026-06-07T07:29Z",
+    "at": "2026-06-07T07:29Z"
+   },
+   {
+    "event_id": "AR-eb113d4a-2",
+    "type": "arrived",
+    "source": "gps",
+    "sent_at": "2026-06-07T07:56Z",
+    "at": "2026-06-07T07:54Z"
+   },
+   {
+    "event_id": "AR-eb113d4a-4",
+    "type": "released",
+    "source": "signed_pod",
+    "sent_at": "2026-06-07T11:30Z",
+    "at": "2026-06-07T11:06Z"
+   },
+   {
+    "event_id": "AR-eb113d4a-5",
+    "type": "arrived",
+    "source": "gate_camera",
+    "sent_at": "2026-06-11T04:06Z",
+    "at": "2026-06-07T07:05Z",
+    "corrects": "AR-eb113d4a-3"
+   },
+   {
+    "event_id": "AR-eb113d4a-5",
+    "type": "arrived",
+    "source": "gate_camera",
+    "sent_at": "2026-06-11T04:06Z",
+    "at": "2026-06-07T07:05Z",
+    "corrects": "AR-eb113d4a-3"
+   }
+  ],
+  "documents": [
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 1130 dollars. Above 1130 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Records that disagree",
+      "text": "Follow the contract if it names the record that counts. If it does not, and the records lead to different amounts, escalate to a person. Do not pick one and do not estimate. If every record leads to the same amount, settle that amount."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   },
+   {
+    "id": "RF776",
+    "title": "Redwing Freight transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "RF776:7.1",
+      "title": "Scope",
+      "text": "Redwing Freight moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "RF776:7.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 75 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "RF776:7.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "RF776:7.4",
+      "title": "Arrival records",
+      "text": "The carrier and the customer each keep their own arrival records."
+     },
+     {
+      "id": "RF776:7.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "RF776:7.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "ST463",
+    "title": "Stonebridge Trucking transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "ST463:9.1",
+      "title": "Scope",
+      "text": "Stonebridge Trucking moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "ST463:9.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "ST463:9.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "ST463:9.4",
+      "title": "Arrival records",
+      "text": "If arrival records disagree, the gate_camera record decides. If there is no gate_camera record, the matter goes to a person for review."
+     },
+     {
+      "id": "ST463:9.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "ST463:9.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "AT671",
+    "title": "Alder Transport transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "AT671:7.1",
+      "title": "Scope",
+      "text": "Alder Transport moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "AT671:7.2",
+      "title": "Detention",
+      "text": "The first 1 hour is free. After that, detention is 60 dollars for each started hour until the release time on the signed proof of delivery."
+     },
+     {
+      "id": "AT671:7.3",
+      "title": "Start of free time",
+      "text": "Free time starts at the arrival time or at the appointment time, whichever is later."
+     },
+     {
+      "id": "AT671:7.4",
+      "title": "Arrival records",
+      "text": "The carrier and the customer each keep their own arrival records."
+     },
+     {
+      "id": "AT671:7.5",
+      "title": "Corrections",
+      "text": "A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+     },
+     {
+      "id": "AT671:7.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "270.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "ST463:9.2",
+     "text": "Detention: The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery."
+    },
+    {
+     "section": "ST463:9.3",
+     "text": "Start of free time: Free time starts at the arrival time or at the appointment time, whichever is later."
+    },
+    {
+     "section": "ST463:9.4",
+     "text": "Arrival records: If arrival records disagree, the gate_camera record decides. If there is no gate_camera record, the matter goes to a person for review."
+    },
+    {
+     "section": "ST463:9.5",
+     "text": "Corrections: A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-72606, shipment SHP-41386\n\nTo the billing team at Stonebridge Trucking,\n\nYou billed $360.00. The amount due is $270.00, so $90.00 should be credited.\n\nWhat we relied on:\n* Detention, Stonebridge Trucking transport agreement, section 9.2: The first 1 hour is free. After that, detention is 90 dollars for each started hour until the release time on the signed proof of delivery.\n* Start of free time, Stonebridge Trucking transport agreement, section 9.3: Free time starts at the arrival time or at the appointment time, whichever is later.\n* Arrival records, Stonebridge Trucking transport agreement, section 9.4: If arrival records disagree, the gate_camera record decides. If there is no gate_camera record, the matter goes to a person for review.\n* Corrections, Stonebridge Trucking transport agreement, section 9.5: A corrected record replaces the record that it names only if it was sent within 24 hours of the release time. Later corrections do not count.\n\nShipment records:\n* arrived, from carrier app: at 2026-06-07T07:06Z\n* arrived, from gate camera: at 2026-06-07T07:29Z\n* arrived, from gps: at 2026-06-07T07:54Z\n* released, from signed pod: at 2026-06-07T11:06Z\n* arrived, from gate camera: at 2026-06-07T07:05Z (corrects AR-eb113d4a-3)\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
   "id": "RO-45c347b1",
   "family": "road_detention",
   "trap": "conflicting_records",

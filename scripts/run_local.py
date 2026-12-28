@@ -16,7 +16,7 @@ from pathlib import Path
 import httpx
 
 from crashdock.agents import llm
-from crashdock.packs import suite
+from crashdock.packs import PACKS, suite
 from crashdock.report import as_text, summarise
 from crashdock.runner import run_case
 
@@ -34,13 +34,14 @@ def main() -> None:
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--url", default="http://127.0.0.1:8080/v1")
     p.add_argument("--model", default="local")
+    p.add_argument("--pack", choices=list(PACKS), default="money")
     p.add_argument("--modes", type=lambda s: s.split(","))
     p.add_argument("--traps", type=lambda s: s.split(","))
     p.add_argument("--case-minutes", type=float, default=45, help="a model stuck in a loop fails the case")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     scores, limit = a.out / "scores.jsonl", a.case_minutes * 60
-    cases = suite("1", a.modes, a.traps)
+    cases = suite("1", a.modes, a.traps, a.pack)
     done, turns, began = load(scores), [], 0.0
 
     def record(response: httpx.Response) -> None:
