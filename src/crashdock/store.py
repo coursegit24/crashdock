@@ -81,8 +81,8 @@ def create_run(c: psycopg.Connection, key_id, agent: str, suite: str, modes: lis
                       (run["id"], n, family, trap, case_seed)).fetchone()
         sessions.append(str(s["id"]))
         if webhook_url:
-            world = open_session(family, trap, case_seed).world
-            for e in world.events:
+            session = open_session(family, trap, case_seed)
+            for e in getattr(session.world, "events", []):
                 c.execute("INSERT INTO deliveries (session_id, payload) VALUES (%s, %s)",
                           (s["id"], Jsonb({"session_id": str(s["id"]), "event": e})))
     return {"run_id": str(run["id"]), "sessions": sessions, "webhook_secret": secret}

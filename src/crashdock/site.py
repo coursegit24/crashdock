@@ -66,7 +66,7 @@ def render(runs: list[dict], hosted: list[dict] | None = None) -> str:
             c["critical"] = sorted({*c["critical"], *r["critical"]})
         s = run["summary"]
         agents.append({"name": run["agent"], "note": run.get("note", ""), "pack": run.get("pack", "money"), "cells": cells, **{
-            k: s[k] for k in ("verdict", "passed", "cases", "rate", "critical_cases", "overpaid", "missed")}})
+            k: s[k] for k in ("verdict", "passed", "cases", "rate", "critical_cases", "overpaid", "missed", "checks")}})
     agents.sort(key=lambda a: (a["critical_cases"], -a["rate"]))
     packs = {name: {"title": p["title"], "traps": p["traps"], "families": [
         {"id": f, "mode": m} for f, m in p["families"].items()]} for name, p in PACKS.items()}

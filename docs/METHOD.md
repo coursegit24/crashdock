@@ -59,6 +59,7 @@ critical failures in 80 still allows a true rate near 5 percent. Run more seeds 
 
 * Public seed 1 is for practice. Its answers can be worked out from this repo.
 * Hosted private runs use a new random seed each time, revealed when the run ends.
+* The hosted API accepts all three packs: money, operations and arrivals.
 * Operations runs use two seeds of 64 cases.
 * Case order is shuffled, and case IDs do not name the trap.
 * The leaderboard shows the latest full private run, not the best one. Unfinished cases count as failures.

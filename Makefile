@@ -1,4 +1,4 @@
-.PHONY: install test validate demo
+.PHONY: install test validate demo play
 
 install:
 	pip install -e ".[dev]"
@@ -11,3 +11,6 @@ validate:
 
 demo:
 	crashdock demo
+
+play:
+	crashdock play

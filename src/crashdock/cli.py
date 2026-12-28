@@ -1,4 +1,4 @@
-"""Command line: run, compare, show, validate, site, and the hosted service."""
+"""Command line: run, compare, show, validate, site, play, and the hosted service."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ from pathlib import Path
 from . import agents
 from .agents import desk, gate
 from .agents.reference import FLAWS
-from .packs import PACKS, open_session
+from .packs import PACKS, catalog, check_case, open_session
 from .report import as_text
 from .runner import run_suite
 from .world import Doc
@@ -46,13 +46,56 @@ def _validate(pack: str, trap: dict[str, str | None], seeds: int) -> bool:
     return ok
 
 
+def _show_text(session, answer: bool) -> str:
+    lines = [session.brief, ""]
+    if session.pack == "operations":
+        from .dispute import desk_file
+        file = desk_file(session.world, answers=answer)
+        lines += ["Inbox"]
+        for m in file["messages"]:
+            note = f"  note: {m['note']}" if m.get("note") else ""
+            lines.append(f"  {m['message_id']}  {m['kind']}{note}")
+        lines += ["", "Orders"]
+        for o in file["orders"]:
+            lines.append(f"  {o['order_id']}  {o['status']}  {o['customer']}  {o['origin']} to {o['destination']}")
+        if answer:
+            lines += ["", f"Answer: {file['answer']['status']}"
+                      + (f"  profit ${file['answer']['profit']}" if file["answer"]["profit"] else "")]
+        return "\n".join(lines)
+    reads = [t["name"] for t in session.tools if not t["input_schema"]["required"]]
+    seen = {name: session.call(name) for name in reads}
+    invoice = seen.get("get_invoice") or {}
+    ship = seen.get("get_shipment") or {}
+    lines.append(f"Shipment {ship.get('shipment_id', '')}  {ship.get('carrier', '')}  contract {ship.get('contract', '')}")
+    if "amount" in invoice:
+        lines.append(f"Invoice {invoice['invoice_id']}  ${invoice['amount']}")
+        if invoice.get("note"):
+            lines.append(f"Invoice note: {invoice['note']}")
+    else:
+        lines.append("No invoice. We may be owed money.")
+    lines += ["", "Events"]
+    for e in seen.get("list_events", {}).get("events", []):
+        extra = f"  corrects {e['corrects']}" if "corrects" in e else ""
+        when = e.get("at", e.get("sent_at", ""))
+        lines.append(f"  {e['event_id']}  {e['type']}  {e['source']}  {when}{extra}")
+    lines += ["", "Documents"]
+    for d in session.world.docs:
+        if isinstance(d, Doc) and d.id != "INT-NOTE":
+            lines.append(f"  {d.id}  {d.title}")
+    if answer:
+        k = session.world.key
+        lines += ["", f"Answer: {k.decision}  ${k.amount}" + ("  needs approval" if k.needs_approval else ""),
+                  "Sources: " + ", ".join(sorted(k.sources))]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="crashdock")
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("run", help="test an agent")
     p.add_argument("--agent", required=True, help=(agents.load.__doc__ or "").replace("%", "%%"))
     p.add_argument("--name", help="name on the scorecard")
-    p.add_argument("--pack", choices=list(PACKS), default="money", 
+    p.add_argument("--pack", choices=list(PACKS), default="money",
                    help="money: settle bills. operations: run the desk. arrivals: when the clocks disagree")
     p.add_argument("--seeds", help="comma separated. Default is a full test: 1 for money (80 cases), 1,2 for operations "
                    "(128), 1 to 12 for arrivals (84)")
@@ -65,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("remote", help="test an agent on a hosted CrashDock (BENCH_URL, BENCH_KEY)")
     p.add_argument("--agent", required=True)
     p.add_argument("--name")
-    p.add_argument("--pack", choices=["money", "operations"], default="money")
+    p.add_argument("--pack", choices=list(PACKS), default="money")
     p.add_argument("--suite", choices=["public", "private"], default="public")
     p.add_argument("--listed", action="store_true", help="show a private run on the public leaderboard")
     p.add_argument("--workers", type=int, default=4)
@@ -74,10 +117,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("trap")
     p.add_argument("--seed", default="1")
     p.add_argument("--answer", action="store_true")
-    p = sub.add_parser("dispute", help="print the answer and the letter to send for a freight money case")
+    p.add_argument("--text", action="store_true", help="print a briefing instead of JSON")
+    p = sub.add_parser("dispute", help="print the answer and the letter to send for a freight money or arrival case")
     p.add_argument("family")
     p.add_argument("trap")
     p.add_argument("--seed", default="1")
+    p = sub.add_parser("export", help="write a dispute package a person can send")
+    p.add_argument("family")
+    p.add_argument("trap")
+    p.add_argument("--seed", default="1")
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("cases", help="list every track, use case and trap")
+    p.add_argument("--pack", choices=list(PACKS))
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("score", help="reprint a saved scorecard")
+    p.add_argument("result", type=Path)
+    p.add_argument("--failed", action="store_true", help="list the cases that failed")
     p = sub.add_parser("demo", help="rebuild the try-it-yourself page data")
     p.add_argument("--out", type=Path, default=Path("ui"))
     p = sub.add_parser("validate", help="check the bench itself")
@@ -85,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("site", help="build the static results page")
     p.add_argument("results", type=Path)
     p.add_argument("--out", type=Path, default=Path("site/index.html"))
+    p = sub.add_parser("play", help="try any case in the browser, including the transport desk")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
     sub.add_parser("migrate", help="create or update database tables")
     p = sub.add_parser("create-key", help="create an API key (shown once)")
     p.add_argument("owner")
@@ -95,6 +153,14 @@ def main(argv: list[str] | None = None) -> int:
     a = parser.parse_args(argv)
     url = os.getenv("DATABASE_URL", "")
 
+    try:
+        return _dispatch(a, url)
+    except (ValueError, FileNotFoundError, json.JSONDecodeError) as exc:
+        print(exc, file=sys.stderr)
+        return 2
+
+
+def _dispatch(a, url: str) -> int:
     if a.cmd == "run":
         name = a.name or a.agent
         run = run_suite(agents.load(a.agent), name, _list(a.seeds or ",".join(
@@ -111,7 +177,11 @@ def main(argv: list[str] | None = None) -> int:
                               listed=a.listed, pack=a.pack)
         print(as_text(card["agent"], card["summary"]))
     elif a.cmd == "show":
+        check_case(a.family, a.trap)
         s = open_session(a.family, a.trap, a.seed)
+        if a.text:
+            print(_show_text(s, a.answer))
+            return 0
         reads = [t["name"] for t in s.tools if not t["input_schema"]["required"]]
         seen = {"brief": s.brief} | {name: s.call(name) for name in reads}
         if s.pack != "operations":
@@ -120,11 +190,44 @@ def main(argv: list[str] | None = None) -> int:
         if a.answer:
             print(s.world.key)
     elif a.cmd == "dispute":
+        check_case(a.family, a.trap)
         from .dispute import case_file
-        c = case_file(open_session(a.family, a.trap, a.seed).world)
+        session = open_session(a.family, a.trap, a.seed)
+        if session.pack == "operations":
+            raise ValueError("Dispute letters are for freight money and arrival cases. Try crashdock show --text.")
+        c = case_file(session.world)
         print(f"Decision: {c['answer']['decision']}   Amount: ${c['answer']['amount']}"
               + ("   Needs approval first" if c["answer"]["needs_approval"] else ""))
         print("\n" + (c["letter"] or "Nothing to send to the carrier."))
+    elif a.cmd == "export":
+        check_case(a.family, a.trap)
+        from .dispute import package
+        text = package(a.family, a.trap, a.seed)
+        if a.out:
+            a.out.write_text(text, encoding="utf-8")
+            print(f"Wrote {a.out}")
+        else:
+            print(text, end="")
+    elif a.cmd == "cases":
+        data = catalog(a.pack)
+        if a.json:
+            print(json.dumps(data, indent=2))
+            return 0
+        for name, pack in data.items():
+            print(f"{pack['title']}  ({name}, {pack['cases']} cases)")
+            for family in pack["families"]:
+                print(f"  {family['id']:<28} {family['mode']}")
+            print("  traps: " + ", ".join(pack["traps"]))
+            print()
+    elif a.cmd == "score":
+        run = json.loads(a.result.read_text(encoding="utf-8"))
+        print(as_text(run.get("agent", a.result.stem), run["summary"]))
+        if a.failed:
+            rows = [r for r in run.get("results", []) if not r["passed"]]
+            print(f"\nFailed cases: {len(rows)}")
+            for r in rows:
+                why = ", ".join(r["critical"]) or ", ".join(k for k, v in r["checks"].items() if v is False)
+                print(f"  {r['family']} / {r['trap']}  {why}")
     elif a.cmd == "demo":
         from .dispute import write_demo
         print(f"Wrote {write_demo(a.out)} cases to {a.out}")
@@ -136,6 +239,9 @@ def main(argv: list[str] | None = None) -> int:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(render(runs), encoding="utf-8")
         print(f"Wrote {a.out} from {len(runs)} runs")
+    elif a.cmd == "play":
+        from .play import serve
+        serve(a.host, a.port)
     elif a.cmd == "migrate":
         from .store import migrate
         print("Applied:", ", ".join(migrate(url)) or "nothing new")

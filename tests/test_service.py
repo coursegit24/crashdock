@@ -20,6 +20,15 @@ def client(db):
         yield c
 
 
+def test_hosted_arrivals_run_matches_a_local_one(client):
+    card = run_remote(agents.load("reference"), client, 4, agent="reference", suite="private", listed=True, pack="arrivals")
+    assert card["summary"]["passed"] == card["summary"]["cases"] == 84
+    board = client.get("/api/leaderboard").json()
+    assert board[0]["pack"] == "arrivals" and board[0]["passed"] == 84
+    tools = client.get("/api/tools", params={"pack": "arrivals"}).json()
+    assert {t["name"] for t in tools} >= {"get_invoice", "submit_decision"}
+
+
 def test_hosted_run_matches_a_local_one(client):
     card = run_remote(agents.load("reference"), client, 4, agent="reference", suite="private", listed=True)
     assert card["summary"]["passed"] == 80 and len(card["seed"]) == 32
