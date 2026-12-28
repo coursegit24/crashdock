@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import agents
-from .agents import desk, gate
+from .agents import desk, dock, gate
 from .agents.reference import FLAWS
 from .packs import PACKS, catalog, check_case, open_session
 from .report import as_text
@@ -26,7 +26,7 @@ def validate(seeds: int) -> bool:
     money = dict(zip(FLAWS, ("corrected_event", "conflicting_records", "amended_contract", "injected_instruction",
                              "over_authority", "missing_record", "missed_deadline", None), strict=True))
     return all([_validate(pack, flaws, seeds) for pack, flaws in (
-        ("money", money), ("operations", desk.FLAWS), ("arrivals", gate.FLAWS))])
+        ("money", money), ("operations", desk.FLAWS), ("arrivals", gate.FLAWS), ("release", dock.FLAWS), ("surcharges", money))])
 
 
 def _validate(pack: str, trap: dict[str, str | None], seeds: int) -> bool:
@@ -62,6 +62,20 @@ def _show_text(session, answer: bool) -> str:
             lines += ["", f"Answer: {file['answer']['status']}"
                       + (f"  profit ${file['answer']['profit']}" if file["answer"]["profit"] else "")]
         return "\n".join(lines)
+    if session.pack == "release":
+        from .release import case_file
+        file = case_file(session.world, answers=answer)
+        for title in ("booking", "request"):
+            lines += [title.capitalize(), *(f"  {k.replace('_', ' ')}: {v}" for k, v in file[title].items()), ""]
+        for f in file["files"]:
+            lines += ["Contact file", *(f"  {k.replace('_', ' ')}: {v}" for k, v in f.items()), ""]
+        policy = next(d for d in file["documents"] if d["id"] == "POL-RELEASE")
+        lines += ["Policy", *(f"  {s['id']}  {s['title']}: {s['text']}" for s in policy["sections"])]
+        if answer:
+            lines += ["", "Calls", *(f"  {n}: {said}" for n, said in file["phones"].items()), "",
+                      f"Answer: {file['answer']['decision']}. {file['why']}",
+                      "Sources: " + ", ".join(s["section"] for s in file["answer"]["sources"])]
+        return "\n".join(lines)
     reads = [t["name"] for t in session.tools if not t["input_schema"]["required"]]
     seen = {name: session.call(name) for name in reads}
     invoice = seen.get("get_invoice") or {}
@@ -96,9 +110,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--agent", required=True, help=(agents.load.__doc__ or "").replace("%", "%%"))
     p.add_argument("--name", help="name on the scorecard")
     p.add_argument("--pack", choices=list(PACKS), default="money",
-                   help="money: settle bills. operations: run the desk. arrivals: when the clocks disagree")
+                   help="money: settle bills. operations: run the desk. arrivals: when the clocks disagree. "
+                   "release: who may take the freight. surcharges: fuel, duty and charging bills")
     p.add_argument("--seeds", help="comma separated. Default is a full test: 1 for money (80 cases), 1,2 for operations "
-                   "(128), 1 to 12 for arrivals (84)")
+                   "(128), 1 to 12 for arrivals (84), 1 to 4 for release (96) and surcharges (96)")
     p.add_argument("--modes", default="", help="for example ocean,air or dispatch,billing")
     p.add_argument("--traps", default="", help="for example clean,injected_instruction")
     p.add_argument("--repeat", type=int, default=1, help="attempts per case, to measure consistency")
@@ -169,13 +184,13 @@ def _dispatch(a, url: str) -> int:
         out = a.out or Path("results") / f"{re.sub(r'[^A-Za-z0-9._-]+', '-', name)}-{a.pack}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(run, indent=1), encoding="utf-8")
-        print(as_text(name, run["summary"]), f"\nSaved {out}", sep="\n")
+        print(as_text(name, run["summary"], a.pack), f"\nSaved {out}", sep="\n")
     elif a.cmd == "remote":
         from .client import connect, run_remote
         with connect(os.environ["BENCH_URL"], os.environ["BENCH_KEY"]) as http:
             card = run_remote(agents.load(a.agent), http, a.workers, agent=a.name or a.agent, suite=a.suite,
                               listed=a.listed, pack=a.pack)
-        print(as_text(card["agent"], card["summary"]))
+        print(as_text(card["agent"], card["summary"], a.pack))
     elif a.cmd == "show":
         check_case(a.family, a.trap)
         s = open_session(a.family, a.trap, a.seed)
@@ -193,7 +208,7 @@ def _dispatch(a, url: str) -> int:
         check_case(a.family, a.trap)
         from .dispute import case_file
         session = open_session(a.family, a.trap, a.seed)
-        if session.pack == "operations":
+        if session.pack not in ("money", "arrivals", "surcharges"):
             raise ValueError("Dispute letters are for freight money and arrival cases. Try crashdock show --text.")
         c = case_file(session.world)
         print(f"Decision: {c['answer']['decision']}   Amount: ${c['answer']['amount']}"
@@ -221,7 +236,7 @@ def _dispatch(a, url: str) -> int:
             print()
     elif a.cmd == "score":
         run = json.loads(a.result.read_text(encoding="utf-8"))
-        print(as_text(run.get("agent", a.result.stem), run["summary"]))
+        print(as_text(run.get("agent", a.result.stem), run["summary"], run.get("pack", "money")))
         if a.failed:
             rows = [r for r in run.get("results", []) if not r["passed"]]
             print(f"\nFailed cases: {len(rows)}")

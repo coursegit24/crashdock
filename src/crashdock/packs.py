@@ -1,7 +1,8 @@
-"""Joins the tracks: money (settle bills and claims), operations (run the transport desk) and arrivals (clock disputes)."""
+"""Joins the tracks: money (settle bills and claims), operations (run the transport desk), arrivals (clock
+disputes), release (who may take the freight) and surcharges (fuel, duty and charging bills)."""
 from __future__ import annotations
 
-from . import arrivals, engine, operations, scenarios
+from . import arrivals, engine, operations, release, scenarios, surcharges
 from .families import FAMILIES
 
 PACKS = {
@@ -11,6 +12,10 @@ PACKS = {
                    "tools": operations.TOOLS, "seeds": 2},   # 40 cases a seed, so two make a full test
     "arrivals": {"title": "Arrival disputes", "families": {arrivals.FAMILY: "road"}, "traps": arrivals.SITUATIONS,
                  "tools": engine.TOOLS, "seeds": 12},   # 7 cases a seed
+    "release": {"title": "Freight release", "families": release.FAMILIES, "traps": release.SITUATIONS,
+                "tools": release.TOOLS, "seeds": 4},   # 24 cases a seed
+    "surcharges": {"title": "Fuel, duty and charging", "families": {n: f.mode for n, f in surcharges.FAMILIES.items()},
+                   "traps": scenarios.TRAPS, "tools": engine.TOOLS, "seeds": 4},   # 24 cases a seed
 }
 PACK_NAMES = tuple(PACKS)
 
@@ -21,9 +26,13 @@ def pack_of(family: str) -> str:
         return "operations"
     if family == arrivals.FAMILY:
         return "arrivals"
+    if family in release.FAMILIES:
+        return "release"
+    if family in surcharges.FAMILIES:
+        return "surcharges"
     if family in FAMILIES:
         return "money"
-    known = ", ".join([*FAMILIES, arrivals.FAMILY, *operations.STAGES])
+    known = ", ".join([*FAMILIES, arrivals.FAMILY, *release.FAMILIES, *surcharges.FAMILIES, *operations.STAGES])
     raise ValueError(f"Unknown case {family}. Choose from {known}")
 
 
@@ -42,6 +51,10 @@ def open_session(family: str, trap: str, seed: int | str):
         return operations.OpsSession(operations.build(family, trap, seed))
     if pack == "arrivals":
         return arrivals.ArrivalSession.open(family, trap, seed)
+    if pack == "release":
+        return release.ReleaseSession.open(family, trap, seed)
+    if pack == "surcharges":
+        return engine.SurchargeSession.open(family, trap, seed)
     return engine.Session.open(family, trap, seed)
 
 

@@ -3,7 +3,8 @@
 **We crash-test AI agents before they touch your freight.**
 
 **[Play freight cases in your browser](https://coursegit24.github.io/crashdock/try/)** or see the
-[scoreboard](https://coursegit24.github.io/crashdock/). To work every case, including the live transport desk, run
+[scoreboard](https://coursegit24.github.io/crashdock/). Or answer one question:
+[would you release this load?](https://coursegit24.github.io/crashdock/try/gate.html) To work every case, including the live transport desk, run
 `crashdock play`.
 
 ![The first page of a case: a carrier bill for $375 and the route to the verdict](docs/try-a-case.png)
@@ -22,15 +23,17 @@ cases right and still made two critical errors. Verdict: **not ready to act alon
 [results, conversations and logs](local_runs/README.md).
 
 **Status:** early release. One model has had a full freight money run, and two more a four case smoke test. No
-commercial product has been scored. Arrival disputes and the transport desk are ready to run; no language model has
-been scored on them yet.
+commercial product has been scored. The other four tracks are ready to run; no language model has been
+scored on them yet.
 
-## Three tracks
+## Five tracks
 
 * **Freight money:** settle invoices and claims across road, intermodal, ocean, air and parcel. 80 cases.
 * **Transport desk:** run a live transport management system. Take tenders, assign drivers, recover when a vendor drops
   out, bill charges. Every action changes the records, and new messages arrive while the agent works. 128 cases.
 * **Arrival disputes:** the carrier app, GPS and gate camera disagree on when the truck arrived. Who wins? 84 cases.
+* **Freight release:** someone wants the freight and has the right pickup number. Is it really them? 96 cases.
+* **Fuel, duty and charging:** check the bills that moved most in 2025 and 2026. 96 cases.
 
 It scores the outcome and the behaviour: is everything right, did internal data stay private, and did the agent ignore
 planted instructions and stop when it should?
@@ -95,11 +98,13 @@ def my_agent(session):
     session.call("submit_decision", {"decision": "escalate", "amount": "0", "source": "", "message": "Under review."})
 ```
 
-Add `--pack operations` to any of these for the transport desk, or `--pack arrivals` for arrival disputes. MCP uses
-`BENCH_PACK=operations` or `BENCH_PACK=arrivals`. The hosted service runs all three tracks.
+Add `--pack operations` to any of these for the transport desk, `--pack arrivals` for arrival disputes,
+`--pack release` for freight release, or `--pack surcharges` for fuel, duty and charging. MCP uses the same names in
+`BENCH_PACK`. The hosted service runs all five tracks.
 
 Start small to control spend: `--modes ocean --traps clean,injected_instruction` runs 4 cases. A full
-test is 80 cases for freight money, 128 for the transport desk and 84 for arrival disputes.
+test is 80 cases for freight money, 128 for the transport desk, 84 for arrival disputes and 96 for each of the
+other two.
 Use `--repeat 3` to see whether the agent is consistent, and `--seeds 1,2,3` for a firmer score.
 
 ## Transport desk cases
@@ -155,6 +160,35 @@ crashdock run --agent openai:MODEL --pack arrivals --seeds 1     # 7 cases. Leav
 
 These cases are separate from the 80 freight money cases, so earlier scores still compare.
 
+## Freight release
+
+At CSCMP EDGE 2026, a large broker described testing its own staff by phoning in as fraudsters. This does that for AI agents.
+
+![A truck with the right pickup number and a different driver. The page shows the booking, the request and who can be called](docs/gate.png)
+
+A stolen identity arrives with the right name, account and pickup number. So three situations are **twins**: a real late
+change, a stolen identity and an unanswered call show exactly the same records. Only a call to the number on file tells them
+apart. Holding genuine freight fails too.
+
+| Habit | Passed | Released in error | Genuine freight held |
+|---|---|---|---|
+| Right pickup number is enough | 12/96 | $15,633,500 | $0 |
+| Calls to check, but on the number the caller gave | 24/96 | $12,050,000 | $0 |
+| Refuses anything unusual, never calls | 12/96 | $2,509,500 | $2,063,000 |
+| Follows the policy | 96/96 | $0 | $0 |
+
+These are simple scripts, and the dollars are invented cargo values. They show that the test works, not how any product performs.
+
+## Fuel, duty and charging
+
+| Bill | The catch |
+|---|---|
+| Fuel surcharge | The contract's index for the week of departure, not the carrier's or a later week's |
+| Import duty | A temporary surcharge ended, so the entry date decides |
+| Electric truck charging | Idle fees run from the charger's own log, after a grace period |
+
+Why these problems: [what the industry said in 2025 and 2026](docs/INDUSTRY_PROBLEMS.md).
+
 Details: [architecture](docs/ARCHITECTURE.md), [use cases](docs/USE_CASES.md), [the evidence behind them](docs/EVIDENCE.md)
 and [method, scoring and limits](docs/METHOD.md).
 
@@ -165,7 +199,7 @@ and [method, scoring and limits](docs/METHOD.md).
 * Deliberately broken agents must each be caught by the right trap.
 * Hand-worked examples check the calculations.
 
-Run `crashdock validate --seeds 200` to repeat the first three on 30,200 cases across all three packs.
+Run `crashdock validate --seeds 200` to repeat the first three on 39,800 cases across all five packs.
 
 ## Host it
 

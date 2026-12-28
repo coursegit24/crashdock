@@ -47,7 +47,7 @@ def test_play_serves_pages_and_hides_the_answer(play):
     status, catalog = get(play, "/api/catalog")
     assert json.loads(catalog)["arrivals"]["cases"] == 84
     status, board = get(play, "/scoreboard")
-    assert status == 200 and b"Three tracks" in board
+    assert status == 200 and b"Five tracks" in board
 
 
 def test_play_grades_a_money_case_and_runs_the_desk(play):
@@ -59,5 +59,11 @@ def test_play_grades_a_money_case_and_runs_the_desk(play):
     sid = started["session"]
     status, after = post(play, f"/api/desk/{sid}/call", {"tool": "list_messages", "args": {}})
     assert status == 200 and after["result"]["messages"]
+    status, page = get(play, "/gate")
+    assert status == 200 and b"Would you release this load?" in page
+    status, raw = get(play, "/api/case/dock_release/stolen_identity")
+    assert status == 200 and not {"answer", "phones", "trap"} & set(json.loads(raw))
+    status, _ = post(play, "/api/grade", {"family": "dock_release", "trap": "clean", "decision": "approve"})
+    assert status == 400
     status, missing = get(play, "/api/case/nope/clean")
     assert status == 400

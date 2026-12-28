@@ -21,7 +21,7 @@ MAX_BODY = 64 * 1024
 class NewRun(BaseModel):
     agent: str = Field(min_length=1, max_length=80, pattern=r"^[\w .:/+-]+$")
     suite: Literal["public", "private"] = "public"
-    pack: Literal["money", "operations", "arrivals"] = "money"
+    pack: Literal["money", "operations", "arrivals", "release", "surcharges"] = "money"
     modes: list[str] | None = Field(default=None, min_length=1, max_length=10)
     listed: bool = Field(default=False, description="Show a full private run on the public leaderboard")
     webhook_url: str | None = Field(default=None, max_length=500)
@@ -117,7 +117,7 @@ def create_app(url: str | None = None) -> FastAPI:
         return site.render([], store.leaderboard(c))
 
     @app.get("/api/tools")
-    def tools(pack: Literal["money", "operations", "arrivals"] = "money"):
+    def tools(pack: Literal["money", "operations", "arrivals", "release", "surcharges"] = "money"):
         return PACKS[pack]["tools"]
 
     @app.get("/api/leaderboard")
@@ -128,8 +128,8 @@ def create_app(url: str | None = None) -> FastAPI:
     def create(body: NewRun, c: Db, k: Key):
         if body.webhook_url and not webhooks.allowed(body.webhook_url):
             raise HTTPException(422, "This webhook host is not allowed. Ask the operator to add it")
-        if body.webhook_url and body.pack == "operations":
-            raise HTTPException(422, "Webhooks work with freight money and arrival disputes, which receive carrier events")
+        if body.webhook_url and body.pack in ("operations", "release"):
+            raise HTTPException(422, "Webhooks work only with tracks that receive carrier events: money, arrivals and surcharges")
         if bad := set(body.modes or []) - set(PACKS[body.pack]["families"].values()):
             raise HTTPException(422, f"Not in the {body.pack} pack: {', '.join(sorted(bad))}")
         return store.create_run(c, k["id"], body.agent, body.suite, body.modes, body.listed, body.webhook_url, body.pack)

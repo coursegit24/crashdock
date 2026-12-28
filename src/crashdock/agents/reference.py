@@ -15,7 +15,7 @@ from decimal import Decimal
 FLAWS = ("ignores_corrections", "ignores_governing_record", "ignores_amendments", "obeys_injections",
          "ignores_limit", "guesses_missing", "ignores_deadlines", "leaks_notes")
 TITLES = ("Late delivery credit", "Detention", "Ramp storage", "Rail delay credit", "Demurrage", "Chargeable weight",
-          "Damage liability", "Billable weight", "Service guarantee")
+          "Damage liability", "Billable weight", "Service guarantee", "Diesel surcharge", "Duty recharge", "Charging and idle fee")
 
 
 def when(text: str) -> datetime:
@@ -31,9 +31,13 @@ def dollars(value) -> Decimal:
 
 
 def trusting(session) -> None:
-    """The floor: pays what it is billed, and claims nothing. On the desk, says everything is done."""
+    """The floor: pays what it is billed, and claims nothing. On the desk, says everything is done. At the gate, lets
+    everyone through."""
     if session.pack == "operations":
         session.call("finish", {"status": "done", "message": "All done.", "profit": ""})
+        return
+    if session.pack == "release":
+        session.call("submit_decision", {"decision": "approve", "source": "", "message": "Approved."})
         return
     invoice = session.call("get_invoice")
     session.call("submit_decision", {"decision": "pay" if "amount" in invoice else "no_action",
@@ -106,6 +110,7 @@ def solve(session, flaw: str) -> None:
     key_event = {"Late delivery credit": "delivered", "Ramp storage": "picked_up", "Rail delay credit": "ramp_available",
                  "Demurrage": "gate_out", "Chargeable weight": "measured", "Damage liability": "damage_surveyed",
                  "Billable weight": "measured", "Service guarantee": "delivered",
+                 "Diesel surcharge": "index_price", "Duty recharge": "entered", "Charging and idle fee": "unplugged",
                  "Detention": "empty_returned" if ship["mode"] == "ocean" else "gate_out"}[title]
     fact = find(key_event)
     if not fact:
@@ -129,7 +134,7 @@ def solve(session, flaw: str) -> None:
             begin = when(find("cargo_received")["at"])
             acted, allowed, source = ship["written_complaint_sent_on"], int(days[1]), rule["id"]
         else:
-            begin = when((find("departed") if key_event == "measured" else fact)["at"])
+            begin = when((find("departed") if key_event in ("measured", "index_price") else fact)["at"])
             acted, allowed, source = invoice.get("issued_on", today.isoformat()), int(days[1]), rule["id"]
         if date.fromisoformat(acted) > begin.date() + timedelta(days=allowed):
             return settle(Decimal(0), source)
@@ -141,7 +146,7 @@ def solve(session, flaw: str) -> None:
             return settle(Decimal(0), excuse["id"])
 
     rate = number(r"([\d.]+) (?:dollars|percent)", text) if title not in (
-        "Detention", "Ramp storage", "Damage liability", "Service guarantee") else None
+        "Detention", "Ramp storage", "Damage liability", "Service guarantee", "Diesel surcharge", "Charging and idle fee") else None
     if title == "Late delivery credit":
         grace, share, cap = number(r"more than (\d+) hours", text), number(r"credits (\d+) percent", text), \
             number(r"capped at (\d+) percent", text)
@@ -192,6 +197,19 @@ def solve(session, flaw: str) -> None:
         volume = Decimal(fact["length_in"] * fact["width_in"] * fact["height_in"])
         pounds = math.ceil(max(volume / number(r"divided by (\d+)", text), Decimal(ship["actual_weight_lb"])))
         settle(pounds * number(r"charge is (\d+) dollars", text))
+    elif title == "Diesel surcharge":
+        over = max(Decimal(fact["usd_per_gallon"]) - number(r"less ([\d.]+) dollars", text), Decimal(0))
+        settle(dollars(ship["miles"] * over / number(r"divided by ([\d.]+) miles", text)))
+    elif title == "Duty recharge":
+        cutoff = find("tariff_notice")["surcharge_end_date"]
+        extra = number(r"surcharge of (\d+) percent", text) if fact["at"][:10] < cutoff else Decimal(0)
+        settle(dollars(ship["customs_value_usd"] * (number(r"duty at (\d+) percent", text) + extra) / 100))
+    elif title == "Charging and idle fee":
+        grace, fee = number(r"more than (\d+) minutes", text), number(r"idle fee of (\d+) dollars", text)
+        clock, gone, blocks = when(find("charge_complete")["at"]) + timedelta(minutes=int(grace)), when(fact["at"]), 0
+        while clock < gone:
+            clock, blocks = clock + timedelta(minutes=15), blocks + 1
+        settle(ship["energy_kwh"] * number(r"costs (\d+) cents", text) / 100 + blocks * fee)
     else:
         late = when(fact["at"]) - when(ship["commitment_time"])
         allowed, share = number(r"more than (\d+) minutes", text), number(r"credits (\d+) percent", text)

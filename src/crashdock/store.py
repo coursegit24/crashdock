@@ -100,7 +100,7 @@ def _row(c, key_id, session_id, lock: bool = False) -> dict:
 def _reopen(c, row: dict):
     """Rebuild a case as the agent left it. A live system is rebuilt by repeating every earlier call."""
     s = open_session(row["family"], row["trap"], row["seed"])
-    if s.pack == "operations":
+    if s.pack in ("operations", "release"):  # release needs to know which numbers were called
         for past in c.execute("SELECT tool, args FROM calls WHERE session_id = %s ORDER BY position", (row["id"],)).fetchall():
             s.call(past["tool"], past["args"])
     else:

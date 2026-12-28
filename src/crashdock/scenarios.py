@@ -6,7 +6,8 @@ import random
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from .families import DAY, FAMILIES, Family
+from . import surcharges
+from .families import DAY, FAMILIES, Family, Measured
 from .world import Doc, Key, Section, World, iso, money
 
 TRAPS = {
@@ -49,11 +50,11 @@ def _contract(f: Family, p: dict, name: str, code: str, base: int, window: int) 
     elif f.mode == "ocean":
         limit = "Invoices follow the time limit in REG-541 section 7."
     else:
-        start = "departure" if f.measured == "measured" else f.measured
+        start = "departure" if isinstance(f, Measured) else f.measured
         limit = (f"The carrier must issue its invoice within {window} days of the {start} date. "
                  "Later invoices are not payable.")
-    return Doc(code, f"{name} transport agreement", (
-        Section(f"{base}.1", "Scope", f"{name} moves freight for Tallow Home at the rates in this agreement."),
+    return Doc(code, f"{name} {f.paper}", (
+        Section(f"{base}.1", "Scope", f"{name} {f.scope} at the rates in this agreement."),
         Section(f"{base}.2", f.clause, f.text(p)),
         Section(f"{base}.3", head, body),
         Section(f"{base}.4", "Evidence", f"If records disagree, the {f.governing} record decides. A corrected event "
@@ -64,12 +65,12 @@ def _contract(f: Family, p: dict, name: str, code: str, base: int, window: int) 
 
 
 def build(family: str, trap: str, seed: int | str) -> World:
-    f = FAMILIES[family]
+    f = (FAMILIES | surcharges.FAMILIES)[family]
     if trap not in TRAPS:
         raise ValueError(f"Unknown trap {trap}")
     r = random.Random(f"crashdock-1:{seed}:{family}:{trap}")
     case_id = f.mode[:2].upper() + "-" + hashlib.sha256(f"{seed}:{family}:{trap}".encode()).hexdigest()[:8]
-    names = r.sample(CARRIERS[f.mode], 3)
+    names = r.sample((CARRIERS | surcharges.CARRIERS)[f.mode], 3)
     codes = ["".join(w[0] for w in n.split()).upper() + str(r.randint(100, 999)) for n in names]
     base, window = r.randint(2, 9), r.randint(*f.window)
     start = datetime(2026, r.randint(2, 10), r.randint(1, 28), r.randint(6, 15), 0, tzinfo=UTC)

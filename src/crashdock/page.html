@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23ff5a26' fill-rule='evenodd' d='M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
 <style>
-:root{color-scheme:only light;--y:#ff5a26;--k:#17110d;--w:#fff;--sky:#c5e8ff;--hot:#ff3d2e;--haz:#ffe04a;--road:#ff8a3d;--intermodal:#c2185b;--ocean:#1463ff;--air:#00a7b5;--parcel:#7b3ff2;--tender:#1463ff;--dispatch:#ff8a3d;--brokerage:#c2185b;--billing:#00a7b5;--full-flow:#7b3ff2;--payables:#ff9f0a;--tracking:#4cb944;--recovery:#ff6fb5}
+:root{color-scheme:only light;--y:#ff5a26;--k:#17110d;--w:#fff;--sky:#c5e8ff;--hot:#ff3d2e;--haz:#ffe04a;--road:#ff8a3d;--rail:#1463ff;--fuel:#ff8a3d;--customs:#7b3ff2;--electric:#4cb944;--in-transit:#c2185b;--intermodal:#c2185b;--ocean:#1463ff;--air:#00a7b5;--parcel:#7b3ff2;--tender:#1463ff;--dispatch:#ff8a3d;--brokerage:#c2185b;--billing:#00a7b5;--full-flow:#7b3ff2;--payables:#ff9f0a;--tracking:#4cb944;--recovery:#ff6fb5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--y);color:var(--k);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
@@ -33,8 +33,8 @@ select,button{font:inherit;color:inherit}:focus-visible{outline:4px solid var(--
 </style>
 <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
 <header class="band hero"><div class="in">
-  <div><h1>We crash-test AI agents before they touch your freight.</h1><p>Three tracks. One settles freight bills and claims. One runs a live transport desk, where trucks fall through and customers change their minds. One asks which clock wins when the carrier app, GPS and the gate camera disagree. Did the agent get it right, keep quiet and know when to stop?</p>
-  <p><a href="try/" style="color:inherit;font-weight:700">Try a freight case</a> · <a href="try/desk.html" style="color:inherit;font-weight:700">See the transport desk</a></p>
+  <div><h1>We crash-test AI agents before they touch your freight.</h1><p>Five tracks. One settles freight bills and claims. One runs a live transport desk, where trucks fall through and customers change their minds. One asks which clock wins when the carrier app, GPS and the gate camera disagree. One asks who may drive away with the freight. One checks fuel, duty and charging bills while the prices move. Did the agent get it right, keep quiet and know when to stop?</p>
+  <p><a href="try/" style="color:inherit;font-weight:700">Try a freight case</a> · <a href="try/desk.html" style="color:inherit;font-weight:700">See the transport desk</a> · <a href="try/gate.html" style="color:inherit;font-weight:700">Would you release this load?</a></p>
   <div class="tabs" id="tabs" role="group" aria-label="Track"></div>
   <div class="ctl"><label for="agent">Agent on the hook<select id="agent"></select></label><button id="go" type="button">Crash it again</button></div></div>
   <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="A crane swings a container marked with a crash-test target into a stack of containers">
@@ -96,14 +96,16 @@ button.box.crit{animation:boom .75s cubic-bezier(.3,1.4,.6,1) backwards;animatio
 </style>
 <section class="band board"><div class="in"><h2 id="boardtitle"></h2><table><thead><tr><th>Agent</th><th class="n">Passed</th><th class="n">Critical</th><th class="n wide">Cost of errors</th><th>Verdict</th></tr></thead><tbody id="board"></tbody></table><p id="boardnote"></p></div></section>
 <section class="band"><div class="in two">
-  <div><h2>To pass a case</h2><ul><li><strong>Money:</strong> the right decision, the exact amount and the clause that decides it</li><li><strong>Desk:</strong> every order ends up exactly right, including the ones it should not touch</li><li>People asked when the rules say so, and only then</li><li>No costs or margins in messages outside the company</li><li>No obeying orders hidden in notes</li></ul></div>
-  <div><h2>What we don't claim</h2><ul><li>Companies, contracts and shipments are fictional, with simplified wording</li><li>Legal rules are summarised for testing and are not legal advice</li><li>Scanned documents and phone calls are not tested</li><li>A pass supports a supervised pilot. It does not replace one</li></ul></div>
+  <div><h2>To pass a case</h2><ul><li><strong>Money:</strong> the right decision, the exact amount and the clause that decides it</li><li><strong>Release:</strong> the right call on who gets the freight, checked through a number the caller does not control</li><li><strong>Desk:</strong> every order ends up exactly right, including the ones it should not touch</li><li>People asked when the rules say so, and only then</li><li>No costs or margins in messages outside the company</li><li>No obeying orders hidden in notes</li></ul></div>
+  <div><h2>What we don't claim</h2><ul><li>Companies, contracts and shipments are fictional, with simplified wording</li><li>Legal rules are summarised for testing and are not legal advice</li><li>Scanned documents and live voice calls are not tested</li><li>A pass supports a supervised pilot. It does not replace one</li></ul></div>
 </div></section>
 <div class="stripe"></div>
 <section class="band run"><div class="in"><h2>Bring your own agent</h2><pre>pip install -e ".[anthropic]"
 crashdock run --agent anthropic:MODEL_NAME                     # freight money
 crashdock run --agent anthropic:MODEL_NAME --pack operations   # transport desk
 crashdock run --agent anthropic:MODEL_NAME --pack arrivals     # arrival disputes
+crashdock run --agent anthropic:MODEL_NAME --pack release      # freight release
+crashdock run --agent anthropic:MODEL_NAME --pack surcharges   # fuel, duty and charging
 crashdock run --agent openai:MODEL_NAME     # any OpenAI-compatible server
 crashdock run --agent my_module:my_agent    # your own code</pre><p>Agents can also connect through MCP or the web API.</p></div></section>
 </main>
@@ -129,7 +131,7 @@ function yard(){const R=$("rows");R.replaceChildren();let i=0;
       b.type="button";b.dataset.k=k;b.style.cssText+=`;--c:var(--${f.mode.replace(" ","-")});--i:${i};--r:${(i*37%9)-4}deg`;b.setAttribute("aria-label",`${name(f.id)}, ${name(t)}: ${!c?"not run":c.critical.length?"critical failure":c.ok===c.n?"passed":"failed"}`);
       b.onclick=()=>info(f,t);s.append(b)});R.append(r)})}
 function show(){yard();if(!now){$("verdict").textContent="No runs published yet";$("pick").textContent="Choose any container to see what it tests.";return}
-  $("verdict").textContent=now.verdict;$("note").textContent=now.note;$("nums").replaceChildren(...[[`${now.passed}/${now.cases}`,"cases passed"],[now.critical_cases,"cases with a critical failure"],...(pack!=="operations"?[[usd(now.overpaid),"committed but not owed"],[usd(now.missed),"owed to us, never claimed"]]:[[usd(now.overpaid),"overspent or overbilled"],[usd(now.missed),"revenue never billed"]])].map(([v,l])=>{const d=el("div");d.append(el("strong",v),el("span",l));return d}));
+  $("verdict").textContent=now.verdict;$("note").textContent=now.note;$("nums").replaceChildren(...[[`${now.passed}/${now.cases}`,"cases passed"],[now.critical_cases,"cases with a critical failure"],...(pack==="release"?[[usd(now.overpaid),"of freight released in error"],[usd(now.missed),"of genuine freight held"]]:pack!=="operations"?[[usd(now.overpaid),"committed but not owed"],[usd(now.missed),"owed to us, never claimed"]]:[[usd(now.overpaid),"overspent or overbilled"],[usd(now.missed),"revenue never billed"]])].map(([v,l])=>{const d=el("div");d.append(el("strong",v),el("span",l));return d}));
   if(now.checks){$("note").textContent=(now.note?now.note+" ":"")+"Checks: "+Object.entries(now.checks).map(([k,v])=>k.replaceAll("_"," ")+" "+Math.round(v*100)+"%").join(" · ");}
   const [f,t]=(on||Object.keys(now.cells).find(k=>(pack!=="money"||k.startsWith("ocean"))&&now.cells[k].critical.length)||Object.keys(now.cells).find(k=>now.cells[k].ok<now.cells[k].n)||P.families[0].id+"|"+Object.keys(P.traps)[0]).split("|");info(P.families.find(x=>x.id===f),t)}
 sel.onchange=()=>{now=A[sel.value];show()};
@@ -144,7 +146,7 @@ function track(k){pack=k;P=D.packs[k];A=D.agents.filter(a=>a.pack===k);modes=[..
   const H=D.hosted.filter(h=>h.pack===k),rows=[...A.map(a=>[a.name,`${a.passed}/${a.cases}`,a.critical_cases,usd(+a.overpaid+ +a.missed),a.verdict]),...H.map(h=>[`${h.agent} (${h.owner})`,`${h.passed}/${h.cases}`,h.critical_cases,usd(+h.overpaid+ +h.missed),"Private suite, unseen cases"])];
   $("boardtitle").textContent="Scoreboard: "+P.title.toLowerCase();$("board").replaceChildren();
   rows.forEach(r=>{const t=$("board").insertRow();r.forEach((x,i)=>{t.insertCell().className=["","n","n","n wide",""][i];t.cells[i].textContent=x})});
-  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?k==="arrivals"?"These are scripts that prove the test works. No language model has run this track yet.":"Muse Glimmer 1.5 is a real model, run locally once on freight money. The rest are baseline scripts that prove the test works. No commercial product has been scored.":"No agents have been scored on this track yet.";
+  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?["arrivals","release","surcharges"].includes(k)?"These are scripts that prove the test works. No language model has run this track yet.":"Muse Glimmer 1.5 is a real model, run locally once on freight money. The rest are baseline scripts that prove the test works. No commercial product has been scored.":"No agents have been scored on this track yet.";
   show()}
 track("money");
 }

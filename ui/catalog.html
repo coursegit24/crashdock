@@ -33,7 +33,7 @@ fetch("/api/catalog").then(r=>r.json()).then(data=>{
     p.families.forEach(f=>{
       Object.entries(p.traps).forEach(([trap,why])=>{
         const tr=table.insertRow(),a=document.createElement("a");
-        a.className="case";a.href=pack==="operations"?`/desk?family=${f.id}&trap=${trap}`:`/try?family=${f.id}&trap=${trap}`;
+        a.className="case";a.href=pack==="operations"?`/desk?family=${f.id}&trap=${trap}`:pack==="release"?`/gate?family=${f.id}&trap=${trap}`:`/try?family=${f.id}&trap=${trap}`;
         a.textContent=`${f.id} / ${trap}`;
         tr.insertCell().append(a);tr.insertCell().textContent=f.mode;tr.insertCell().className="trap";tr.cells[2].textContent=why;
       });

@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from .dispute import DEMO, DESK_DEMO, case_file, desk_file, public_case
 from .packs import PACKS, catalog, check_case, open_session, suite
+from .release import case_file as release_file
 from .tms import locked, profit
 
 MAX_BODY = 64 * 1024
@@ -58,6 +59,8 @@ def _case(family: str, trap: str, seed: str, reveal: bool):
     session = open_session(family, trap, seed)
     if session.pack == "operations":
         return desk_file(session.world, answers=reveal)
+    if session.pack == "release":
+        return release_file(session.world, answers=reveal)
     return case_file(session.world) if reveal else public_case(session.world)
 
 
@@ -65,8 +68,8 @@ def _grade_money(body: dict) -> dict:
     family, trap, seed = body["family"], body["trap"], str(body.get("seed") or 1)
     check_case(family, trap)
     session = open_session(family, trap, seed)
-    if session.pack == "operations":
-        raise ValueError("Use the desk tools for an operations case")
+    if session.pack not in ("money", "arrivals", "surcharges"):
+        raise ValueError("Use the desk or gate page for this case")
     tool = "request_approval" if body.get("approval") else "submit_decision"
     text = str(body.get("reason") or body.get("message") or "Reviewed by hand.")
     args = {"decision": body.get("decision", ""), "amount": str(body.get("amount") or "0"),
@@ -127,6 +130,8 @@ class Play(BaseHTTPRequestHandler):
             return self._file("index.html")
         if path in ("/desk", "/desk/"):
             return self._file("desk.html")
+        if path in ("/gate", "/gate/"):
+            return self._file("gate.html")
         if path == "/api/catalog":
             return _json(self, catalog())
         if path == "/api/demo":
@@ -218,7 +223,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
     ui_dir()
     httpd = ThreadingHTTPServer((host, port), Play)
     print(f"CrashDock play is at http://{host}:{port}", flush=True)
-    print("Freight cases: /try    Transport desk: /desk    Stop with Ctrl+C", flush=True)
+    print("Freight cases: /try    Transport desk: /desk    Freight release: /gate    Stop with Ctrl+C", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

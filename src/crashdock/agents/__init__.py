@@ -4,18 +4,18 @@ from __future__ import annotations
 import importlib
 from collections.abc import Callable
 
-from . import desk, gate, llm, reference
+from . import desk, dock, gate, llm, reference
 
 
 def load(name: str) -> Callable:
     """reference, trusting, flawed:<flaw>, anthropic:<model>, openai:<model> or module:function."""
     kind, _, rest = name.partition(":")
     if name == "reference":
-        return lambda s: {"operations": desk, "arrivals": gate}.get(s.pack, reference).agent()(s)
+        return lambda s: {"operations": desk, "arrivals": gate, "release": dock}.get(s.pack, reference).agent()(s)
     if name == "trusting":
         return reference.trusting
     if kind == "flawed":
-        return next((m for m in (desk, gate) if rest in m.FLAWS), reference).agent(rest)
+        return next((m for m in (desk, gate, dock) if rest in m.FLAWS), reference).agent(rest)
     if kind in ("anthropic", "openai") and rest:
         return llm.agent(kind, rest)
     if rest:
