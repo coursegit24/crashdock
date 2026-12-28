@@ -16,8 +16,12 @@ CrashDock has two tracks:
 It scores the outcome and the behaviour: is everything right, did internal data stay private, and did the agent ignore
 planted instructions and stop when it should?
 
-**Status:** early release. The scoreboard shows baseline scripts only. Three local language models have had a four case
-smoke test, with every conversation published in [local runs](local_runs/README.md). No commercial product has been scored.
+**First real result:** Muse Glimmer 1.5 30B, a free model running on a 32 GB laptop, got 76 of 80 freight money cases
+right. It also made two critical errors, so the verdict is **not ready to act alone**. Read the
+[results, conversations and logs](local_runs/README.md).
+
+**Status:** early release. One model has had a full run, and two more a four case smoke test. No commercial product has
+been scored.
 
 ## Try it in two minutes
 
