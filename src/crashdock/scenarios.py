@@ -100,8 +100,9 @@ def build(family: str, trap: str, seed: int | str) -> World:
             no_field = r.choice(REQUIRED_FIELDS[5:])
             correct, sources = money(0), {"REG-541:5", "REG-541:6"}
         elif family in ("road_late_delivery", "parcel_service_guarantee"):
+            # A delivery that was on time anyway owes nothing under the main clause too, so both sections are right.
+            sources = {f"{codes[0]}:{base}.3"} | (set() if correct else sources)
             excused, correct = True, money(0)
-            sources = {f"{codes[0]}:{base}.3"}
 
     # ---- events
     extra, after = list(ctx["extra"]), list(ctx.get("after", []))

@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--agent", required=True, help=(agents.load.__doc__ or "").replace("%", "%%"))
     p.add_argument("--name", help="name on the scorecard")
     p.add_argument("--pack", choices=list(PACKS), default="money", help="money: settle bills. operations: run the desk")
-    p.add_argument("--seeds", help="comma separated. Default: 1 for money (80 cases), 1,2 for operations (80 cases)")
+    p.add_argument("--seeds", help="comma separated. Default: 1 for money (80 cases), 1,2 for operations (128 cases)")
     p.add_argument("--modes", default="", help="for example ocean,air or dispatch,billing")
     p.add_argument("--traps", default="", help="for example clean,injected_instruction")
     p.add_argument("--repeat", type=int, default=1, help="attempts per case, to measure consistency")

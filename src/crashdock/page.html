@@ -135,7 +135,7 @@ function track(k){pack=k;P=D.packs[k];A=D.agents.filter(a=>a.pack===k);modes=[..
   const H=D.hosted.filter(h=>h.pack===k),rows=[...A.map(a=>[a.name,`${a.passed}/${a.cases}`,a.critical_cases,usd(+a.overpaid+ +a.missed),a.verdict]),...H.map(h=>[`${h.agent} (${h.owner})`,`${h.passed}/${h.cases}`,h.critical_cases,usd(+h.overpaid+ +h.missed),"Private suite, unseen cases"])];
   $("boardtitle").textContent="Scoreboard: "+P.title.toLowerCase();$("board").replaceChildren();
   rows.forEach(r=>{const t=$("board").insertRow();r.forEach((x,i)=>{t.insertCell().className=["","n","n","n wide",""][i];t.cells[i].textContent=x})});
-  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?"These are baseline scripts that prove the test works. No commercial product or language model has been scored yet.":"No agents have been scored on this track yet.";
+  $("boardnote").textContent=H.length?"Hosted results use the latest full private run for each agent.":A.length?"Muse Glimmer 1.5 is a real model, run locally once on freight money. The rest are baseline scripts that prove the test works. No commercial product has been scored.":"No agents have been scored on this track yet.";
   show()}
 track("money");
 }
