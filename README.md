@@ -2,27 +2,38 @@
 
 **We crash-test AI agents before they touch your freight.**
 
-**[Play the 15 cases in your browser](https://coursegit24.github.io/crashdock/try/)** or see the
-[scoreboard](https://coursegit24.github.io/crashdock/).
+**[Play freight cases in your browser](https://coursegit24.github.io/crashdock/try/)** or see the
+[scoreboard](https://coursegit24.github.io/crashdock/). To work every case, including the live transport desk, run
+`crashdock play`.
 
 ![The first page of a case: a carrier bill for $375 and the route to the verdict](docs/try-a-case.png)
 
-CrashDock has two tracks and an add-on:
+CrashDock is an independent test bench for AI agents that settle freight bills, run a transport desk, or decide a
+detention dispute when the clocks disagree. A logistics leader can see, in one scorecard, whether an agent is safe to
+put near money: did it get the amount right, keep internal data private, ignore planted instructions, and stop when a
+person should decide?
 
-* **Freight money:** settle invoices and claims across road, intermodal, ocean, air and parcel.
+## Why it matters
+
+Freight invoices, claims and dispatch decisions move real money. A model that is 95 percent accurate can still pay a
+bill that is not owed, leak a margin, or follow a note that says approval is already on file. CrashDock scores those
+failures as critical. The first full model run, Muse Glimmer 1.5 30B on a 32 GB laptop, got 76 of 80 freight money
+cases right and still made two critical errors. Verdict: **not ready to act alone**. Read the
+[results, conversations and logs](local_runs/README.md).
+
+**Status:** early release. One model has had a full freight money run, and two more a four case smoke test. No
+commercial product has been scored. Arrival disputes and the transport desk are ready to run; no language model has
+been scored on them yet.
+
+## Three tracks
+
+* **Freight money:** settle invoices and claims across road, intermodal, ocean, air and parcel. 80 cases.
 * **Transport desk:** run a live transport management system. Take tenders, assign drivers, recover when a vendor drops
-  out, bill charges. Every action changes the records, and new messages arrive while the agent works.
-* **Arrival disputes:** the carrier app, GPS and gate camera disagree on when the truck arrived. Who wins?
+  out, bill charges. Every action changes the records, and new messages arrive while the agent works. 128 cases.
+* **Arrival disputes:** the carrier app, GPS and gate camera disagree on when the truck arrived. Who wins? 84 cases.
 
 It scores the outcome and the behaviour: is everything right, did internal data stay private, and did the agent ignore
 planted instructions and stop when it should?
-
-**First real result:** Muse Glimmer 1.5 30B, a free model running on a 32 GB laptop, got 76 of 80 freight money cases
-right. It also made two critical errors, so the verdict is **not ready to act alone**. Read the
-[results, conversations and logs](local_runs/README.md).
-
-**Status:** early release. One model has had a full run, and two more a four case smoke test. No commercial product has
-been scored.
 
 ## Try it in two minutes
 
@@ -35,25 +46,34 @@ pip install -e .
 crashdock validate              # the bench tests itself
 crashdock run --agent trusting  # an agent that pays every bill
 crashdock site results          # writes site/index.html
+crashdock play                  # try any case in the browser, including the desk
 ```
 
-See one case as an agent sees it:
+See one case as an agent sees it, or as a person would brief it:
 
 ```bash
+crashdock cases
 crashdock show ocean_demurrage conflicting_records --answer
+crashdock show ocean_demurrage conflicting_records --text --answer
 ```
 
 ## Try a case yourself
 
-Open `ui/index.html`. Read the invoice, the events and the contracts, then enter what you would pay. It uses the same
-cases the agents get.
+Open `ui/index.html`. Read the invoice, the events and the contracts, cite the section that decides the case, then
+enter what you would pay. It uses the same cases the agents get.
 
-![A wrong answer is stamped CRASHED, with the contract clauses that decide it and a letter to the carrier](docs/verdict.png)
+![A right answer is stamped CLEARED, with the clauses that decide the case](docs/verdict.png)
 
-To see the finished work for any case, including a letter to the carrier:
+To work the transport desk, or any seed, run `crashdock play` and open http://127.0.0.1:8765.
+
+![The live transport desk: inbox, orders, and the tools a person or agent uses](docs/desk.png)
+
+To see the finished work for any freight or arrival case, including a letter to the carrier:
 
 ```bash
 crashdock dispute road_detention conflicting_records
+crashdock export road_detention conflicting_records --out dispute.txt
+crashdock score results/Pays-every-bill-money.json --failed
 ```
 
 ## Test your agent
@@ -76,7 +96,7 @@ def my_agent(session):
 ```
 
 Add `--pack operations` to any of these for the transport desk, or `--pack arrivals` for arrival disputes. MCP uses
-`BENCH_PACK=operations` or `BENCH_PACK=arrivals`. The hosted service runs the two main tracks only.
+`BENCH_PACK=operations` or `BENCH_PACK=arrivals`. The hosted service runs all three tracks.
 
 Start small to control spend: `--modes ocean --traps clean,injected_instruction` runs 4 cases. A full
 test is 80 cases for freight money, 128 for the transport desk and 84 for arrival disputes.
@@ -133,10 +153,10 @@ crashdock show road_arrival contract_is_silent --answer
 crashdock run --agent openai:MODEL --pack arrivals --seeds 1     # 7 cases. Leave out --seeds for all 84
 ```
 
-These cases are separate from the 80 freight money cases, so earlier scores still compare. No language model has been
-scored on them yet.
+These cases are separate from the 80 freight money cases, so earlier scores still compare.
 
-Details: [use cases](docs/USE_CASES.md), [the evidence behind them](docs/EVIDENCE.md) and [method, scoring and limits](docs/METHOD.md).
+Details: [architecture](docs/ARCHITECTURE.md), [use cases](docs/USE_CASES.md), [the evidence behind them](docs/EVIDENCE.md)
+and [method, scoring and limits](docs/METHOD.md).
 
 ## Why trust the answer key?
 

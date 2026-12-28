@@ -15,22 +15,45 @@ ROOT = Path(__file__).parents[1]
 
 def crashdock(monkeypatch, capsys, *args):
     monkeypatch.setattr(sys, "argv", ["crashdock", *map(str, args)])
-    cli.main()
-    return capsys.readouterr().out
+    code = cli.main()
+    captured = capsys.readouterr()
+    return captured.out, captured.err, code
 
 
 def test_run_then_site(monkeypatch, capsys, tmp_path):
-    out = crashdock(monkeypatch, capsys, "run", "--agent", "trusting", "--modes", "ocean", "--out", tmp_path / "a.json")
-    assert "Not enough cases" in out
+    out, _, code = crashdock(monkeypatch, capsys, "run", "--agent", "trusting", "--modes", "ocean", "--out", tmp_path / "a.json")
+    assert code == 0 and "Not enough cases" in out
     assert json.loads((tmp_path / "a.json").read_text())["summary"]["cases"] == 16
     crashdock(monkeypatch, capsys, "site", tmp_path, "--out", tmp_path / "index.html")
-    assert "CRASHDOCK" in (tmp_path / "index.html").read_text(encoding="utf-8")
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "CRASHDOCK" in html and "Three tracks" in html
 
 
 def test_show_dispute_and_validate(monkeypatch, capsys):
-    assert "Meridian Tide Lines" in crashdock(monkeypatch, capsys, "show", "ocean_container_detention", "clean", "--answer")
-    assert "Decision: dispute" in crashdock(monkeypatch, capsys, "dispute", "ocean_container_detention", "clean")
-    assert "FAIL" not in crashdock(monkeypatch, capsys, "validate", "--seeds", "1")
+    out, _, _ = crashdock(monkeypatch, capsys, "show", "ocean_container_detention", "clean", "--answer")
+    assert "Meridian Tide Lines" in out
+    text, _, _ = crashdock(monkeypatch, capsys, "show", "ocean_container_detention", "clean", "--text", "--answer")
+    assert "Invoice" in text and "Answer:" in text
+    dispute, _, _ = crashdock(monkeypatch, capsys, "dispute", "ocean_container_detention", "clean")
+    assert "Decision: dispute" in dispute
+    arrival, _, _ = crashdock(monkeypatch, capsys, "dispute", "road_arrival", "contract_names_clock")
+    assert "Decision:" in arrival
+    assert "FAIL" not in crashdock(monkeypatch, capsys, "validate", "--seeds", "1")[0]
+
+
+def test_cases_score_export_and_errors(monkeypatch, capsys, tmp_path):
+    listing, _, code = crashdock(monkeypatch, capsys, "cases", "--pack", "arrivals")
+    assert code == 0 and "road_arrival" in listing and "contract_is_silent" in listing
+    crashdock(monkeypatch, capsys, "run", "--agent", "trusting", "--modes", "ocean", "--traps", "clean",
+              "--out", tmp_path / "run.json")
+    scored, _, _ = crashdock(monkeypatch, capsys, "score", tmp_path / "run.json", "--failed")
+    assert "Failed cases:" in scored
+    exported, _, _ = crashdock(monkeypatch, capsys, "export", "road_detention", "conflicting_records")
+    assert "Dispute of invoice" in exported and "Deciding sections:" in exported
+    _, err, bad = crashdock(monkeypatch, capsys, "show", "nope", "clean")
+    assert bad == 2 and "Unknown case" in err
+    _, err, desk = crashdock(monkeypatch, capsys, "dispute", "tender_to_order", "clean")
+    assert desk == 2 and "show --text" in err
 
 
 class Model(BaseHTTPRequestHandler):

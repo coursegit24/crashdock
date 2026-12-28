@@ -6,10 +6,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
+from .arrivals import ArrivalSession
 from .engine import Session
 from .operations import OpsSession
 
-PACK_SESSIONS = {"money": Session, "operations": OpsSession}
+PACK_SESSIONS = {"money": Session, "operations": OpsSession, "arrivals": ArrivalSession}
 
 
 class RemoteSession:

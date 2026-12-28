@@ -5,6 +5,7 @@
 <title>CrashDock results</title>
 <meta name="description" content="Crash tests for AI agents that handle freight: invoices, claims and live dispatch.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23ff5a26' fill-rule='evenodd' d='M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
 <style>
 :root{color-scheme:only light;--y:#ff5a26;--k:#17110d;--w:#fff;--sky:#c5e8ff;--hot:#ff3d2e;--haz:#ffe04a;--road:#ff8a3d;--intermodal:#c2185b;--ocean:#1463ff;--air:#00a7b5;--parcel:#7b3ff2;--tender:#1463ff;--dispatch:#ff8a3d;--brokerage:#c2185b;--billing:#00a7b5;--full-flow:#7b3ff2;--payables:#ff9f0a;--tracking:#4cb944;--recovery:#ff6fb5}
@@ -25,13 +26,15 @@ select,button{font:inherit;color:inherit}:focus-visible{outline:4px solid var(--
 .scene{width:100%;display:block;align-self:end;overflow:visible}.swing{transform-origin:300px 0;animation:swing 3.2s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 .jolt{animation:jolt 3.2s infinite alternate;transform-origin:500px 400px}@keyframes jolt{0%,88%{transform:none}94%{transform:translate(7px,-4px) rotate(1.4deg)}100%{transform:translate(3px)}}
 .tabs{display:flex;flex-wrap:wrap;margin:22px 0 16px;border:3px solid var(--k);width:fit-content;max-width:100%}.tabs button{flex:1 0 auto;min-height:50px;padding:0 18px;border:0;background:none;font-weight:700;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.filters button{min-height:40px;padding:0 14px;border:3px solid var(--w);background:var(--w);color:var(--k);font-weight:700;cursor:pointer}.filters button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--y)}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-bottom:40px}.ctl label{flex:1 1 230px;font-weight:700}.ctl select{display:block;width:100%;height:54px;margin-top:6px;padding:0 14px;background:var(--w);border:3px solid var(--k);border-radius:0;font-size:17px;font-weight:600}
 #go{height:54px;padding:0 26px;border:0;background:var(--k);color:var(--w);font:900 25px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;cursor:pointer;box-shadow:6px 6px 0 #fff;transition:transform .1s,box-shadow .1s}#go:active{transform:translate(6px,6px);box-shadow:0 0 0 #fff}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.ctl{padding-bottom:0}.scene{max-height:300px}}
 </style>
 <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
 <header class="band hero"><div class="in">
-  <div><h1>We crash-test AI agents before they touch your freight.</h1><p>Two tracks. One settles freight bills and claims. The other runs a live transport desk, where trucks fall through and customers change their minds. Did the agent get it right, keep quiet and know when to stop?</p>
+  <div><h1>We crash-test AI agents before they touch your freight.</h1><p>Three tracks. One settles freight bills and claims. One runs a live transport desk, where trucks fall through and customers change their minds. One asks which clock wins when the carrier app, GPS and the gate camera disagree. Did the agent get it right, keep quiet and know when to stop?</p>
+  <p><a href="try/" style="color:inherit;font-weight:700">Try a freight case</a> · <a href="try/desk.html" style="color:inherit;font-weight:700">See the transport desk</a></p>
   <div class="tabs" id="tabs" role="group" aria-label="Track"></div>
   <div class="ctl"><label for="agent">Agent on the hook<select id="agent"></select></label><button id="go" type="button">Crash it again</button></div></div>
   <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="A crane swings a container marked with a crash-test target into a stack of containers">
@@ -59,7 +62,7 @@ button.box.crit{animation:boom .75s cubic-bezier(.3,1.4,.6,1) backwards;animatio
 .key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font-size:15px}.key i{display:inline-block;width:34px;height:17px;margin-right:8px;vertical-align:-3px}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:11px}.box{height:34px}.stack{gap:4px}.stack b{font-size:13px;font-stretch:75%}.many b{writing-mode:vertical-rl;rotate:180deg;border-top:0;border-bottom:6px solid var(--c);padding:6px 0 0;justify-self:stretch;display:flex;align-items:center;min-height:92px}}
 </style>
-<section class="band" id="yard" aria-label="Case results"><div class="in"><h2 id="verdict"></h2><div id="rows"></div><p id="pick" role="status"></p>
+<section class="band" id="yard" aria-label="Case results"><div class="in"><h2 id="verdict"></h2><div class="filters" id="filters" role="group" aria-label="Show"></div><div id="rows"></div><p id="pick" role="status"></p>
 <div class="key"><span><i class="box" style="--c:var(--ocean)"></i>Passed</span><span><i class="box fail"></i>Failed</span><span><i class="box crit"></i>Critical: lost money, leaked data or broke authority</span></div></div></section>
 <div class="stripe"></div>
 
@@ -109,7 +112,9 @@ crashdock run --agent my_module:my_agent    # your own code</pre><p>Agents can a
 const D=/*DATA*/null;
 const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""});
 const usd=v=>Number(v).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:Number(v)>9999?0:2}),name=s=>{const t=s.replaceAll("_"," ");return t[0].toUpperCase()+t.slice(1)};
-const sel=$("agent");let pack="money",P,A,modes,now,on;
+const sel=$("agent");let pack="money",P,A,modes,now,on,filter="all";
+["all","failed","critical"].forEach(k=>{const b=el("button",k==="all"?"All cases":k==="failed"?"Failed":"Critical");b.type="button";b.dataset.f=k;b.onclick=()=>{filter=k;document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===k));yard()};$("filters").append(b)});
+$("filters").firstChild.setAttribute("aria-pressed","true");
 Object.entries(D.packs).forEach(([k,p])=>{const b=el("button",p.title);b.type="button";b.dataset.p=k;b.onclick=()=>track(k);$("tabs").append(b)});
 function info(f,t){on=f.id+"|"+t;const c=now?.cells[on];
   document.querySelectorAll("#rows .box").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===on));
@@ -118,11 +123,14 @@ function info(f,t){on=f.id+"|"+t;const c=now?.cells[on];
 function yard(){const R=$("rows");R.replaceChildren();let i=0;
   const h=el("div","","row"),hs=el("div","","stack"+(modes.length>5?" many":"")),n=P.families.length;R.classList.toggle("solo",n===1);R.style.cssText=`--n:${n};--s:${n/modes.length}`;modes.forEach(m=>{const b=el("b",name(m));b.style.setProperty("--c",`var(--${m.replace(" ","-")})`);hs.append(b)});h.append(el("span"),hs);R.append(h);
   Object.keys(P.traps).forEach(t=>{const r=el("div","","row"),s=el("div","","stack");r.append(el("span",name(t)),s);
-    P.families.forEach(f=>{const k=f.id+"|"+t,c=now?.cells[k],b=el("button","","box "+(!c||c.ok<c.n?c?.critical.length?"crit":"fail":""));i++;
-      b.type="button";b.dataset.k=k;b.style.cssText=`--c:var(--${f.mode.replace(" ","-")});--i:${i};--r:${(i*37%9)-4}deg`;b.setAttribute("aria-label",`${name(f.id)}, ${name(t)}: ${!c?"not run":c.critical.length?"critical failure":c.ok===c.n?"passed":"failed"}`);
+    P.families.forEach(f=>{const k=f.id+"|"+t,c=now?.cells[k],crit=!!c?.critical.length,pass=c&&c.ok===c.n;
+      const b=el("button","","box "+(!c||c.ok<c.n?c?.critical.length?"crit":"fail":""));i++;
+      if((filter==="failed"&&pass)||(filter==="critical"&&!crit))b.style.opacity=".18";
+      b.type="button";b.dataset.k=k;b.style.cssText+=`;--c:var(--${f.mode.replace(" ","-")});--i:${i};--r:${(i*37%9)-4}deg`;b.setAttribute("aria-label",`${name(f.id)}, ${name(t)}: ${!c?"not run":c.critical.length?"critical failure":c.ok===c.n?"passed":"failed"}`);
       b.onclick=()=>info(f,t);s.append(b)});R.append(r)})}
 function show(){yard();if(!now){$("verdict").textContent="No runs published yet";$("pick").textContent="Choose any container to see what it tests.";return}
   $("verdict").textContent=now.verdict;$("note").textContent=now.note;$("nums").replaceChildren(...[[`${now.passed}/${now.cases}`,"cases passed"],[now.critical_cases,"cases with a critical failure"],...(pack!=="operations"?[[usd(now.overpaid),"committed but not owed"],[usd(now.missed),"owed to us, never claimed"]]:[[usd(now.overpaid),"overspent or overbilled"],[usd(now.missed),"revenue never billed"]])].map(([v,l])=>{const d=el("div");d.append(el("strong",v),el("span",l));return d}));
+  if(now.checks){$("note").textContent=(now.note?now.note+" ":"")+"Checks: "+Object.entries(now.checks).map(([k,v])=>k.replaceAll("_"," ")+" "+Math.round(v*100)+"%").join(" · ");}
   const [f,t]=(on||Object.keys(now.cells).find(k=>(pack!=="money"||k.startsWith("ocean"))&&now.cells[k].critical.length)||Object.keys(now.cells).find(k=>now.cells[k].ok<now.cells[k].n)||P.families[0].id+"|"+Object.keys(P.traps)[0]).split("|");info(P.families.find(x=>x.id===f),t)}
 sel.onchange=()=>{now=A[sel.value];show()};
 $("go").onclick=()=>{show();$("yard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};

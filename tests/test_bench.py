@@ -179,6 +179,11 @@ def test_unknown_names_are_rejected():
             agents.load(bad)
     with pytest.raises(ValueError):
         suite(1, ["rocket"])
+    from crashdock.packs import check_case, open_session
+    with pytest.raises(ValueError, match="Unknown case"):
+        open_session("nope", "clean", 1)
+    with pytest.raises(ValueError, match="Unknown trap"):
+        check_case("road_detention", "cleanish")
     assert len(FLAWS) == len(TRAPS)
 
 

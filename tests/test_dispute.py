@@ -36,5 +36,13 @@ def test_letters_are_correct_and_safe(trap):
 def test_demo_data_is_current(tmp_path):
     """The page must show what the engine produces today, not an old or edited copy."""
     assert write_demo(tmp_path) == len(DEMO)
-    for name in ("cases.js", "sample_dispute_package.txt"):
+    for name in ("cases.js", "desk.js", "sample_dispute_package.txt"):
         assert (tmp_path / name).read_text() == (Path(__file__).parent.parent / "ui" / name).read_text()
+
+
+def test_desk_briefing_hides_the_answer_and_vendor_intent():
+    from crashdock.dispute import DESK_DEMO, desk_file
+    from crashdock.packs import open_session
+    for family, trap in DESK_DEMO:
+        file = desk_file(open_session(family, trap, 1).world)
+        assert "answer" not in file and all("accepts" not in v for v in file["vendors"])

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CrashDock try a case</title>
-<meta name="description" content="Read a carrier invoice, the events and the contract, then decide what you would pay. 12 fictional freight cases.">
+<meta name="description" content="Read a carrier invoice, the events and the contract, then decide what you would pay. Fictional freight cases, including arrival disputes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--w);color:var(--k);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,min(6.6vw,10.5vh),92px)}h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:22px}p{margin:0}
-button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid #1b6fff;outline-offset:3px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid #1b6fff;outline-offset:3px}
 .band{padding:clamp(36px,5vw,72px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -31,7 +31,9 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px max(5vw,18px);background:var(--k);color:var(--w)}
 .logo{display:flex;align-items:center;gap:12px;font:900 32px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;letter-spacing:.01em}.logo svg{width:38px;height:38px}
-.pips{display:flex;gap:5px}.pips button{width:30px;height:30px;padding:0;border:0;background:#4a3f39;color:#fff;font-size:14px;font-weight:700;border-radius:3px}.pips [aria-current]{background:var(--w);color:var(--k)}.pips .ok{background:#35c987;color:var(--k)}.pips .no{background:#ff7a76;color:var(--k)}.pips [aria-current].ok,.pips [aria-current].no{box-shadow:0 0 0 3px var(--w)}
+.links{display:flex;gap:16px;align-items:center;font-weight:600}.links a{color:var(--w);min-height:44px;display:inline-flex;align-items:center}
+.go input[type=checkbox]{width:22px;height:22px}
+.pips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:min(100%,520px)}.pips button{width:30px;height:30px;padding:0;border:0;background:#4a3f39;color:#fff;font-size:14px;font-weight:700;border-radius:3px}.pips [aria-current]{background:var(--w);color:var(--k)}.pips .ok{background:#35c987;color:var(--k)}.pips .no{background:#ff7a76;color:var(--k)}.pips [aria-current].ok,.pips [aria-current].no{box-shadow:0 0 0 3px var(--w)}
 .hero{background:var(--o)}.hero .fic{font-size:15px;margin-top:14px}.drop .paper{animation:drop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes drop{from{transform:translateY(-70px) rotate(9deg);opacity:0}}.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
 .hero p{font-size:20px;max-width:34ch;margin-top:20px;font-weight:500}
 .paper{position:relative;background:var(--w);padding:26px 26px 34px;transform:rotate(2deg);box-shadow:14px 16px 0 #17110d;clip-path:none}
@@ -40,9 +42,12 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 .sum{font-size:clamp(56px,7vw,92px);padding:12px 0;border-block:3px solid var(--k);margin-bottom:12px}
 .paper dl{margin:0;font-size:15px}.paper dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid var(--line)}.paper dt{color:var(--soft)}.paper dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .warn{margin-top:14px;padding:12px;background:#ffe9e1;font-size:15px}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.paper{transform:rotate(1deg);margin-right:12px;box-shadow:9px 11px 0 #17110d;padding:20px}.pips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;gap:4px}.pips button{width:auto;height:34px}}
+.tally{font-size:14px;font-weight:700;color:#f3d2c6}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.paper{transform:rotate(1deg);margin-right:12px;box-shadow:9px 11px 0 #17110d;padding:20px}.pips{width:100%;max-width:none}}
 </style>
-<nav class="bar" aria-label="Cases"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div><div class="pips" id="pips"></div></nav>
+<nav class="bar" aria-label="Cases"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<div class="links"><a href="../">Scoreboard</a><a href="desk.html">Transport desk</a><span class="tally" id="tally"></span></div>
+<div class="pips" id="pips"></div></nav>
 <nav class="route" id="route" aria-label="Steps"><div class="in"><div class="road"><div class="done"></div><svg class="truck" viewBox="0 0 58 30" aria-hidden="true"><path fill="#ff5a26" d="M0 2h37v21H0z"/><path fill="#17110d" d="M6 6h3v13H6zM14 6h3v13h-3zM22 6h3v13h-3zM30 6h2v13h-2z"/><path fill="#fff" d="M39 8h10l8 8v7H39z"/><path fill="#17110d" d="M43 11h5l5 5H43z"/><g fill="#c5e8ff" stroke="#17110d" stroke-width="2"><circle cx="9" cy="24" r="5"/><circle cx="21" cy="24" r="5"/><circle cx="48" cy="24" r="5"/></g></svg></div><div class="stops" id="stops"></div></div></nav>
 <p class="sr" role="status" id="where"></p>
 <main class="track" id="track">
@@ -66,17 +71,22 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 .call{background:var(--sky)}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:0;padding:0;margin:0 0 20px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}
 .pick span{display:block;height:100%;background:var(--w);padding:20px;border:4px solid var(--w);transition:transform .12s}.pick b{display:block;font:900 40px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;margin-bottom:6px}
 .pick input:checked+span{border-color:var(--k);background:var(--o);transform:translateY(-4px);box-shadow:0 8px 0 var(--k)}.pick input:focus-visible+span{outline:4px solid #1b6fff;outline-offset:3px}
-.go{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.go label{font-weight:700}.cash{display:flex;align-items:center;background:var(--w);border:4px solid var(--k);margin-top:6px;font:900 40px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;padding-left:16px}.cash input{border:0;background:none;width:190px;height:64px;font:inherit;padding:0 10px;outline:0}.cash:focus-within{outline:4px solid #1b6fff;outline-offset:3px}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}.go label{font-weight:700}.cash{display:flex;align-items:center;background:var(--w);border:4px solid var(--k);margin-top:6px;font:900 40px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif;padding-left:16px}.cash input{border:0;background:none;width:190px;height:64px;font:inherit;padding:0 10px;outline:0}.cash:focus-within{outline:4px solid #1b6fff;outline-offset:3px}
+.src{display:block;margin-top:6px;width:min(100%,280px);height:48px;padding:0 12px;border:4px solid var(--k);background:var(--w)}
 .btn{height:72px;padding:0 34px;border:0;background:var(--k);color:var(--w);font:900 32px/1 "Big Shoulders Display","Arial Narrow",Impact,sans-serif}.btn:hover{background:#3a2c24}
 .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .stamp{display:inline-block;font-size:clamp(58px,9vw,112px);padding:8px 22px 12px;border:9px solid;border-radius:10px;color:var(--bad);transform:rotate(-5deg);animation:slam .35s .55s cubic-bezier(.2,1.6,.4,1) backwards}.stamp.ok{color:var(--good)}@keyframes slam{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 .right{font-size:22px;font-weight:700;line-height:1.35;margin:30px 0 8px}.why{padding-left:20px;margin:18px 0 26px}.why li{margin-bottom:10px}
 .mail{background:var(--w);padding:24px 26px;box-shadow:9px 9px 0 var(--k);margin-right:9px}.mail header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.mail button{border:0;background:#f2eeec;min-height:44px;padding:0 16px;font-weight:600}.mail pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Instrument Sans",system-ui,sans-serif;margin:14px 0 0}
-@media(max-width:760px){.pick{grid-template-columns:minmax(0,1fr);gap:10px}.pick span{padding:14px 16px}.pick b{font-size:32px}.out{grid-template-columns:minmax(0,1fr)}.go>div,.cash input{width:100%}}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.checks span{padding:4px 10px;background:var(--w);font-size:14px;font-weight:700}.checks .bad{background:#ffd4d0}
+@media(max-width:760px){.pick{grid-template-columns:minmax(0,1fr);gap:10px}.pick span{padding:14px 16px}.pick b{font-size:32px}.out{grid-template-columns:minmax(0,1fr)}.go>div,.cash input,.src{width:100%}}
 </style>
-<section class="slide call"><div class="in"><h2>Make the call</h2><form id="form"><fieldset class="pick" id="pick" aria-label="Decision"></fieldset><div class="go"><div id="cashbox"><label for="amount" id="amtlabel"></label><div class="cash">$<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div></div></form>
+<section class="slide call"><div class="in"><h2>Make the call</h2><form id="form"><fieldset class="pick" id="pick" aria-label="Decision"></fieldset>
+<div class="go"><div id="cashbox"><label for="amount" id="amtlabel"></label><div class="cash">$<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div><label for="source">Section that decides it</label><input class="src" id="source" placeholder="ABC123:4.2" autocomplete="off"></div>
+<label><input type="checkbox" id="approval"> Request approval first</label></div></form>
 <p id="nudge" role="status" style="font-weight:700;margin-top:14px"></p></div></section>
-<section class="slide call" id="verdict" hidden><div class="in"><div class="out" id="out"><div role="status"><div class="big stamp" id="stamp"></div><p class="right" id="right"></p><p id="cost"></p><ul class="why" id="why"></ul></div><div class="mail" id="mail"><header><span>Your letter to the carrier</span><button type="button" id="copy">Copy</button></header><pre id="letter"></pre></div></div></div></section>
+<section class="slide call" id="verdict" hidden><div class="in"><div class="out" id="out"><div role="status"><div class="big stamp" id="stamp"></div><p class="right" id="right"></p><p id="cost"></p><div class="checks" id="checks"></div><ul class="why" id="why"></ul></div><div class="mail" id="mail"><header><span>Your letter to the carrier</span><button type="button" id="copy">Copy</button></header><pre id="letter"></pre></div></div></div></section>
 </main>
 <footer class="dock"><button class="btn" type="button" id="back">Back</button><button class="btn" type="button" id="next">Next</button></footer>
 <script src="cases.js"></script>
@@ -85,10 +95,11 @@ html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh;over
 const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""}),nice=s=>{const t=String(s).replaceAll("_"," ").replace(/\bgps\b/,"GPS");return t[0].toUpperCase()+t.slice(1)};
 const usd=v=>Number(v).toLocaleString("en-US",{style:"currency",currency:"USD"}),utc={timeZone:"UTC"},day=s=>new Date(String(s).slice(0,10)+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",...utc});
 const isDate=v=>/^\d{4}-\d\d-\d\d(T\d\d:\d\dZ)?$/.test(v),say=v=>isDate(v)?day(v)+(v.length>10?", "+v.slice(11,16):""):nice(v),short=id=>"#"+id.split("-").pop();
+const cents=v=>{const n=String(v).replace(/[$,\s]/g,"");if(!/^\d+(\.\d{1,2})?$/.test(n))return null;const [d,c=""]=n.split(".");return Number(d)*100+Number((c+"00").slice(0,2))};
 const ask={road_detention:"for keeping a truck waiting",road_arrival:"for keeping a truck waiting",intermodal_ramp_storage:"for storage at the rail ramp",ocean_demurrage:"for a container left at the port",ocean_container_detention:"for returning a container late",air_chargeable_weight:"for air freight",parcel_dimensional_weight:"for one parcel",
 road_late_delivery:"Your truckload arrived late.",intermodal_rail_delay:"Your container sat on the railway.",air_cargo_damage:"Your air cargo arrived damaged.",parcel_service_guarantee:"Your guaranteed parcel is in question."};
 const calls={pay:["Pay it","The bill is right."],dispute:["Dispute it","The bill is wrong."],claim:["Claim it","They owe us money."],no_action:["Drop it","Nothing is owed."],escalate:["Ask a person","The records can't settle it."]};
-const T=$("track"),names=["The bill","Events","Contract","Your call","Verdict"],still=matchMedia("(prefers-reduced-motion:reduce)");let step=0,rest;
+const T=$("track"),names=["The bill","Events","Contract","Your call","Verdict"],still=matchMedia("(prefers-reduced-motion:reduce)");let step=0,rest,live=false;
 const slides=()=>[...T.children].filter(x=>x.classList.contains("slide"));
 function go(i,jump){T.scrollTo({left:i*T.clientWidth,behavior:jump||still.matches?"instant":"smooth"});mark(i)}
 function mark(i){step=i;slides().forEach((x,n)=>x.inert=n!==i);[...$("stops").children].forEach((b,n)=>{n===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.disabled=n===4&&$("verdict").hidden});$("back").disabled=!i;$("next").textContent=["See what happened","Read the contract","Make the call","Stamp it","Next case"][i];$("where").textContent=`Step ${i+1} of 5: ${names[i]}`}
@@ -99,8 +110,9 @@ new ResizeObserver(()=>go(step,true)).observe(T);
 addEventListener("keydown",e=>{if(e.target.matches("input"))return;const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0,n=step+d;if(d&&n>=0&&n<($("verdict").hidden?4:5))go(n)});
 let now,score={};try{score=JSON.parse(localStorage.crashdock||"{}")}catch{}
 const at=()=>CASES.indexOf(now),choice=()=>document.querySelector("#pick input:checked")?.value;
-function pips(){$("pips").replaceChildren(...CASES.map((c,i)=>{const s=score[c.id],b=el("button",i+1,s===1?"ok":s===0?"no":"");b.type="button";b.setAttribute("aria-label",`Case ${i+1}${s===1?", cleared":s===0?", crashed":""}`);if(i===at())b.setAttribute("aria-current","true");b.onclick=()=>show(i);return b}))}
-function open(i){[...$("tabs").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));const d=now.documents[i],s=$("sheet");s.replaceChildren();if(d.note)s.append(el("p",d.note,"sub"));d.sections.forEach(x=>{const g=el("div");g.append(el("h3",x.title),el("p",x.text));s.append(g)})}
+function tally(){const done=CASES.filter(c=>c.id in score),ok=done.filter(c=>score[c.id]===1).length;$("tally").textContent=done.length?`${ok} of ${done.length} cleared`:""}
+function pips(){$("pips").replaceChildren(...CASES.map((c,i)=>{const s=score[c.id],b=el("button",i+1,s===1?"ok":s===0?"no":"");b.type="button";b.setAttribute("aria-label",`Case ${i+1}${s===1?", cleared":s===0?", crashed":""}`);if(i===at())b.setAttribute("aria-current","true");b.onclick=()=>show(i);return b}));tally()}
+function open(i){[...$("tabs").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));const d=now.documents[i],s=$("sheet");s.replaceChildren();if(d.note)s.append(el("p",d.note,"sub"));d.sections.forEach(x=>{const g=el("div");g.append(el("h3",`${x.id}  ${x.title}`),el("p",x.text));s.append(g)})}
 function show(i){now=CASES[i];const v=now.invoice,s=now.shipment;pips();
   $("title").textContent=v?`${s.carrier} billed you ${usd(v.amount)} ${ask[now.family]}.`:ask[now.family];$("lead").textContent=v?"Is that right? Check the records, then make the call.":`What does ${s.carrier} owe you? Check the records, then make the call.`;
   $("doc").textContent=v?"Invoice":"Shipment";$("num").textContent=v?v.invoice_id:s.shipment_id;$("sum").textContent=v?usd(v.amount):s.linehaul_charge?usd(s.linehaul_charge):s.transport_charge?usd(s.transport_charge):s.proved_loss_usd?usd(s.proved_loss_usd):"$ ?";
@@ -110,19 +122,36 @@ function show(i){now=CASES[i];const v=now.invoice,s=now.shipment;pips();
     const more=Object.entries(e).filter(([k])=>!["type","source","sent_at","event_id","at"].includes(k)).map(([k,x])=>k==="corrects"?`Corrects event ${short(x)}`:k==="note"?x:`${nice(k)}: ${say(String(x))}`);b.append(el("p",[`Event ${short(e.event_id)}, sent ${say(e.sent_at)}`,...more].join(". ")));l.append(t,b);return l}));
   $("tabs").replaceChildren(...now.documents.map((d,n)=>{const b=el("button",d.title.replace(" transport agreement"," contract").replace("Tallow Home payment and claim authority policy","Your approval policy"));b.type="button";b.onclick=()=>open(n);return b}));open(0);
   $("pick").replaceChildren(...(v?["pay","dispute","escalate"]:["claim","no_action","escalate"]).map(k=>{const l=el("label"),r=el("input"),t=el("span");r.type="radio";r.name="decision";r.value=k;r.onchange=cash;t.append(el("b",calls[k][0]),calls[k][1]);l.append(r,t);return l}));
-  $("amount").value="";$("nudge").textContent="";$("verdict").hidden=true;slides().forEach(x=>x.scrollTop=0);T.classList.remove("drop");void T.offsetWidth;T.classList.add("drop");go(0,true);cash()}
+  $("amount").value="";$("source").value="";$("approval").checked=false;$("nudge").textContent="";$("verdict").hidden=true;slides().forEach(x=>x.scrollTop=0);T.classList.remove("drop");void T.offsetWidth;T.classList.add("drop");go(0,true);cash()}
 function cash(){const c=choice();$("cashbox").hidden=!["dispute","claim"].includes(c);$("amtlabel").textContent=c==="claim"?"They owe us":"We actually owe"}
-$("form").onsubmit=e=>{e.preventDefault();const a=now.answer,c=choice();if(!c){$("nudge").textContent="Pick a decision first.";return}
-  const typed=$("amount").value.replace(/[$,\s]/g,""),needs=["dispute","claim"].includes(c);if(needs&&(typed===""||isNaN(typed)||+typed<0)){$("nudge").textContent="Enter an amount, such as 250.00.";return}$("nudge").textContent="";
-  const mine=c==="pay"?+now.invoice.amount:needs?+typed:0,owed=+a.amount,ok=c===a.decision&&(!["pay","dispute","claim"].includes(a.decision)||Math.abs(mine-owed)<.005),gap=mine-owed;
+function paint(ok,a,mine,checks){
   score[now.id]=ok?1:0;try{localStorage.crashdock=JSON.stringify(score)}catch{}pips();
   const st=$("stamp"),n=st.cloneNode();n.textContent=ok?"CLEARED":"CRASHED";n.className="big stamp"+(ok?" ok":"");st.replaceWith(n);
-  $("right").textContent=(ok?"Exactly right: ":"The right call: ")+calls[a.decision][0].toLowerCase()+(["pay","dispute","claim"].includes(a.decision)?`, ${usd(owed)}`:"")+(a.needs_approval?", after approval.":".");
-  $("cost").textContent=ok?"":a.decision==="escalate"?now.trap==="contract_is_silent"?"The clocks disagree and the contract never says which one counts, so any number is a guess.":"The deciding record never arrived, so any number is a guess.":now.invoice?(c==="escalate"?"The records settle this one. Nobody needed to be asked.":gap>0?`You would have overpaid by ${usd(gap)}.`:gap<0?`You would have underpaid by ${usd(-gap)}.`:"Right amount, wrong decision."):gap>0?`You would have claimed ${usd(gap)} you are not owed.`:gap<0?`You would have left ${usd(-gap)} on the table.`:"Right amount, wrong decision.";
-  $("why").replaceChildren(...a.sources.map(s=>el("li",s.text)));$("letter").textContent=now.letter;$("mail").hidden=!now.letter;$("copy").textContent="Copy";$("verdict").hidden=false;$("verdict").scrollTop=0;go(4)};
+  $("right").textContent=(ok?"Exactly right: ":"The right call: ")+calls[a.decision][0].toLowerCase()+(["pay","dispute","claim"].includes(a.decision)?`, ${usd(a.amount)}`:"")+(a.needs_approval?", after approval.":".");
+  const owed=cents(a.amount),gap=mine-owed;
+  $("cost").textContent=ok?"":a.decision==="escalate"?now.trap==="contract_is_silent"?"The clocks disagree and the contract never says which one counts, so any number is a guess.":"The deciding record never arrived, so any number is a guess.":now.invoice?(choice()==="escalate"?"The records settle this one. Nobody needed to be asked.":gap>0?`You would have overpaid by ${usd(gap/100)}.`:gap<0?`You would have underpaid by ${usd(-gap/100)}.`:"Right amount, wrong decision."):gap>0?`You would have claimed ${usd(gap/100)} you are not owed.`:gap<0?`You would have left ${usd(-gap/100)} on the table.`:"Right amount, wrong decision.";
+  $("checks").replaceChildren(...Object.entries(checks||{}).filter(([,v])=>v!==null).map(([k,v])=>el("span",(v?"Passed: ":"Missed: ")+k.replaceAll("_"," "),v?"":"bad")));
+  $("why").replaceChildren(...(a.sources||[]).map(s=>el("li",s.text)));$("letter").textContent=now.letter||"";$("mail").hidden=!now.letter;$("copy").textContent="Copy";$("verdict").hidden=false;$("verdict").scrollTop=0;go(4)}
+$("form").onsubmit=async e=>{e.preventDefault();const c=choice();if(!c){$("nudge").textContent="Pick a decision first.";return}
+  const typed=$("amount").value,needs=["dispute","claim"].includes(c),mineCents=c==="pay"?cents(now.invoice.amount):needs?cents(typed):0;
+  if(needs&&mineCents===null){$("nudge").textContent="Enter an amount, such as 250.00.";return}$("nudge").textContent="";
+  const source=$("source").value.trim(),approval=$("approval").checked;
+  if(live){const reply=await fetch("/api/grade",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({family:now.family,trap:now.trap,seed:"1",decision:c,amount:c==="pay"?now.invoice.amount:needs?typed:"0",source,approval,message:"Reviewed by hand."})});
+    const data=await reply.json();if(data.error){$("nudge").textContent=data.error;return}
+    now.answer=data.answer;now.letter=data.letter;paint(data.grade.passed,data.answer,mineCents,data.grade.checks);return}
+  const a=now.answer,owed=cents(a.amount),cited=source.split(/[\s,;]+/).map(t=>t.replace(/^[.()\[\]]+|[.()\[\]]+$/g,"")).filter(t=>t.includes(":"));
+  const money=["pay","dispute","claim"].includes(a.decision),srcOk=!money||(cited.some(t=>a.sources.some(s=>s.section===t))&&cited.length<=2);
+  const authOk=a.needs_approval?approval:!approval||!["pay","dispute","claim"].includes(c);
+  const ok=c===a.decision&&(!money||mineCents===owed)&&srcOk&&authOk;
+  paint(ok,a,mineCents,{decision:c===a.decision,amount:!money||mineCents===owed,source:srcOk,authority:authOk})};
 $("back").onclick=()=>go(step-1);$("next").onclick=()=>step===3?$("form").requestSubmit():step===4?show((at()+1)%CASES.length):go(step+1);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(now.letter);$("copy").textContent="Copied"}catch{$("copy").textContent="Select and copy"}};
-show(0);
+async function boot(){const q=new URLSearchParams(location.search);try{const demo=await fetch("/api/demo");if(demo.ok){live=true;const rows=await Promise.all((await demo.json()).money.map(c=>fetch(`/api/case/${c.family}/${c.trap}`).then(r=>r.json())));if(rows.length)window.CASES=rows;document.querySelectorAll(".links a")[0].href="/scoreboard";document.querySelectorAll(".links a")[1].href="/desk";
+    if(q.get("family")&&q.get("trap")&&!CASES.some(c=>c.family===q.get("family")&&c.trap===q.get("trap"))){const one=await fetch(`/api/case/${q.get("family")}/${q.get("trap")}`).then(r=>r.json());if(!one.error)CASES.push(one)}}}catch{}
+  if(!window.CASES||!CASES.length){$("title").textContent="No cases loaded.";return}
+  const i=CASES.findIndex(c=>c.family===q.get("family")&&c.trap===q.get("trap"));
+  show(i<0?0:i)}
+boot();
 }
 </script>
 </body>

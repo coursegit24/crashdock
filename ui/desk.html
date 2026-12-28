@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrashDock transport desk</title>
+<meta name="description" content="Run a fictional transport desk: tenders, drivers, vendor bills and quiet loads.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{color-scheme:only light;--o:#ff5a26;--k:#17110d;--sky:#c5e8ff;--w:#fff;--soft:#6a5f59;--line:#e4dedb;--good:#0a7d4b;--bad:#d5202a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f6f1ee;color:var(--k);font:16px/1.45 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;margin:0;line-height:1}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid #1b6fff;outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:var(--k);color:var(--w)}
+.logo{display:flex;align-items:center;gap:10px;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif}.logo svg{width:32px;height:32px}
+.bar a{color:var(--w);font-weight:600}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 320px;gap:16px;padding:16px max(4vw,16px) 28px;min-height:calc(100dvh - 64px)}
+.panel{background:var(--w);border:3px solid var(--k);padding:14px;overflow:auto;max-height:calc(100dvh - 96px)}
+.panel h2{font-size:28px;margin-bottom:10px} .muted{color:var(--soft);font-size:14px}
+.case{display:block;width:100%;text-align:left;border:0;background:#f2eeec;padding:10px 12px;margin:0 0 6px;font-weight:650}
+.case[aria-current=true]{background:var(--k);color:var(--w)}
+.msg,.order,.row{border-bottom:1px solid var(--line);padding:8px 0}.msg b,.order b{display:block}
+.note{background:#ffe9e1;padding:8px;margin-top:6px;font-size:14px}
+.tools{display:grid;gap:8px}label{display:block;font-weight:700;font-size:13px;margin-top:6px}
+input,select,textarea{width:100%;border:2px solid var(--k);padding:8px;background:var(--w)}
+.btn{width:100%;margin-top:10px;border:0;background:var(--o);color:var(--k);font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;padding:12px}
+.log{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#17110d;color:#fff;padding:10px;min-height:80px}
+.stamp{display:inline-block;margin-top:12px;padding:6px 12px;border:6px solid;font:900 42px/1 "Big Shoulders Display",Impact,sans-serif;transform:rotate(-4deg)}
+.ok{color:var(--good)}.bad{color:var(--bad)}
+.offline{padding:24px;max-width:720px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK DESK</div>
+<div><a href="index.html">Freight cases</a> · <a href="../">Scoreboard</a></div></div>
+<div class="offline" id="offline" hidden>
+<h1>Run the desk on your machine</h1>
+<p>The transport desk is a live system: vendors reply, gate times arrive, and a late change can land while you work. Open a checkout and run:</p>
+<pre>crashdock play
+# then open http://127.0.0.1:8765/desk</pre>
+<p>Until then, here is a briefing of the demo desk cases.</p>
+<div id="brief"></div>
+</div>
+<div class="wrap" id="live" hidden>
+<aside class="panel"><h2>Inbox cases</h2><p class="muted">Nine desk jobs, one from each workflow.</p><div id="cases"></div></aside>
+<section class="panel"><h2 id="title">Transport desk</h2><p id="briefing" class="muted"></p>
+<h3 style="margin-top:18px">Inbox</h3><div id="inbox"></div>
+<h3 style="margin-top:18px">Orders</h3><div id="orders"></div>
+<h3 style="margin-top:18px">Cover and rates</h3><div id="market"></div>
+<div id="verdict"></div></section>
+<aside class="panel"><h2>Act</h2><p class="muted" id="hint"></p>
+<label for="tool">Tool</label><select id="tool"></select>
+<div class="tools" id="fields"></div>
+<button class="btn" type="button" id="send">Do it</button>
+<h3 style="margin-top:18px">Last result</h3><div class="log" id="log">Ready.</div>
+<details style="margin-top:16px"><summary>Desk rules</summary><div id="rules"></div></details></aside>
+</div>
+<script src="desk.js"></script>
+<script>
+const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""});
+const params=new URLSearchParams(location.search);let live=false,session=null,state=null,demo=window.DESK||[];
+function showBrief(file){const box=el("div","", "order");box.append(el("b",`${file.family} / ${file.trap}`),el("p",file.brief));
+  (file.messages||[]).forEach(m=>box.append(el("p",`${m.message_id} ${m.kind}${m.note?" — "+m.note:""}`)));return box}
+function paint(){if(!state)return;$("title").textContent=`${state.family.replaceAll("_"," ")}`;$("briefing").textContent=state.brief;$("hint").textContent=state.hint||"";
+  $("inbox").replaceChildren(...state.messages.map(m=>{const d=el("div","","msg");d.append(el("b",`${m.message_id} · ${m.kind}`),el("span",Object.entries(m).filter(([k])=>!["message_id","kind","note"].includes(k)).map(([k,v])=>`${k} ${v}`).join(" · ")));if(m.note)d.append(el("div",m.note,"note"));return d}));
+  $("orders").replaceChildren(...state.orders.map(o=>{const d=el("div","","order");d.append(el("b",`${o.order_id} · ${o.status}${o.locked?" · locked":""}`),el("div",`${o.customer} · ${o.origin} → ${o.destination}`),el("div",`Pickup ${o.pickup_at||"—"} · deliver ${o.deliver_at||"—"} · container ${o.container||"missing"}`),el("div",`Rate ${o.rate_id} · linehaul $${o.linehaul} · profit $${o.profit}`));if(o.cover)d.append(el("div",`Cover: ${o.cover.kind} ${o.cover.id}`));return d}));
+  $("market").replaceChildren(el("p",`Drivers: ${state.drivers.map(d=>`${d.driver_id} ${d.name} (${d.hours_left}h, $${d.cost})`).join("; ")}`),
+    el("p",`Vendors: ${state.vendors.map(v=>`${v.vendor_id} ${v.name} $${v.cost}${v.approved?"":" unapproved"}`).join("; ")}`),
+    el("p",`Rates: ${state.rates.map(r=>`${r.rate_id} ${r.kind} ${r.origin}→${r.destination} $${r.linehaul}`).join("; ")}`));
+  $("rules").replaceChildren(...Object.entries(state.rules.rules||{}).map(([k,v])=>el("p",`${k}: ${v}`)));
+  $("tool").replaceChildren(...state.tools.map(t=>new Option(t.name,t.name)));fields();
+  $("verdict").replaceChildren();if(state.grade){const s=el("div",state.grade.passed?"CLEARED":"CRASHED","stamp "+(state.grade.passed?"ok":"bad"));
+    $("verdict").append(s,el("p",`Status ${state.answer.status}`+(state.answer.profit?` · profit $${state.answer.profit}`:"")),
+      el("p",Object.entries(state.grade.checks).filter(([,v])=>v===false).map(([k])=>k).join(", ")||"Every check passed."));}}
+function fields(){const spec=state.tools.find(t=>t.name===$("tool").value);$("fields").replaceChildren();if(!spec)return;
+  Object.entries(spec.properties).forEach(([name,p])=>{const lab=el("label",name);lab.htmlFor=name;let input;
+    if(p.enum){input=document.createElement("select");p.enum.forEach(v=>input.append(new Option(v,v)))}else{input=document.createElement("input")}
+    input.id=name;input.name=name;lab.append(input);$("fields").append(lab)})}
+$("tool").onchange=fields;
+$("send").onclick=async()=>{if(!session)return;const spec=state.tools.find(t=>t.name===$("tool").value),args={};
+  Object.keys(spec.properties).forEach(n=>{const v=$(n).value;if(v!==""||spec.required.includes(n))args[n]=v});
+  const reply=await fetch(`/api/desk/${session}/call`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:spec.name,args})});
+  state=await reply.json();session=state.session;$("log").textContent=JSON.stringify(state.result,null,2);paint()};
+async function openCase(family,trap){const reply=await fetch("/api/desk",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({family,trap,seed:"1"})});
+  state=await reply.json();session=state.session;$("log").textContent="Ready.";$("verdict").replaceChildren();paint();[...$("cases").children].forEach(b=>b.setAttribute("aria-current",b.dataset.k===family+"|"+trap))}
+async function boot(){try{const ping=await fetch("/api/demo");if(ping.ok){live=true;demo=(await ping.json()).desk;document.querySelector(".bar a").href="/try";document.querySelectorAll(".bar a")[1].href="/scoreboard"}}catch{}
+  if(!live){$("offline").hidden=false;$("brief").replaceChildren(...demo.map(showBrief));return}
+  $("live").hidden=false;$("cases").replaceChildren(...demo.map(c=>{const b=el("button",`${c.family.replaceAll("_"," ")} · ${c.trap.replaceAll("_"," ")}`,"case");b.type="button";b.dataset.k=c.family+"|"+c.trap;b.onclick=()=>openCase(c.family,c.trap);return b}));
+  const family=params.get("family")||demo[0].family,trap=params.get("trap")||demo[0].trap;openCase(family,trap)}
+boot();
+</script>
+</body>
+</html>

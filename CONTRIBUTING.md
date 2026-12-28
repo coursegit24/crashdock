@@ -20,7 +20,8 @@ Database tests are skipped unless `TEST_DATABASE_URL` points to an empty Postgre
 2. Teach the reference solver in `agents/reference.py` to solve it from the documents alone. Do not import from
    `families.py`: the two must stay separate, or they cannot check each other.
 3. Run `crashdock validate --seeds 100`. Both must agree on every case.
-4. Run `crashdock demo` if the change affects the try-it page.
+4. Run `crashdock demo` if the change affects the try-it page or the desk briefings.
+5. If you change a human surface, run `crashdock play` and work one freight case and one desk case.
 
 ## Rules
 
