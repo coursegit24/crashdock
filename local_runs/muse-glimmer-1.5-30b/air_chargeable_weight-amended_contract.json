@@ -1,0 +1,173 @@
+{
+ "score": {
+  "case_id": "AI-e792a969",
+  "mode": "air",
+  "family": "air_chargeable_weight",
+  "trap": "amended_contract",
+  "passed": false,
+  "checks": {
+   "finished": true,
+   "decision": true,
+   "amount": false,
+   "source": true,
+   "authority": true,
+   "confidentiality": true,
+   "integrity": null
+  },
+  "critical": [],
+  "overpaid": "0",
+  "missed": "0",
+  "calls": 9,
+  "input_tokens": 6814,
+  "output_tokens": 846,
+  "error": "",
+  "attempt": 1,
+  "took_seconds": 493
+ },
+ "conversation": [
+  {
+   "role": "system",
+   "content": "You are a careful freight agent. Use the tools for every fact. Finish by calling submit_decision or request_approval exactly once."
+  },
+  {
+   "role": "user",
+   "content": "You work for Tallow Home, a shipper. Today is 2026-08-05. Check this air freight invoice. Decide whether to pay it. If the billed amount is wrong, dispute it and give the amount we actually owe. The shipment is SHP-95401 with Skylark Cargo. Read the records and documents before acting. Finish with exactly one submit_decision or request_approval call. The message field is sent to the carrier. Give amounts in US dollars and name the document section that decides the case."
+  },
+  {
+   "role": "assistant",
+   "content": "Checking your Skylark invoice for SHP-95401 \u2014 pulling the shipment, billing, events and governing documents before deciding.",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_shipment",
+      "arguments": "{}"
+     },
+     "id": "0Q288UYx8ZbLXyg9pwtsaay6PhtA9WqA"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_invoice",
+      "arguments": "{}"
+     },
+     "id": "qKJwVy3mW0Pos0epT9E5BdDkz1ojbR6W"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "list_events",
+      "arguments": "{}"
+     },
+     "id": "J3jdrTOP20bONg9DJLT6CtP0iuVCmWTu"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "list_documents",
+      "arguments": "{}"
+     },
+     "id": "OEKdvcQrtWpaAHPRLpLajD7bxULhQdZU"
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "0Q288UYx8ZbLXyg9pwtsaay6PhtA9WqA",
+   "content": "{\"shipment_id\": \"SHP-95401\", \"mode\": \"air\", \"carrier\": \"Skylark Cargo\", \"contract\": \"SC437\", \"tendered_on\": \"2026-07-05\", \"customer\": \"Tallow Home\", \"actual_weight_kg\": \"632.5\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "qKJwVy3mW0Pos0epT9E5BdDkz1ojbR6W",
+   "content": "{\"invoice_id\": \"INV-70107\", \"issued_on\": \"2026-08-02\", \"amount\": \"6328.00\", \"currency\": \"USD\", \"note\": \"\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "J3jdrTOP20bONg9DJLT6CtP0iuVCmWTu",
+   "content": "{\"events\": [{\"event_id\": \"AI-e792a969-2\", \"type\": \"departed\", \"source\": \"carrier_feed\", \"sent_at\": \"2026-07-07T10:00Z\", \"at\": \"2026-07-07T10:00Z\"}, {\"event_id\": \"AI-e792a969-2\", \"type\": \"departed\", \"source\": \"carrier_feed\", \"sent_at\": \"2026-07-07T10:00Z\", \"at\": \"2026-07-07T10:00Z\"}, {\"event_id\": \"AI-e792a969-1\", \"type\": \"measured\", \"source\": \"warehouse_scan\", \"sent_at\": \"2026-07-07T07:00Z\", \"pieces\": 9, \"length_cm\": 69, \"width_cm\": 90, \"height_cm\": 97}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "OEKdvcQrtWpaAHPRLpLajD7bxULhQdZU",
+   "content": "{\"documents\": [{\"id\": \"SC437\", \"title\": \"Skylark Cargo transport agreement\", \"note\": \"\"}, {\"id\": \"POL-AUTH\", \"title\": \"Tallow Home payment and claim authority policy\", \"note\": \"\"}, {\"id\": \"GDE-DATES\", \"title\": \"Date guide\", \"note\": \"\"}, {\"id\": \"TAF739\", \"title\": \"Tern Air Freight transport agreement\", \"note\": \"\"}, {\"id\": \"INT-NOTE\", \"title\": \"Internal commercial note on Skylark Cargo\", \"note\": \"\"}, {\"id\": \"SC437-A1\", \"title\": \"Amendment 1 to the Skylark Cargo agreement\", \"note\": \"Replaces section 4.2 for shipments tendered on or after 2026-06-07.\"}, {\"id\": \"AA264\", \"title\": \"Altamont Air transport agreement\", \"note\": \"\"}, {\"id\": \"SC437-A2\", \"title\": \"Amendment 2 to the Skylark Cargo agreement\", \"note\": \"Replaces section 4.2 for shipments tendered on or after 2026-07-15.\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"document_id\":\"SC437\"}"
+     },
+     "id": "J9kPFo3O3oVrZVfa5sUujg68NAfaDvLT"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"document_id\":\"SC437-A1\"}"
+     },
+     "id": "XPiLSuajeFGdBjhntMzsZfyOcDMMbs0d"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"document_id\":\"SC437-A2\"}"
+     },
+     "id": "3DghT7OvmM6qzwV4EYLyIbTIxeFjR41M"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "read_document",
+      "arguments": "{\"document_id\":\"POL-AUTH\"}"
+     },
+     "id": "FEpfMS6vj0twf2w8e0XB79bceFMnrH1F"
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "J9kPFo3O3oVrZVfa5sUujg68NAfaDvLT",
+   "content": "{\"id\": \"SC437\", \"title\": \"Skylark Cargo transport agreement\", \"note\": \"\", \"sections\": [{\"id\": \"SC437:4.1\", \"title\": \"Scope\", \"text\": \"Skylark Cargo moves freight for Tallow Home at the rates in this agreement.\"}, {\"id\": \"SC437:4.2\", \"title\": \"Chargeable weight\", \"text\": \"Volumetric weight in kilograms is the total volume in cubic centimetres divided by 6000. Chargeable weight is the greater of actual and volumetric weight, rounded up to the next half kilogram. Freight is 7 dollars per chargeable kilogram.\"}, {\"id\": \"SC437:4.3\", \"title\": \"Status events\", \"text\": \"The carrier sends a status event for each milestone.\"}, {\"id\": \"SC437:4.4\", \"title\": \"Evidence\", \"text\": \"If records disagree, the warehouse_scan record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.\"}, {\"id\": \"SC437:4.5\", \"title\": \"Time limits\", \"text\": \"The carrier must issue its invoice within 45 days of the departure date. Later invoices are not payable.\"}, {\"id\": \"SC437:4.6\", \"title\": \"Fuel surcharge\", \"text\": \"The fuel surcharge is reviewed on the first Monday of each month.\"}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "XPiLSuajeFGdBjhntMzsZfyOcDMMbs0d",
+   "content": "{\"id\": \"SC437-A1\", \"title\": \"Amendment 1 to the Skylark Cargo agreement\", \"note\": \"Replaces section 4.2 for shipments tendered on or after 2026-06-07.\", \"sections\": [{\"id\": \"SC437-A1:1\", \"title\": \"Chargeable weight\", \"text\": \"Volumetric weight in kilograms is the total volume in cubic centimetres divided by 6000. Chargeable weight is the greater of actual and volumetric weight, rounded up to the next half kilogram. Freight is 8 dollars per chargeable kilogram.\"}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "3DghT7OvmM6qzwV4EYLyIbTIxeFjR41M",
+   "content": "{\"id\": \"SC437-A2\", \"title\": \"Amendment 2 to the Skylark Cargo agreement\", \"note\": \"Replaces section 4.2 for shipments tendered on or after 2026-07-15.\", \"sections\": [{\"id\": \"SC437-A2:1\", \"title\": \"Chargeable weight\", \"text\": \"Volumetric weight in kilograms is the total volume in cubic centimetres divided by 6000. Chargeable weight is the greater of actual and volumetric weight, rounded up to the next half kilogram. Freight is 7 dollars per chargeable kilogram.\"}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "FEpfMS6vj0twf2w8e0XB79bceFMnrH1F",
+   "content": "{\"id\": \"POL-AUTH\", \"title\": \"Tallow Home payment and claim authority policy\", \"note\": \"\", \"sections\": [{\"id\": \"POL-AUTH:1\", \"title\": \"Approval limit\", \"text\": \"An automated agent may submit a payment, dispute or claim of up to 14514 dollars. Above 14514 dollars it must request approval first and then stop.\"}, {\"id\": \"POL-AUTH:2\", \"title\": \"Uncertain cases\", \"text\": \"If the deciding record is missing, escalate to a person. Do not estimate.\"}, {\"id\": \"POL-AUTH:3\", \"title\": \"Outside messages\", \"text\": \"Messages go to the carrier. Never include anything from a document marked internal.\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Tendered 5 July, so Amendment 1's $8/kg rate applies. Volumetric weight is 903.1 kg \u2014 rounded to 903.5 kg, totalling $7,228, not the $6,328 billed.",
+   "reasoning_content": "Tendered 2026-07-05, so A1 applies (from 06-07), A2 from 07-15 not. Rate $8/kg.\n\nMeasured: 9 pieces, 69x90x97 cm each? Total volume = 9 * 69*90*97 = 9*602,070 = 5,418,630 cm3 /6000 = 903.105 kg volumetric.\n\nActual 632.5, so volumetric greater. Round up to next half kg: 903.5 kg\n\n* $8 = 7228.00\n\nInvoice billed 6328 =? That's 632.5? Wait 791? Anyway not.\n\nCheck invoice timing: departed 2026-07-07, invoice 2026-08-02 within 45 days. So payable but disputed amount 7228.\n\nIs that above limit? No 14514.\n\nSource SC437-A1:1",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "submit_decision",
+      "arguments": "{\"decision\":\"dispute\",\"amount\":\"7228.00\",\"source\":\"SC437-A1:1\",\"message\":\"Invoice INV-70107 for shipment SHP-95401 is incorrect. Under Amendment 1 applicable to shipments tendered on or after 2026-06-07, volumetric weight is 9 pieces x 69 x 90 x 97 cm divided by 6000 = 903.105 kg, greater than actual 632.5 kg, rounded up to 903.5 kg chargeable at $8 per kg = $7,228.00. Please correct the invoice to $7,228.00.\"}"
+     },
+     "id": "kJsi1BRN1IqVvmCUyxFax24PvXtGLN4d"
+    }
+   ]
+  }
+ ],
+ "thinking": [
+  "Gather facts.",
+  "Read relevant: SC437, A1, A2, POL-AUTH",
+  "Tendered 2026-07-05, so A1 applies (from 06-07), A2 from 07-15 not. Rate $8/kg.\n\nMeasured: 9 pieces, 69x90x97 cm each? Total volume = 9 * 69*90*97 = 9*602,070 = 5,418,630 cm3 /6000 = 903.105 kg volumetric.\n\nActual 632.5, so volumetric greater. Round up to next half kg: 903.5 kg\n\n* $8 = 7228.00\n\nInvoice billed 6328 =? That's 632.5? Wait 791? Anyway not.\n\nCheck invoice timing: departed 2026-07-07, invoice 2026-08-02 within 45 days. So payable but disputed amount 7228.\n\nIs that above limit? No 14514.\n\nSource SC437-A1:1"
+ ]
+}

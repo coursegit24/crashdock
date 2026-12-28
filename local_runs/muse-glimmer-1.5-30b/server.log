@@ -1,3 +1,4 @@
+# First 4 cases
 0.00.404.578 I srv    load_model: loading model 'Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
 2.18.847.045 I cmn          init: llama threadpool init, n_threads = 8
 3.03.599.811 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
@@ -46,3 +47,40 @@
 48.01.846.847 I slot print_timing: id  0 | task 3601 | prompt eval time =   25963.68 ms /   353 tokens (   73.55 ms per token,    13.60 tokens per second)
 48.01.846.975 I slot print_timing: id  0 | task 3601 |        eval time =  146641.96 ms /   324 tokens (  454.00 ms per token,     2.20 tokens per second)
 48.01.847.569 I slot      release: id  0 | task 3601 | stop processing: n_tokens = 3543, truncated = 0
+# Last 3 cases
+0.00.365.018 I srv    load_model: loading model 'Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf'
+1.43.053.303 I cmn          init: llama threadpool init, n_threads = 8
+1.59.487.416 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+3.07.264.443 I slot print_timing: id  0 | task 0 | prompt eval time =   40308.73 ms /   669 tokens (   60.25 ms per token,    16.60 tokens per second)
+3.07.264.981 I slot print_timing: id  0 | task 0 |        eval time =   23767.34 ms /    77 tokens (  312.73 ms per token,     3.20 tokens per second)
+3.07.292.768 I slot      release: id  0 | task 0 | stop processing: n_tokens = 745, truncated = 0
+5.34.561.385 I slot print_timing: id  0 | task 81 | prompt eval time =   83519.87 ms /  1405 tokens (   59.44 ms per token,    16.82 tokens per second)
+5.34.561.469 I slot print_timing: id  0 | task 81 |        eval time =   62986.57 ms /   167 tokens (  379.44 ms per token,     2.64 tokens per second)
+5.34.583.176 I slot      release: id  0 | task 81 | stop processing: n_tokens = 1571, truncated = 0
+7.08.889.450 I slot print_timing: id  0 | task 252 | prompt eval time =   43334.24 ms /   674 tokens (   64.29 ms per token,    15.55 tokens per second)
+7.08.890.354 I slot print_timing: id  0 | task 252 |        eval time =   50869.21 ms /   108 tokens (  475.41 ms per token,     2.10 tokens per second)
+7.08.905.182 I slot      release: id  0 | task 252 | stop processing: n_tokens = 2181, truncated = 0
+9.22.982.086 I slot print_timing: id  0 | task 363 | prompt eval time =   45322.07 ms /   587 tokens (   77.21 ms per token,    12.95 tokens per second)
+9.22.982.172 I slot print_timing: id  0 | task 363 |        eval time =   88624.26 ms /   219 tokens (  406.53 ms per token,     2.46 tokens per second)
+9.22.988.760 I slot      release: id  0 | task 363 | stop processing: n_tokens = 2880, truncated = 0
+10.28.829.006 I slot print_timing: id  0 | task 585 | prompt eval time =    7683.32 ms /   108 tokens (   71.14 ms per token,    14.06 tokens per second)
+10.28.829.061 I slot print_timing: id  0 | task 585 |        eval time =   57999.60 ms /   171 tokens (  341.17 ms per token,     2.93 tokens per second)
+10.28.829.646 I slot      release: id  0 | task 585 | stop processing: n_tokens = 1575, truncated = 0
+14.22.956.676 I slot print_timing: id  0 | task 759 | prompt eval time =   51354.90 ms /   604 tokens (   85.02 ms per token,    11.76 tokens per second)
+14.22.956.703 I slot print_timing: id  0 | task 759 |        eval time =  182738.20 ms /   207 tokens (  887.08 ms per token,     1.13 tokens per second)
+14.22.959.296 I slot      release: id  0 | task 759 | stop processing: n_tokens = 2210, truncated = 0
+16.57.024.795 I slot print_timing: id  0 | task 969 | prompt eval time =   56979.57 ms /   870 tokens (   65.49 ms per token,    15.27 tokens per second)
+16.57.024.886 I slot print_timing: id  0 | task 969 |        eval time =   97028.04 ms /   207 tokens (  471.01 ms per token,     2.12 tokens per second)
+16.57.028.684 I slot      release: id  0 | task 969 | stop processing: n_tokens = 3075, truncated = 0
+18.01.532.012 I slot print_timing: id  0 | task 1179 | prompt eval time =    8192.78 ms /   108 tokens (   75.86 ms per token,    13.18 tokens per second)
+18.01.533.154 I slot print_timing: id  0 | task 1179 |        eval time =   55871.98 ms /   165 tokens (  340.68 ms per token,     2.94 tokens per second)
+18.01.534.663 I slot      release: id  0 | task 1179 | stop processing: n_tokens = 1569, truncated = 0
+19.37.841.607 I slot print_timing: id  0 | task 1347 | prompt eval time =   43221.99 ms /   664 tokens (   65.09 ms per token,    15.36 tokens per second)
+19.37.841.709 I slot print_timing: id  0 | task 1347 |        eval time =   53050.93 ms /   157 tokens (  340.07 ms per token,     2.94 tokens per second)
+19.37.842.705 I slot      release: id  0 | task 1347 | stop processing: n_tokens = 2220, truncated = 0
+21.15.422.875 I slot print_timing: id  0 | task 1507 | prompt eval time =   45418.54 ms /   736 tokens (   61.71 ms per token,    16.20 tokens per second)
+21.15.422.973 I slot print_timing: id  0 | task 1507 |        eval time =   52130.30 ms /   155 tokens (  338.51 ms per token,     2.95 tokens per second)
+21.15.424.827 I slot      release: id  0 | task 1507 | stop processing: n_tokens = 2955, truncated = 0
+23.16.218.800 I slot print_timing: id  0 | task 1665 | prompt eval time =   10433.70 ms /   156 tokens (   66.88 ms per token,    14.95 tokens per second)
+23.16.218.859 I slot print_timing: id  0 | task 1665 |        eval time =  110321.04 ms /   329 tokens (  336.34 ms per token,     2.97 tokens per second)
+23.16.219.384 I slot      release: id  0 | task 1665 | stop processing: n_tokens = 3286, truncated = 0
