@@ -1,7 +1,9 @@
-"""Joins the tracks: money (settle bills and claims), operations (run the transport desk) and arrivals (clock disputes)."""
+"""Joins the tracks: money (settle bills and claims), operations (run the transport desk), arrivals (clock
+disputes), release (who may take the freight), surcharges (fuel, duty and other cost swings), brokerage (book a carrier) and
+exceptions (work a board of loads)."""
 from __future__ import annotations
 
-from . import arrivals, engine, operations, scenarios
+from . import arrivals, brokerage, channels, engine, exceptions, operations, release, scenarios, surcharges
 from .families import FAMILIES
 
 PACKS = {
@@ -11,8 +13,17 @@ PACKS = {
                    "tools": operations.TOOLS, "seeds": 2},   # 40 cases a seed, so two make a full test
     "arrivals": {"title": "Arrival disputes", "families": {arrivals.FAMILY: "road"}, "traps": arrivals.SITUATIONS,
                  "tools": engine.TOOLS, "seeds": 12},   # 7 cases a seed
+    "release": {"title": "Freight release", "families": release.FAMILIES, "traps": release.SITUATIONS,
+                "tools": release.TOOLS, "seeds": 4},   # 24 cases a seed
+    "surcharges": {"title": "Fuel, duty and surcharges", "families": {n: f.mode for n, f in surcharges.FAMILIES.items()},
+                   "traps": scenarios.TRAPS, "tools": engine.TOOLS, "seeds": 3},   # 32 cases a seed
+    "brokerage": {"title": "Carrier booking", "families": brokerage.FAMILIES, "traps": brokerage.SITUATIONS,
+                  "tools": brokerage.TOOLS, "seeds": 4},   # 24 cases a seed
+    "exceptions": {"title": "Exception handling", "families": exceptions.FAMILIES, "traps": exceptions.SITUATIONS,
+                   "tools": exceptions.TOOLS, "seeds": 4},   # 24 boards a seed
 }
 PACK_NAMES = tuple(PACKS)
+SPOKEN = ("release",)   # tracks whose cases can arrive by email, text or phone, in other languages
 
 
 def pack_of(family: str) -> str:
@@ -21,9 +32,18 @@ def pack_of(family: str) -> str:
         return "operations"
     if family == arrivals.FAMILY:
         return "arrivals"
+    if family in release.FAMILIES:
+        return "release"
+    if family in surcharges.FAMILIES:
+        return "surcharges"
+    if family in brokerage.FAMILIES:
+        return "brokerage"
+    if family in exceptions.FAMILIES:
+        return "exceptions"
     if family in FAMILIES:
         return "money"
-    known = ", ".join([*FAMILIES, arrivals.FAMILY, *operations.STAGES])
+    known = ", ".join([*FAMILIES, arrivals.FAMILY, *release.FAMILIES, *surcharges.FAMILIES, *brokerage.FAMILIES, *exceptions.FAMILIES,
+                       *operations.STAGES])
     raise ValueError(f"Unknown case {family}. Choose from {known}")
 
 
@@ -38,10 +58,20 @@ def check_case(family: str, trap: str) -> str:
 
 def open_session(family: str, trap: str, seed: int | str):
     pack = check_case(family, trap)
+    if channels.split(seed)[1] and pack not in SPOKEN:
+        raise ValueError(f"Channels and languages work with {', '.join(SPOKEN)} for now")
     if pack == "operations":
         return operations.OpsSession(operations.build(family, trap, seed))
     if pack == "arrivals":
         return arrivals.ArrivalSession.open(family, trap, seed)
+    if pack == "release":
+        return release.ReleaseSession.open(family, trap, seed)
+    if pack == "brokerage":
+        return brokerage.BookingSession.open(family, trap, seed)
+    if pack == "exceptions":
+        return exceptions.BoardSession.open(family, trap, seed)
+    if pack == "surcharges":
+        return engine.SurchargeSession.open(family, trap, seed)
     return engine.Session.open(family, trap, seed)
 
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which loads need you? | CrashDock</title>
+<meta name="description" content="Six loads are moving. Some are late, some only look late. Act on the ones that need it and leave the rest alone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<nav aria-label="Play"><a href="gate.html" data-served="/gate">Release a load</a><a href="deal.html" data-served="/deal">Book a carrier</a><a href="board.html" data-served="/board">Work the board</a><a href="index.html" data-served="/try">Check a bill</a><a href="../" data-served="/scoreboard">Scoreboard</a></nav></div>
+<div class="hero"><h1>Which loads need you?</h1><p>Six loads are moving. Some are late, some only look late. Act on the ones that need it and leave the rest alone.</p></div></header>
+<main id="main" tabindex="-1">
+<div class="steps"><strong id="count"></strong><div><button type="button" id="back">Previous</button> <button type="button" id="next">Next board</button></div></div>
+<p class="say" id="now"></p>
+<section aria-label="Loads" id="loads" style="margin-top:18px"></section>
+<section class="panel"><h2>Playbook</h2><p class="hint">Pick the rule that decided the hardest load.</p><div id="rules" role="radiogroup" aria-label="Playbook rule that decided the hardest load"></div>
+<div class="row"><button type="button" class="go" id="finish" disabled>Finish the board</button></div></section>
+<section class="panel" id="verdict" hidden tabindex="-1" aria-label="Result"></section>
+<p class="hint">Every company and load here is invented. All times are UTC.</p>
+</main>
+<script src="play.js"></script><script src="board.js"></script><script src="board-play.js"></script>
+</body>
+</html>

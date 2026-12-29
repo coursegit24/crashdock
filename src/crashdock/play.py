@@ -11,11 +11,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from .brokerage import case_file as booking_file
 from .dispute import DEMO, DESK_DEMO, case_file, desk_file, public_case
+from .exceptions import case_file as board_file
+from .guard import HEADERS, policy, same_site
 from .packs import PACKS, catalog, check_case, open_session, suite
+from .release import case_file as release_file
 from .tms import locked, profit
 
-MAX_BODY = 64 * 1024
+MAX_BODY, MAX_DESKS = 64 * 1024, 200
 LOCK = threading.Lock()
 DESKS: dict[str, object] = {}
 
@@ -34,13 +38,15 @@ def _json(handler: BaseHTTPRequestHandler, payload, status: int = 200) -> None:
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
     handler.send_header("Cache-Control", "no-store")
+    for name, value in HEADERS.items():
+        handler.send_header(name, value)
     handler.end_headers()
     handler.wfile.write(body)
 
 
 def _read(handler: BaseHTTPRequestHandler) -> dict:
     length = int(handler.headers.get("Content-Length") or 0)
-    if length > MAX_BODY:
+    if not 0 <= length <= MAX_BODY:
         raise ValueError("Request is too large")
     raw = handler.rfile.read(length) if length else b"{}"
     data = json.loads(raw.decode() or "{}")
@@ -58,6 +64,8 @@ def _case(family: str, trap: str, seed: str, reveal: bool):
     session = open_session(family, trap, seed)
     if session.pack == "operations":
         return desk_file(session.world, answers=reveal)
+    if make := {"release": release_file, "brokerage": booking_file, "exceptions": board_file}.get(session.pack):
+        return make(session.world, answers=reveal)
     return case_file(session.world) if reveal else public_case(session.world)
 
 
@@ -65,8 +73,8 @@ def _grade_money(body: dict) -> dict:
     family, trap, seed = body["family"], body["trap"], str(body.get("seed") or 1)
     check_case(family, trap)
     session = open_session(family, trap, seed)
-    if session.pack == "operations":
-        raise ValueError("Use the desk tools for an operations case")
+    if session.pack not in ("money", "arrivals", "surcharges"):
+        raise ValueError("This case has its own page: desk, gate, deal or board")
     tool = "request_approval" if body.get("approval") else "submit_decision"
     text = str(body.get("reason") or body.get("message") or "Reviewed by hand.")
     args = {"decision": body.get("decision", ""), "amount": str(body.get("amount") or "0"),
@@ -97,10 +105,33 @@ def _desk_state(session) -> dict:
 
 
 class Play(BaseHTTPRequestHandler):
+    timeout = 30
+
+    def _refused(self) -> bool:
+        """Another website, or a domain name pointed at this machine, must not reach the server."""
+        if same_site(self.headers.get("Host") or "", self.headers.get("Origin") or "", str(self.server.server_address[0])):
+            return False
+        self.close_connection = True
+        _json(self, {"error": "Open this page from the address that crashdock play printed"}, 403)
+        return True
+
+    def _page(self, data: bytes, kind: str, html: str = "") -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        for name, value in HEADERS.items():
+            self.send_header(name, value)
+        if html:
+            self.send_header("Content-Security-Policy", policy(html) + "; frame-ancestors 'none'")
+        self.end_headers()
+        self.wfile.write(data)
+
     def log_message(self, format, *args):  # noqa: A003
         return
 
     def do_GET(self):
+        if self._refused():
+            return
         try:
             self._get()
         except (ValueError, KeyError, FileNotFoundError) as exc:
@@ -109,6 +140,8 @@ class Play(BaseHTTPRequestHandler):
             _json(self, {"error": f"{type(exc).__name__}: {exc}"}, 500)
 
     def do_POST(self):
+        if self._refused():
+            return
         try:
             self._post()
         except (ValueError, KeyError, json.JSONDecodeError) as exc:
@@ -127,6 +160,8 @@ class Play(BaseHTTPRequestHandler):
             return self._file("index.html")
         if path in ("/desk", "/desk/"):
             return self._file("desk.html")
+        if path.strip("/") in ("gate", "deal", "board"):
+            return self._file(path.strip("/") + ".html")
         if path == "/api/catalog":
             return _json(self, catalog())
         if path == "/api/demo":
@@ -169,6 +204,8 @@ class Play(BaseHTTPRequestHandler):
             session = open_session(family, trap, seed)
             sid = uuid.uuid4().hex
             with LOCK:
+                while len(DESKS) >= MAX_DESKS:
+                    DESKS.pop(next(iter(DESKS)))   # the oldest goes first
                 DESKS[sid] = session
             return _json(self, _desk_state(session) | {"session": sid}, 201)
         if path.startswith("/api/desk/") and path.endswith("/call"):
@@ -191,34 +228,31 @@ class Play(BaseHTTPRequestHandler):
         from .site import render
         folder = Path.cwd() / "results"
         runs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*.json"))] if folder.is_dir() else []
-        body = render(runs).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        html = render(runs)
+        self._page(html.encode(), "text/html; charset=utf-8", html)
 
     def _file(self, name: str):
         root = ui_dir().resolve()
         target = (root / name).resolve()
-        if not str(target).startswith(str(root)) or not target.is_file():
+        if not target.is_relative_to(root) or not target.is_file():
             self.send_error(404, "Not found")
             return
         data = target.read_bytes()
         types = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                  ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".css": "text/css; charset=utf-8"}
-        self.send_response(200)
-        self.send_header("Content-Type", types.get(target.suffix, "application/octet-stream"))
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        self._page(data, types.get(target.suffix, "application/octet-stream"),
+                   data.decode("utf-8") if target.suffix == ".html" else "")
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
     ui_dir()
     httpd = ThreadingHTTPServer((host, port), Play)
+    httpd.daemon_threads = True
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print("Warning: this server has no sign-in. Other people on your network can open it.", flush=True)
     print(f"CrashDock play is at http://{host}:{port}", flush=True)
-    print("Freight cases: /try    Transport desk: /desk    Stop with Ctrl+C", flush=True)
+    print("Freight cases: /try    Transport desk: /desk", flush=True)
+    print("Release: /gate    Booking: /deal    Exceptions: /board    Stop with Ctrl+C", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -7,10 +7,16 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 
 from .arrivals import ArrivalSession
-from .engine import Session
+from .brokerage import BookingSession
+from .engine import Session, SurchargeSession
+from .exceptions import BoardSession
 from .operations import OpsSession
+from .release import ReleaseSession
 
-PACK_SESSIONS = {"money": Session, "operations": OpsSession, "arrivals": ArrivalSession}
+PACK_SESSIONS = {"money": Session, "operations": OpsSession, "arrivals": ArrivalSession,
+                 "release": ReleaseSession, "surcharges": SurchargeSession,
+                 "brokerage": BookingSession, "exceptions": BoardSession}
+FINAL = ("submit_decision", "request_approval", "finish", "book_carrier", "pass_to_person")
 
 
 class RemoteSession:
@@ -30,7 +36,7 @@ class RemoteSession:
         reply = self.http.post(f"/api/sessions/{self.id}/tools/{name}", json={"args": args or {}})
         reply.raise_for_status()
         answer = reply.json()
-        if name in ("submit_decision", "request_approval", "finish") and "status" in answer:
+        if name in FINAL and "status" in answer:
             self.outcome = answer
         return answer
 

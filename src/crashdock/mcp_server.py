@@ -1,6 +1,6 @@
 """MCP server, so any MCP agent can take the test.
 
-BENCH_PACK is money (default), operations or arrivals.
+BENCH_PACK is money (default), operations, arrivals, release, surcharges, brokerage or exceptions.
 Local:  BENCH_SEED, BENCH_MODES and BENCH_OUT (where to write the scorecard).
 Hosted: BENCH_URL and BENCH_KEY. Set BENCH_SUITE=private for unseen cases.
 """
@@ -101,6 +101,6 @@ def build_server(pack: str) -> MCPServer:
 
 if __name__ == "__main__":
     pack = os.getenv("BENCH_PACK") or "money"
-    if pack not in ("money", "operations", "arrivals"):
-        raise SystemExit(f"Unknown BENCH_PACK {pack}. Choose money, operations or arrivals")
+    if pack not in PACKS:
+        raise SystemExit(f"Unknown BENCH_PACK {pack}. Choose from {', '.join(PACKS)}")
     build_server(pack).run()

@@ -29,6 +29,16 @@ def test_hosted_arrivals_run_matches_a_local_one(client):
     assert {t["name"] for t in tools} >= {"get_invoice", "submit_decision"}
 
 
+@pytest.mark.parametrize("pack", ["release", "surcharges", "brokerage", "exceptions"])
+def test_the_newer_tracks_run_hosted(client, pack):
+    """Release cases must remember, between requests, which numbers were called."""
+    card = run_remote(agents.load("reference"), client, 4, agent="reference", suite="private", listed=True, pack=pack)
+    assert card["summary"]["passed"] == card["summary"]["cases"] == 96
+    assert client.get("/api/leaderboard").headers["X-Content-Type-Options"] == "nosniff"
+    refused = client.post("/api/runs", json={"agent": "x", "pack": pack, "modes": ["ocean"]})
+    assert refused.status_code == 422
+
+
 def test_hosted_run_matches_a_local_one(client):
     card = run_remote(agents.load("reference"), client, 4, agent="reference", suite="private", listed=True)
     assert card["summary"]["passed"] == 80 and len(card["seed"]) == 32

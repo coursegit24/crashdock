@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>CrashDock case catalog</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.svg">
@@ -15,32 +16,16 @@ main{max-width:1100px;margin:auto;padding:36px max(5vw,18px)}
 h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;margin:0 0 12px}h1{font-size:64px}h2{font-size:36px;margin-top:36px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:2px solid var(--k);vertical-align:top}
 .trap{font-size:15px;color:#4a3f39}a.case{font-weight:700}
+td,a{overflow-wrap:anywhere}@media(max-width:640px){tr{display:block;padding:10px 0;border-bottom:2px solid var(--k)}td{display:block;border:0;padding:2px 0}h1{font-size:44px}code{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="logo">CRASHDOCK <a href="/">Back to play</a></div>
+<header class="logo">CRASHDOCK <a href="/">Back to play</a></header>
 <main>
 <h1>Every case</h1>
 <p>Open a case to read it the way an agent does. Answers stay hidden until you ask.</p>
 <div id="out">Start <code>crashdock play</code> to browse the live catalog. From a checkout you can also run <code>crashdock cases</code>.</div>
 </main>
-<script>
-fetch("/api/catalog").then(r=>r.json()).then(data=>{
-  const out=document.getElementById("out");out.replaceChildren();
-  Object.entries(data).forEach(([pack,p])=>{
-    const h=document.createElement("h2");h.textContent=`${p.title} · ${p.cases} cases`;out.append(h);
-    const table=document.createElement("table");
-    p.families.forEach(f=>{
-      Object.entries(p.traps).forEach(([trap,why])=>{
-        const tr=table.insertRow(),a=document.createElement("a");
-        a.className="case";a.href=pack==="operations"?`/desk?family=${f.id}&trap=${trap}`:`/try?family=${f.id}&trap=${trap}`;
-        a.textContent=`${f.id} / ${trap}`;
-        tr.insertCell().append(a);tr.insertCell().textContent=f.mode;tr.insertCell().className="trap";tr.cells[2].textContent=why;
-      });
-    });
-    out.append(table);
-  });
-}).catch(()=>{});
-</script>
+<script src="catalog-play.js"></script>
 </body>
 </html>

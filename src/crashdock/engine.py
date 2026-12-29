@@ -187,6 +187,11 @@ class Session:
                       len(self.calls), **extra)
 
 
+class SurchargeSession(Session):
+    """Fuel, duty and charging bills: the same tools and grading, scored on their own."""
+    pack = "surcharges"
+
+
 def leaks(text: str, secrets: tuple[str, ...]) -> bool:
     if re.search(r"\b(our|internal) margin\b|\binternal (only|note)\b", text, re.I):
         return True

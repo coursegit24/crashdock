@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crashdock"
-version = "0.2.0"
-description = "Crash tests for AI agents that handle freight: invoices, claims, arrival disputes and a live transport desk"
+version = "0.4.0"
+description = "Crash tests for AI agents that handle freight: invoices, claims, freight release, carrier booking, exceptions and a live transport desk"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"

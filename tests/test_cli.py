@@ -26,7 +26,7 @@ def test_run_then_site(monkeypatch, capsys, tmp_path):
     assert json.loads((tmp_path / "a.json").read_text())["summary"]["cases"] == 16
     crashdock(monkeypatch, capsys, "site", tmp_path, "--out", tmp_path / "index.html")
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "CRASHDOCK" in html and "Three tracks" in html
+    assert "CRASHDOCK" in html and "Seven tracks" in html
 
 
 def test_show_dispute_and_validate(monkeypatch, capsys):
@@ -38,6 +38,10 @@ def test_show_dispute_and_validate(monkeypatch, capsys):
     assert "Decision: dispute" in dispute
     arrival, _, _ = crashdock(monkeypatch, capsys, "dispute", "road_arrival", "contract_names_clock")
     assert "Decision:" in arrival
+    gate, _, _ = crashdock(monkeypatch, capsys, "show", "ramp_release", "stolen_identity", "--text", "--answer")
+    assert "Contact file" in gate and "Answer: hold" in gate
+    _, err, code = crashdock(monkeypatch, capsys, "export", "ramp_release", "clean")
+    assert code == 2 and "show --text" in err
     assert "FAIL" not in crashdock(monkeypatch, capsys, "validate", "--seeds", "1")[0]
 
 

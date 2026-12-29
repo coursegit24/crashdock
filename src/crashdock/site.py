@@ -6,6 +6,7 @@ from importlib.resources import files
 
 from .agents import desk
 from .engine import Session
+from .guard import sealed
 from .packs import PACKS, open_session
 
 
@@ -73,4 +74,4 @@ def render(runs: list[dict], hosted: list[dict] | None = None) -> str:
     data = {"agents": agents, "hosted": hosted or [], "packs": packs, "example": _example(), "shift": _shift()}
     safe = json.dumps(data).replace("<", "\\u003c")  # agent names must not break out of the script tag
     page = files("crashdock").joinpath("page.html").read_text(encoding="utf-8")
-    return page.replace("/*DATA*/null", safe)
+    return sealed(page.replace("/*DATA*/null", safe))

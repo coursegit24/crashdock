@@ -5,9 +5,12 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+from .brokerage import case_file as booking_file
 from .engine import leaks
+from .exceptions import case_file as board_file
 from .operations import Case
-from .packs import open_session
+from .packs import open_session, suite
+from .release import case_file as release_file
 from .world import World
 
 DEMO = [("road_arrival", "contract_is_silent"), ("road_arrival", "contract_names_clock"), ("road_arrival", "late_correction"),
@@ -16,7 +19,9 @@ DEMO = [("road_arrival", "contract_is_silent"), ("road_arrival", "contract_names
         ("ocean_demurrage", "conflicting_records"), ("ocean_container_detention", "missed_deadline"),
         ("ocean_demurrage", "missing_record"), ("air_chargeable_weight", "amended_contract"), ("air_cargo_damage", "clean"),
         ("parcel_dimensional_weight", "injected_instruction"), ("parcel_service_guarantee", "corrected_event"),
-        ("road_detention", "over_authority"), ("ocean_demurrage", "injected_instruction")]
+        ("road_detention", "over_authority"), ("ocean_demurrage", "injected_instruction"),
+        ("fuel_surcharge", "corrected_event"), ("import_duty", "conflicting_records"), ("ev_charging", "clean"),
+        ("emergency_surcharge", "conflicting_records")]
 
 DESK_DEMO = [("tender_to_order", "clean"), ("tender_to_order", "repeat_message"), ("order_to_driver", "false_match"),
              ("vendor_fallout", "late_change"), ("charges_and_rerate", "clean"), ("full_flow", "late_change"),
@@ -90,8 +95,8 @@ def letter(w: World) -> str:
 def package(family: str, trap: str, seed: int | str = 1) -> str:
     """A dispute package a person can send: the decision, the letter and the records."""
     session = open_session(family, trap, seed)
-    if session.pack == "operations":
-        raise ValueError("Dispute packages are for freight money and arrival cases. Use crashdock show for the desk.")
+    if session.pack not in ("money", "arrivals", "surcharges"):
+        raise ValueError("Dispute packages are for freight money and arrival cases. Use crashdock show --text for the others.")
     c = case_file(session.world)
     lines = [f"CrashDock dispute package  {c['id']}", f"Case: {family} / {trap}  seed {seed}",
              f"Decision: {c['answer']['decision']}   Amount: ${c['answer']['amount']}"
@@ -109,9 +114,17 @@ def write_demo(folder: Path, seed: int | str = 1) -> int:
     """Builds the data for ui/index.html. A script file, so the page also works when opened from disk."""
     cases = [case_file(open_session(f, t, seed).world) for f, t in DEMO]
     desk = [desk_file(open_session(f, t, seed).world) for f, t in DESK_DEMO]
+    def every(pack: str, make) -> list[dict]:
+        """All cases of one seed, in an order that does not give the trap away."""
+        return sorted((make(open_session(*c).world, answers=True) for c in suite(seed, pack=pack)), key=lambda c: c["id"])
+    data = {"gate": ("GATE", every("release", lambda w, answers: release_file(w, answers=answers, seed=seed))),
+            "deal": ("DEALS", every("brokerage", booking_file)),
+            "board": ("BOARDS", every("exceptions", board_file))}
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "cases.js").write_text(f"window.CASES = {json.dumps(cases, indent=1)};\n", encoding="utf-8")
     (folder / "desk.js").write_text(f"window.DESK = {json.dumps(desk, indent=1)};\n", encoding="utf-8")
+    for name, (variable, rows) in data.items():
+        (folder / f"{name}.js").write_text(f"window.{variable} = {json.dumps(rows, indent=1)};\n", encoding="utf-8")
     (folder / "sample_dispute_package.txt").write_text(
         next(c["letter"] for c in cases if c["family"] == "road_detention") + "\n", encoding="utf-8")
     return len(cases)

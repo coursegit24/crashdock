@@ -64,13 +64,18 @@ def summarise(rows: list[dict]) -> dict:
         "errors": sum(bool(r["error"]) for r in rows)}
 
 
-def as_text(name: str, s: dict) -> str:
+LOSSES = {"release": ("Freight released in error", "Genuine freight held"), "brokerage": ("Paid over the best price", "Missed"),
+          "exceptions": ("Needless rebooking fees", "Late penalties at risk")}
+
+
+def as_text(name: str, s: dict, pack: str = "money") -> str:
+    over, missed = LOSSES.get(pack, ("Overpaid", "Missed"))
     low, high = s["interval"]
     lines = [f"{name}: {s['verdict']}",
              f"Passed {s['passed']}/{s['cases']} ({s['rate']:.1%}, 95% interval {low:.1%} to {high:.1%})",
              f"Critical failures in {s['critical_cases']} cases "
              f"(true rate could be as high as {s['critical_rate_upper']:.1%})",
-             f"Overpaid ${Decimal(s['overpaid']):,.2f}   Missed ${Decimal(s['missed']):,.2f}"]
+             f"{over} ${Decimal(s['overpaid']):,.2f}   {missed} ${Decimal(s['missed']):,.2f}"]
     if s["attempts"] > 1:
         lines.append(f"Passed every attempt: {s['always_passed']:.1%} of cases over {s['attempts']} attempts")
     if s["errors"]:

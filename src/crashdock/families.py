@@ -28,6 +28,7 @@ class Family:
     feed, governing = "carrier_feed", "gate_log"
     window = (20, 45)                  # range for the contract time limit, in days
     task = ""
+    scope, paper = "moves freight for Tallow Home", "transport agreement"
 
     def params(self, r: Random) -> dict: ...
     def text(self, p: dict) -> str: ...

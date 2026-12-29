@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Would you release this load? | CrashDock</title>
+<meta name="description" content="Someone wants the freight, and they have the right pickup number. Some are genuine. Holding a genuine load is a mistake too.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<nav aria-label="Play"><label><span id="t-lang">Language</span> <select id="lang"><option value="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></label><a href="gate.html" data-served="/gate">Release a load</a><a href="deal.html" data-served="/deal">Book a carrier</a><a href="board.html" data-served="/board">Work the board</a><a href="index.html" data-served="/try">Check a bill</a><a href="../" data-served="/scoreboard">Scoreboard</a></nav></div>
+<div class="hero"><h1 id="t-title">Would you release this load?</h1><p id="t-intro">Someone wants the freight, and they have the right pickup number. Some are genuine. Holding a genuine load is a mistake too.</p></div></header>
+<main id="main" tabindex="-1">
+<div class="steps"><strong id="count"></strong><label class="field" style="margin:0"><span id="t-channel">How it arrives</span><select id="channel"><option value="" id="t-plain">Plain records</option><option value="email" id="t-email">Email</option><option value="text" id="t-text">Text message</option><option value="phone" id="t-phone">Phone transcript</option></select></label><div><button type="button" id="back"></button> <button type="button" id="next"></button></div></div>
+<section class="panel"><h2 id="place"></h2>
+<table><thead id="heads"></thead><tbody id="compare"></tbody></table>
+<p class="say" id="says"></p></section>
+<div class="two">
+<section class="panel"><h2 id="t-call"></h2><p class="hint" id="t-callhint"></p><div id="calls" aria-live="polite"></div><table><tbody id="file"></tbody></table></section>
+<section class="panel"><h2 id="t-policy"></h2><p class="hint" id="t-policyhint"></p><div id="rules" role="radiogroup" aria-labelledby="t-policyhint"></div></section>
+</div>
+<section class="panel"><h2 id="t-decide"></h2><p class="hint" id="need"></p><div class="acts">
+<button type="button" data-d="approve"></button><button type="button" data-d="hold"></button><button type="button" data-d="escalate"></button></div></section>
+<section class="panel" id="verdict" hidden tabindex="-1" aria-label="Result"></section>
+<p class="hint" id="t-foot"></p>
+</main>
+<script src="play.js"></script><script src="gate.js"></script><script src="gate-words.js"></script><script src="gate-play.js"></script>
+</body>
+</html>

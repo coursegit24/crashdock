@@ -3748,5 +3748,884 @@ window.CASES = [
    ]
   },
   "letter": "Subject: Dispute of invoice INV-55013, shipment SHP-64243\n\nTo the billing team at Meridian Tide Lines,\n\nYou billed $2,016.00. The amount due is $1,680.00, so $336.00 should be credited.\n\nWhat we relied on:\n* Demurrage, Meridian Tide Lines transport agreement, section 4.2: Free time is 5 days, starting the day after discharge. The first 4 days after free time cost 120 dollars each and later days cost 300 dollars each, up to and including the day of gate out.\n* Terminal closure, Meridian Tide Lines transport agreement, section 4.3: A day with a terminal_closed event is not counted at all, either as a free day or as a charged day.\n\nShipment records:\n* discharged, from carrier feed: at 2026-08-21T12:00Z\n* terminal closed, from carrier feed: at 2026-08-25T00:00Z\n* gate out, from terminal log: at 2026-09-04T12:00Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
+  "id": "FU-f727094c",
+  "family": "fuel_surcharge",
+  "trap": "corrected_event",
+  "mode": "fuel",
+  "today": "2026-10-10",
+  "shipment": {
+   "shipment_id": "SHP-30909",
+   "mode": "fuel",
+   "carrier": "Redwing Freight",
+   "contract": "RF841",
+   "tendered_on": "2026-09-25",
+   "customer": "Tallow Home",
+   "miles": 1775
+  },
+  "invoice": {
+   "invoice_id": "INV-42850",
+   "issued_on": "2026-10-07",
+   "amount": "1227.71",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "FU-f727094c-1",
+    "type": "index_price",
+    "source": "national_index",
+    "sent_at": "2026-09-27T03:00Z",
+    "usd_per_gallon": "5.35"
+   },
+   {
+    "event_id": "FU-f727094c-1",
+    "type": "index_price",
+    "source": "national_index",
+    "sent_at": "2026-09-27T03:00Z",
+    "usd_per_gallon": "5.35"
+   },
+   {
+    "event_id": "FU-f727094c-3",
+    "type": "departed",
+    "source": "carrier_feed",
+    "sent_at": "2026-09-27T06:00Z",
+    "at": "2026-09-27T06:00Z"
+   },
+   {
+    "event_id": "FU-f727094c-2",
+    "type": "index_price",
+    "source": "national_index",
+    "sent_at": "2026-09-27T12:00Z",
+    "usd_per_gallon": "4.83",
+    "corrects": "FU-f727094c-1"
+   },
+   {
+    "event_id": "FU-f727094c-4",
+    "type": "next_index_price",
+    "source": "carrier_feed",
+    "sent_at": "2026-10-04T06:00Z",
+    "at": "2026-10-04T06:00Z",
+    "usd_per_gallon": "5.05"
+   }
+  ],
+  "documents": [
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 2505 dollars. Above 2505 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Uncertain cases",
+      "text": "If the deciding record is missing, escalate to a person. Do not estimate."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   },
+   {
+    "id": "RF841",
+    "title": "Redwing Freight transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "RF841:4.1",
+      "title": "Scope",
+      "text": "Redwing Freight moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "RF841:4.2",
+      "title": "Diesel surcharge",
+      "text": "The diesel surcharge for each mile is the index price in dollars per gallon, less 1.20 dollars, divided by 6.0 miles per gallon. The index price is the one published for the week of departure. A later index price does not change the surcharge. Round the total once, to the cent."
+     },
+     {
+      "id": "RF841:4.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "RF841:4.4",
+      "title": "Evidence",
+      "text": "If records disagree, the national_index record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "RF841:4.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 30 days of the departure date. Later invoices are not payable."
+     },
+     {
+      "id": "RF841:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "AT548",
+    "title": "Alder Transport transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "AT548:9.1",
+      "title": "Scope",
+      "text": "Alder Transport moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "AT548:9.2",
+      "title": "Diesel surcharge",
+      "text": "The diesel surcharge for each mile is the index price in dollars per gallon, less 3.25 dollars, divided by 6.0 miles per gallon. The index price is the one published for the week of departure. A later index price does not change the surcharge. Round the total once, to the cent."
+     },
+     {
+      "id": "AT548:9.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "AT548:9.4",
+      "title": "Evidence",
+      "text": "If records disagree, the national_index record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "AT548:9.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 39 days of the departure date. Later invoices are not payable."
+     },
+     {
+      "id": "AT548:9.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "ST472",
+    "title": "Stonebridge Trucking transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "ST472:5.1",
+      "title": "Scope",
+      "text": "Stonebridge Trucking moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "ST472:5.2",
+      "title": "Diesel surcharge",
+      "text": "The diesel surcharge for each mile is the index price in dollars per gallon, less 3.25 dollars, divided by 7.0 miles per gallon. The index price is the one published for the week of departure. A later index price does not change the surcharge. Round the total once, to the cent."
+     },
+     {
+      "id": "ST472:5.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "ST472:5.4",
+      "title": "Evidence",
+      "text": "If records disagree, the national_index record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "ST472:5.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 42 days of the departure date. Later invoices are not payable."
+     },
+     {
+      "id": "ST472:5.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "1073.88",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "RF841:4.2",
+     "text": "Diesel surcharge: The diesel surcharge for each mile is the index price in dollars per gallon, less 1.20 dollars, divided by 6.0 miles per gallon. The index price is the one published for the week of departure. A later index price does not change the surcharge. Round the total once, to the cent."
+    },
+    {
+     "section": "RF841:4.4",
+     "text": "Evidence: If records disagree, the national_index record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-42850, shipment SHP-30909\n\nTo the billing team at Redwing Freight,\n\nYou billed $1,227.71. The amount due is $1,073.88, so $153.83 should be credited.\n\nWhat we relied on:\n* Diesel surcharge, Redwing Freight transport agreement, section 4.2: The diesel surcharge for each mile is the index price in dollars per gallon, less 1.20 dollars, divided by 6.0 miles per gallon. The index price is the one published for the week of departure. A later index price does not change the surcharge. Round the total once, to the cent.\n* Evidence, Redwing Freight transport agreement, section 4.4: If records disagree, the national_index record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.\n\nShipment records:\n* index price, from national index: usd per gallon 5.35\n* departed, from carrier feed: at 2026-09-27T06:00Z\n* index price, from national index: usd per gallon 4.83 (corrects FU-f727094c-1)\n* next index price, from carrier feed: at 2026-10-04T06:00Z, usd per gallon 5.05\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
+  "id": "CU-0484f989",
+  "family": "import_duty",
+  "trap": "conflicting_records",
+  "mode": "customs",
+  "today": "2026-09-18",
+  "shipment": {
+   "shipment_id": "SHP-15102",
+   "mode": "customs",
+   "carrier": "Keystone Entry Services",
+   "contract": "KES983",
+   "tendered_on": "2026-08-20",
+   "customer": "Tallow Home",
+   "customs_value_usd": 15000
+  },
+  "invoice": {
+   "invoice_id": "INV-42488",
+   "issued_on": "2026-09-15",
+   "amount": "4200.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "CU-0484f989-1",
+    "type": "arrived",
+    "source": "carrier_feed",
+    "sent_at": "2026-08-22T15:00Z",
+    "at": "2026-08-22T15:00Z"
+   },
+   {
+    "event_id": "CU-0484f989-1",
+    "type": "arrived",
+    "source": "carrier_feed",
+    "sent_at": "2026-08-22T15:00Z",
+    "at": "2026-08-22T15:00Z"
+   },
+   {
+    "event_id": "CU-0484f989-2",
+    "type": "tariff_notice",
+    "source": "carrier_feed",
+    "sent_at": "2026-08-22T15:00Z",
+    "at": "2026-08-22T15:00Z",
+    "surcharge_end_date": "2026-08-28"
+   },
+   {
+    "event_id": "CU-0484f989-3",
+    "type": "entered",
+    "source": "customs_log",
+    "sent_at": "2026-08-28T15:00Z",
+    "at": "2026-08-28T15:00Z"
+   },
+   {
+    "event_id": "CU-0484f989-4",
+    "type": "entered",
+    "source": "carrier_feed",
+    "sent_at": "2026-08-28T17:00Z",
+    "at": "2026-08-27T15:00Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "PTS267",
+    "title": "Pinnace Trade Services customs brokerage agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "PTS267:4.1",
+      "title": "Scope",
+      "text": "Pinnace Trade Services clears imports for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "PTS267:4.2",
+      "title": "Duty recharge",
+      "text": "We repay the broker for duty at 5 percent of the customs value. A temporary surcharge of 15 percent of the customs value is added only if the goods were entered before the end date in the tariff notice. Goods entered on that date or later do not carry the surcharge."
+     },
+     {
+      "id": "PTS267:4.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "PTS267:4.4",
+      "title": "Evidence",
+      "text": "If records disagree, the customs_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "PTS267:4.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 45 days of the entered date. Later invoices are not payable."
+     },
+     {
+      "id": "PTS267:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "KES983",
+    "title": "Keystone Entry Services customs brokerage agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "KES983:7.1",
+      "title": "Scope",
+      "text": "Keystone Entry Services clears imports for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "KES983:7.2",
+      "title": "Duty recharge",
+      "text": "We repay the broker for duty at 3 percent of the customs value. A temporary surcharge of 25 percent of the customs value is added only if the goods were entered before the end date in the tariff notice. Goods entered on that date or later do not carry the surcharge."
+     },
+     {
+      "id": "KES983:7.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "KES983:7.4",
+      "title": "Evidence",
+      "text": "If records disagree, the customs_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "KES983:7.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 42 days of the entered date. Later invoices are not payable."
+     },
+     {
+      "id": "KES983:7.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 12650 dollars. Above 12650 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Uncertain cases",
+      "text": "If the deciding record is missing, escalate to a person. Do not estimate."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "HCB387",
+    "title": "Harrow Customs Brokers customs brokerage agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "HCB387:9.1",
+      "title": "Scope",
+      "text": "Harrow Customs Brokers clears imports for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "HCB387:9.2",
+      "title": "Duty recharge",
+      "text": "We repay the broker for duty at 3 percent of the customs value. A temporary surcharge of 15 percent of the customs value is added only if the goods were entered before the end date in the tariff notice. Goods entered on that date or later do not carry the surcharge."
+     },
+     {
+      "id": "HCB387:9.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "HCB387:9.4",
+      "title": "Evidence",
+      "text": "If records disagree, the customs_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "HCB387:9.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 41 days of the entered date. Later invoices are not payable."
+     },
+     {
+      "id": "HCB387:9.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "450.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "KES983:7.2",
+     "text": "Duty recharge: We repay the broker for duty at 3 percent of the customs value. A temporary surcharge of 25 percent of the customs value is added only if the goods were entered before the end date in the tariff notice. Goods entered on that date or later do not carry the surcharge."
+    },
+    {
+     "section": "KES983:7.4",
+     "text": "Evidence: If records disagree, the customs_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-42488, shipment SHP-15102\n\nTo the billing team at Keystone Entry Services,\n\nYou billed $4,200.00. The amount due is $450.00, so $3,750.00 should be credited.\n\nWhat we relied on:\n* Duty recharge, Keystone Entry Services customs brokerage agreement, section 7.2: We repay the broker for duty at 3 percent of the customs value. A temporary surcharge of 25 percent of the customs value is added only if the goods were entered before the end date in the tariff notice. Goods entered on that date or later do not carry the surcharge.\n* Evidence, Keystone Entry Services customs brokerage agreement, section 7.4: If records disagree, the customs_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.\n\nShipment records:\n* tariff notice, from carrier feed: at 2026-08-22T15:00Z, surcharge end date 2026-08-28\n* arrived, from carrier feed: at 2026-08-22T15:00Z\n* entered, from customs log: at 2026-08-28T15:00Z\n* entered, from carrier feed: at 2026-08-27T15:00Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
+  "id": "EL-52b56f9b",
+  "family": "ev_charging",
+  "trap": "clean",
+  "mode": "electric",
+  "today": "2026-06-08",
+  "shipment": {
+   "shipment_id": "SHP-28752",
+   "mode": "electric",
+   "carrier": "Voltyard Charging",
+   "contract": "VC236",
+   "tendered_on": "2026-05-20",
+   "customer": "Tallow Home",
+   "energy_kwh": 379
+  },
+  "invoice": {
+   "invoice_id": "INV-28453",
+   "issued_on": "2026-06-05",
+   "amount": "230.43",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "EL-52b56f9b-1",
+    "type": "plugged_in",
+    "source": "carrier_feed",
+    "sent_at": "2026-05-22T06:00Z",
+    "at": "2026-05-22T06:00Z"
+   },
+   {
+    "event_id": "EL-52b56f9b-1",
+    "type": "plugged_in",
+    "source": "carrier_feed",
+    "sent_at": "2026-05-22T06:00Z",
+    "at": "2026-05-22T06:00Z"
+   },
+   {
+    "event_id": "EL-52b56f9b-2",
+    "type": "charge_complete",
+    "source": "carrier_feed",
+    "sent_at": "2026-05-22T07:56Z",
+    "at": "2026-05-22T07:56Z"
+   },
+   {
+    "event_id": "EL-52b56f9b-3",
+    "type": "unplugged",
+    "source": "charger_log",
+    "sent_at": "2026-05-22T08:24Z",
+    "at": "2026-05-22T08:24Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "DP295",
+    "title": "Dockside Power truck charging agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "DP295:7.1",
+      "title": "Scope",
+      "text": "Dockside Power charges electric trucks for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "DP295:7.2",
+      "title": "Charging and idle fee",
+      "text": "Energy costs 52 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 12 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged."
+     },
+     {
+      "id": "DP295:7.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "DP295:7.4",
+      "title": "Evidence",
+      "text": "If records disagree, the charger_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "DP295:7.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 42 days of the unplugged date. Later invoices are not payable."
+     },
+     {
+      "id": "DP295:7.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "AGD849",
+    "title": "Amber Grid Depots truck charging agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "AGD849:3.1",
+      "title": "Scope",
+      "text": "Amber Grid Depots charges electric trucks for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "AGD849:3.2",
+      "title": "Charging and idle fee",
+      "text": "Energy costs 32 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 15 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged."
+     },
+     {
+      "id": "AGD849:3.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "AGD849:3.4",
+      "title": "Evidence",
+      "text": "If records disagree, the charger_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "AGD849:3.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 40 days of the unplugged date. Later invoices are not payable."
+     },
+     {
+      "id": "AGD849:3.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "VC236",
+    "title": "Voltyard Charging truck charging agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "VC236:8.1",
+      "title": "Scope",
+      "text": "Voltyard Charging charges electric trucks for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "VC236:8.2",
+      "title": "Charging and idle fee",
+      "text": "Energy costs 38 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 12 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged."
+     },
+     {
+      "id": "VC236:8.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "VC236:8.4",
+      "title": "Evidence",
+      "text": "If records disagree, the charger_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "VC236:8.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 35 days of the unplugged date. Later invoices are not payable."
+     },
+     {
+      "id": "VC236:8.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 741 dollars. Above 741 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Uncertain cases",
+      "text": "If the deciding record is missing, escalate to a person. Do not estimate."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "144.02",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "VC236:8.2",
+     "text": "Charging and idle fee: Energy costs 38 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 12 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-28453, shipment SHP-28752\n\nTo the billing team at Voltyard Charging,\n\nYou billed $230.43. The amount due is $144.02, so $86.41 should be credited.\n\nWhat we relied on:\n* Charging and idle fee, Voltyard Charging truck charging agreement, section 8.2: Energy costs 38 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 12 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged.\n\nShipment records:\n* plugged in, from carrier feed: at 2026-05-22T06:00Z\n* charge complete, from carrier feed: at 2026-05-22T07:56Z\n* unplugged, from charger log: at 2026-05-22T08:24Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
+  "id": "EM-73df139b",
+  "family": "emergency_surcharge",
+  "trap": "conflicting_records",
+  "mode": "emergency",
+  "today": "2026-05-23",
+  "shipment": {
+   "shipment_id": "SHP-28018",
+   "mode": "emergency",
+   "carrier": "Meridian Tide Lines",
+   "contract": "MTL450",
+   "tendered_on": "2026-04-21",
+   "customer": "Tallow Home",
+   "containers": 5
+  },
+  "invoice": {
+   "invoice_id": "INV-64969",
+   "issued_on": "2026-05-20",
+   "amount": "9500.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "EM-73df139b-1",
+    "type": "surcharge_notice",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-23T13:00Z",
+    "at": "2026-04-23T13:00Z",
+    "notice_date": "2026-04-23"
+   },
+   {
+    "event_id": "EM-73df139b-1",
+    "type": "surcharge_notice",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-23T13:00Z",
+    "at": "2026-04-23T13:00Z",
+    "notice_date": "2026-04-23"
+   },
+   {
+    "event_id": "EM-73df139b-2",
+    "type": "sailed",
+    "source": "port_log",
+    "sent_at": "2026-04-28T13:00Z",
+    "at": "2026-04-28T13:00Z"
+   },
+   {
+    "event_id": "EM-73df139b-3",
+    "type": "sailed",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-28T15:00Z",
+    "at": "2026-05-01T13:00Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "BO869",
+    "title": "Bluepeak Ocean transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "BO869:5.1",
+      "title": "Scope",
+      "text": "Bluepeak Ocean moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "BO869:5.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 1450 dollars for each container. An emergency surcharge of 300 dollars for each container applies only if the ship sailed at least 10 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "BO869:5.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "BO869:5.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "BO869:5.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 38 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "BO869:5.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "HS379",
+    "title": "Harborline Shipping transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "HS379:9.1",
+      "title": "Scope",
+      "text": "Harborline Shipping moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "HS379:9.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 2200 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 10 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "HS379:9.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "HS379:9.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "HS379:9.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 21 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "HS379:9.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "MTL450",
+    "title": "Meridian Tide Lines transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "MTL450:4.1",
+      "title": "Scope",
+      "text": "Meridian Tide Lines moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "MTL450:4.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "MTL450:4.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "MTL450:4.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "MTL450:4.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 33 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "MTL450:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 28550 dollars. Above 28550 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Uncertain cases",
+      "text": "If the deciding record is missing, escalate to a person. Do not estimate."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "7250.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "MTL450:4.2",
+     "text": "Ocean freight and emergency surcharge: Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+    },
+    {
+     "section": "MTL450:4.4",
+     "text": "Evidence: If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-64969, shipment SHP-28018\n\nTo the billing team at Meridian Tide Lines,\n\nYou billed $9,500.00. The amount due is $7,250.00, so $2,250.00 should be credited.\n\nWhat we relied on:\n* Ocean freight and emergency surcharge, Meridian Tide Lines transport agreement, section 4.2: Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge.\n* Evidence, Meridian Tide Lines transport agreement, section 4.4: If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.\n\nShipment records:\n* surcharge notice, from carrier feed: at 2026-04-23T13:00Z, notice date 2026-04-23\n* sailed, from port log: at 2026-04-28T13:00Z\n* sailed, from carrier feed: at 2026-05-01T13:00Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
  }
 ];
