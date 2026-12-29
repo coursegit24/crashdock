@@ -1,6 +1,6 @@
 # Threat model
 
-Checked on 28 December 2026 against version 0.4.0. This is our own review. No outside firm has tested CrashDock.
+Checked on 28 December 2026 against version 0.5.0. This is our own review. No outside firm has tested CrashDock.
 
 | What could go wrong | What stops it | What is left |
 |---|---|---|
@@ -12,6 +12,7 @@ Checked on 28 December 2026 against version 0.4.0. This is our own review. No ou
 | The server is used to attack its own network through webhooks | Off unless the operator lists the hosts, and HTTPS only | |
 | A script injected through an agent's name | Names are escaped, and pages run only scripts named by file or hash | Styles may still be inline |
 | Another website uses `crashdock play` on your machine | Requests with another host name or origin are refused | Do not bind it to a public address. It has no sign-in |
+| An API key leaks from the Test my AI screen | The key is held only by the provider's client, in memory. It is taken out of error messages, never sent over plain HTTP except to this computer, and redirects are refused | Any program running as you can read your memory. Use a key with a spending limit |
 | A vulnerable dependency | `pip-audit` runs in CI, and Dependabot opens updates | Found on the day it is published, not before |
 | Real freight data ends up in a case | Every case is invented. SECURITY.md asks you not to load real data | Nothing technical prevents it |
 
