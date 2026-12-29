@@ -1,6 +1,6 @@
 # Accessibility
 
-Target: WCAG 2.2 level AA. An automated check on 28 December 2026 found no open faults on the seven play pages and the results
+Target: WCAG 2.2 level AA. An automated check on 28 December 2026 found no open faults on the eight play pages and the results
 page, at desktop and phone width.
 
 **This is not a claim of full conformance.** Automated tools find only some faults. No one has yet tested CrashDock with a screen

@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from . import lab
 from .brokerage import case_file as booking_file
 from .dispute import DEMO, DESK_DEMO, case_file, desk_file, public_case
 from .exceptions import case_file as board_file
@@ -160,8 +161,20 @@ class Play(BaseHTTPRequestHandler):
             return self._file("index.html")
         if path in ("/desk", "/desk/"):
             return self._file("desk.html")
-        if path.strip("/") in ("gate", "deal", "board"):
+        if path.strip("/") in ("gate", "deal", "board", "test"):
             return self._file(path.strip("/") + ".html")
+        if path == "/api/test/options":
+            return _json(self, lab.options() | {"latest": lab.latest()})
+        if path.startswith("/api/test/"):
+            _, _, _, test, *rest = path.split("/")
+            found = lab.find(test)
+            if not rest:
+                return _json(self, found.progress())
+            if rest == ["card"]:
+                return _json(self, found.card())
+            if len(rest) == 2 and rest[0] == "case" and rest[1].isdigit():
+                return _json(self, found.case(int(rest[1])))
+            raise ValueError("Unknown path")
         if path == "/api/catalog":
             return _json(self, catalog())
         if path == "/api/demo":
@@ -197,6 +210,16 @@ class Play(BaseHTTPRequestHandler):
         body = _read(self)
         if path == "/api/grade":
             return _json(self, _grade_money(body))
+        if path == "/api/test":
+            return _json(self, lab.start(body).progress(), 201)
+        if path.startswith("/api/test/") and path.count("/") == 4:
+            _, _, _, test, action = path.split("/")
+            found = lab.find(test)
+            if action == "stop":
+                found.stop.set()
+                return _json(self, found.progress())
+            if action == "save":
+                return _json(self, {"saved": found.save()})
         if path == "/api/desk":
             family, trap, seed = body["family"], body["trap"], str(body.get("seed") or 1)
             if check_case(family, trap) != "operations":
@@ -252,7 +275,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
         print("Warning: this server has no sign-in. Other people on your network can open it.", flush=True)
     print(f"CrashDock play is at http://{host}:{port}", flush=True)
     print("Freight cases: /try    Transport desk: /desk", flush=True)
-    print("Release: /gate    Booking: /deal    Exceptions: /board    Stop with Ctrl+C", flush=True)
+    print("Release: /gate    Booking: /deal    Exceptions: /board    Test your AI: /test    Stop with Ctrl+C", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

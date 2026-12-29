@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Test my AI | CrashDock</title>
+<meta name="description" content="Pick a model, press run, and watch it pass or crash. The answers are calculated, never judged by another AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<nav aria-label="Play"><a href="gate.html" data-served="/gate">Release a load</a><a href="deal.html" data-served="/deal">Book a carrier</a><a href="board.html" data-served="/board">Work the board</a><a href="index.html" data-served="/try">Check a bill</a><a href="test.html" data-served="/test">Test my AI</a><a href="../" data-served="/scoreboard">Scoreboard</a></nav></div>
+<div class="hero"><h1>Test my AI</h1><p>Pick a model, press run, and watch it pass or crash. The answers are calculated, never judged by another AI.</p></div></header>
+<main id="main" tabindex="-1">
+<section class="panel" id="offline" hidden><h2>This runs on your computer</h2>
+<p>Your API key should never go near a public website, so this screen works only on your own machine. You need Python 3.11 or later.</p>
+<pre tabindex="0" role="region" aria-label="Commands">git clone https://github.com/coursegit24/crashdock
+cd crashdock
+pip install -e ".[anthropic]"
+crashdock play</pre><p>Then open <strong>http://127.0.0.1:8765/test</strong></p></section>
+<form class="panel" id="setup" hidden><h2>Set up the test</h2>
+<div class="two"><div>
+<label class="field">Provider<select id="provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="compatible">Local model or another compatible server</option></select></label>
+<label class="field" id="addressbox" hidden>Server address<input id="address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:8080/v1"></label>
+<label class="field">Model name, exactly as the provider writes it<input id="model" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label class="field"><span id="keylabel">API key</span><input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="keyhint"></label>
+<p class="hint" id="keyhint"></p>
+</div><div>
+<label class="field">What to test<select id="pack"></select></label>
+<label class="field">How much<select id="size"></select></label>
+<label class="field">Cases at once<select id="workers"><option value="1">1, for a local model</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label>
+<p class="hint" id="cost" style="margin-top:14px"></p>
+</div></div>
+<div class="row"><button type="submit" class="go" id="run">Run the test</button></div><p class="bad" id="problem" role="alert"></p></form>
+<section class="panel" id="live" hidden><h2 id="who" tabindex="-1"></h2><p role="status" id="line"></p>
+<progress id="bar" aria-label="Cases finished"></progress>
+<div class="figures" id="figures"></div>
+<div class="row"><button type="button" class="plain" id="stop">Stop</button><button type="button" class="plain" id="download" hidden>Download scorecard</button><button type="button" class="plain" id="save" hidden>Add to my scoreboard</button><button type="button" class="plain" id="again" hidden>New test</button></div><p class="hint" id="saved" role="status" style="margin-top:12px"></p></section>
+<section class="panel" id="variants" hidden><h2>By channel and language</h2><p id="steady"></p><div class="wide" tabindex="0" role="region" aria-label="Results by channel and language"><table><thead><tr><th scope="col">How it arrived</th><th scope="col">Passed</th><th scope="col">Critical</th><th scope="col">Right before, wrong now</th></tr></thead><tbody id="varrows"></tbody></table></div></section>
+<section class="panel" id="grid" hidden><h2>Every case</h2><p class="hint">Choose a finished case to see what the model did.</p><div id="rows"></div>
+<p class="legend"><span><i class="cell passed">✓</i> Passed</span><span><i class="cell failed">×</i> Failed</span><span><i class="cell critical">!</i> Critical</span><span><i class="cell waiting">·</i> Waiting</span></p></section>
+<section class="panel" id="detail" hidden tabindex="-1" aria-label="Case detail"></section>
+</main>
+<script src="play.js"></script><script src="test-play.js"></script>
+</body>
+</html>

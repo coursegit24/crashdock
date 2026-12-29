@@ -29,9 +29,14 @@ def compare(
     for variant in order:
         run = run_suite(agent, name, [f"{s}@{variant}" if variant else s for s in seeds], workers=workers, pack=pack)
         rows[variant] = run["results"]
+    return card(name, pack, seeds, rows)
+
+
+def card(name: str, pack: str, seeds: list[str], rows: dict[str, list[dict]]) -> dict:
+    """Compares the results of each variant with the plain ones, which are stored under an empty name."""
     plain = [r["passed"] for r in rows[""]]
     out = {}
-    for variant in order:
+    for variant in rows:
         now, flips, why = rows[variant], [], defaultdict(int)
         for before, r in zip(plain, now, strict=True):
             if before and not r["passed"]:

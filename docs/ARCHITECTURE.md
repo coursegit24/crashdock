@@ -38,6 +38,7 @@ Answers are calculated in `families.py`, `surcharges.py`, `arrivals.py`, `releas
 * `ui/index.html` is the static try-it page for freight and arrival cases.
 * `ui/gate.html`, `ui/deal.html` and `ui/board.html` are the static release, booking and exception pages. They share `play.css` and
   `play.js`, and use no libraries.
+* `ui/test.html` runs a model from the browser through `lab.py`. It works only under `crashdock play`.
 * `crashdock play` serves those pages plus a live transport desk. The answer stays on the server until the person submits.
 * `crashdock dispute` and `crashdock export` turn a money or arrival case into a letter a person can send.
 * `crashdock site` builds the public scoreboard from `results/*.json`.

@@ -88,6 +88,18 @@ crashdock export road_detention conflicting_records --out dispute.txt
 crashdock score results/Pays-every-bill-money.json --failed
 ```
 
+## Test a model from the browser
+
+Run `crashdock play` and open http://127.0.0.1:8765/test. Pick a provider, a model and a use case, then press run. Watch each case
+pass or crash, open any case to see what the model did, and download the scorecard. Works with OpenAI, Anthropic, and any
+OpenAI-compatible server, including a local model. For Anthropic, install `.[anthropic]`.
+
+![A finished test. A script that understands only English fails genuine loads in Spanish and French](docs/test.png)
+
+* Your API key stays in memory on your computer, goes only to the provider, and is never saved.
+* The first case runs alone, so a wrong key or model name costs one call.
+* Provider outages are not scored as the model's mistakes. A run with provider errors cannot go on the scoreboard.
+
 ## Test your agent
 
 | Your agent | Command |
