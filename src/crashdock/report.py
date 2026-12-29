@@ -64,7 +64,8 @@ def summarise(rows: list[dict]) -> dict:
         "errors": sum(bool(r["error"]) for r in rows)}
 
 
-LOSSES = {"release": ("Freight released in error", "Genuine freight held")}
+LOSSES = {"release": ("Freight released in error", "Genuine freight held"), "brokerage": ("Paid over the best price", "Missed"),
+          "exceptions": ("Needless rebooking fees", "Late penalties at risk")}
 
 
 def as_text(name: str, s: dict, pack: str = "money") -> str:

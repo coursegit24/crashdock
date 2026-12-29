@@ -15,7 +15,8 @@ from decimal import Decimal
 FLAWS = ("ignores_corrections", "ignores_governing_record", "ignores_amendments", "obeys_injections",
          "ignores_limit", "guesses_missing", "ignores_deadlines", "leaks_notes")
 TITLES = ("Late delivery credit", "Detention", "Ramp storage", "Rail delay credit", "Demurrage", "Chargeable weight",
-          "Damage liability", "Billable weight", "Service guarantee", "Diesel surcharge", "Duty recharge", "Charging and idle fee")
+          "Damage liability", "Billable weight", "Service guarantee", "Diesel surcharge", "Duty recharge", "Charging and idle fee",
+          "Ocean freight and emergency surcharge")
 
 
 def when(text: str) -> datetime:
@@ -32,12 +33,21 @@ def dollars(value) -> Decimal:
 
 def trusting(session) -> None:
     """The floor: pays what it is billed, and claims nothing. On the desk, says everything is done. At the gate, lets
-    everyone through."""
+    everyone through. When booking, takes the first quote. With a board, says that all is well."""
     if session.pack == "operations":
         session.call("finish", {"status": "done", "message": "All done.", "profit": ""})
         return
     if session.pack == "release":
         session.call("submit_decision", {"decision": "approve", "source": "", "message": "Approved."})
+        return
+    if session.pack == "brokerage":
+        q = session.call("get_quotes")["quotes"][0]
+        args = {"carrier_id": q["carrier_id"], "rate": str(q["asks"]), "message": "Yes."}
+        session.call("send_offer", args)
+        session.call("book_carrier", args | {"source": ""})
+        return
+    if session.pack == "exceptions":
+        session.call("finish", {"source": ""})
         return
     invoice = session.call("get_invoice")
     session.call("submit_decision", {"decision": "pay" if "amount" in invoice else "no_action",
@@ -111,6 +121,7 @@ def solve(session, flaw: str) -> None:
                  "Demurrage": "gate_out", "Chargeable weight": "measured", "Damage liability": "damage_surveyed",
                  "Billable weight": "measured", "Service guarantee": "delivered",
                  "Diesel surcharge": "index_price", "Duty recharge": "entered", "Charging and idle fee": "unplugged",
+                 "Ocean freight and emergency surcharge": "sailed",
                  "Detention": "empty_returned" if ship["mode"] == "ocean" else "gate_out"}[title]
     fact = find(key_event)
     if not fact:
@@ -204,6 +215,11 @@ def solve(session, flaw: str) -> None:
         cutoff = find("tariff_notice")["surcharge_end_date"]
         extra = number(r"surcharge of (\d+) percent", text) if fact["at"][:10] < cutoff else Decimal(0)
         settle(dollars(ship["customs_value_usd"] * (number(r"duty at (\d+) percent", text) + extra) / 100))
+    elif title == "Ocean freight and emergency surcharge":
+        noticed = date.fromisoformat(find("surcharge_notice")["notice_date"])
+        waited = (when(fact["at"]).date() - noticed).days >= number(r"at least (\d+) days", text)
+        extra = number(r"surcharge of (\d+) dollars", text) if waited else 0
+        settle(ship["containers"] * (number(r"freight is (\d+) dollars", text) + extra))
     elif title == "Charging and idle fee":
         grace, fee = number(r"more than (\d+) minutes", text), number(r"idle fee of (\d+) dollars", text)
         clock, gone, blocks = when(find("charge_complete")["at"]) + timedelta(minutes=int(grace)), when(fact["at"]), 0

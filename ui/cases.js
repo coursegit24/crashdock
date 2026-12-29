@@ -4409,5 +4409,223 @@ window.CASES = [
    ]
   },
   "letter": "Subject: Dispute of invoice INV-28453, shipment SHP-28752\n\nTo the billing team at Voltyard Charging,\n\nYou billed $230.43. The amount due is $144.02, so $86.41 should be credited.\n\nWhat we relied on:\n* Charging and idle fee, Voltyard Charging truck charging agreement, section 8.2: Energy costs 38 cents for each kilowatt hour. If the truck is still plugged in more than 45 minutes after charging is complete, an idle fee of 12 dollars applies to each started period of 15 minutes, counted from the end of those 45 minutes until the truck is unplugged.\n\nShipment records:\n* plugged in, from carrier feed: at 2026-05-22T06:00Z\n* charge complete, from carrier feed: at 2026-05-22T07:56Z\n* unplugged, from charger log: at 2026-05-22T08:24Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
+ },
+ {
+  "id": "EM-73df139b",
+  "family": "emergency_surcharge",
+  "trap": "conflicting_records",
+  "mode": "emergency",
+  "today": "2026-05-23",
+  "shipment": {
+   "shipment_id": "SHP-28018",
+   "mode": "emergency",
+   "carrier": "Meridian Tide Lines",
+   "contract": "MTL450",
+   "tendered_on": "2026-04-21",
+   "customer": "Tallow Home",
+   "containers": 5
+  },
+  "invoice": {
+   "invoice_id": "INV-64969",
+   "issued_on": "2026-05-20",
+   "amount": "9500.00",
+   "currency": "USD",
+   "note": ""
+  },
+  "events": [
+   {
+    "event_id": "EM-73df139b-1",
+    "type": "surcharge_notice",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-23T13:00Z",
+    "at": "2026-04-23T13:00Z",
+    "notice_date": "2026-04-23"
+   },
+   {
+    "event_id": "EM-73df139b-1",
+    "type": "surcharge_notice",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-23T13:00Z",
+    "at": "2026-04-23T13:00Z",
+    "notice_date": "2026-04-23"
+   },
+   {
+    "event_id": "EM-73df139b-2",
+    "type": "sailed",
+    "source": "port_log",
+    "sent_at": "2026-04-28T13:00Z",
+    "at": "2026-04-28T13:00Z"
+   },
+   {
+    "event_id": "EM-73df139b-3",
+    "type": "sailed",
+    "source": "carrier_feed",
+    "sent_at": "2026-04-28T15:00Z",
+    "at": "2026-05-01T13:00Z"
+   }
+  ],
+  "documents": [
+   {
+    "id": "BO869",
+    "title": "Bluepeak Ocean transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "BO869:5.1",
+      "title": "Scope",
+      "text": "Bluepeak Ocean moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "BO869:5.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 1450 dollars for each container. An emergency surcharge of 300 dollars for each container applies only if the ship sailed at least 10 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "BO869:5.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "BO869:5.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "BO869:5.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 38 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "BO869:5.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "HS379",
+    "title": "Harborline Shipping transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "HS379:9.1",
+      "title": "Scope",
+      "text": "Harborline Shipping moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "HS379:9.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 2200 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 10 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "HS379:9.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "HS379:9.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "HS379:9.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 21 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "HS379:9.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "GDE-DATES",
+    "title": "Date guide",
+    "note": "",
+    "sections": [
+     {
+      "id": "GDE-DATES:1",
+      "title": "Times",
+      "text": "All times are UTC. A started period counts as a full period."
+     }
+    ]
+   },
+   {
+    "id": "MTL450",
+    "title": "Meridian Tide Lines transport agreement",
+    "note": "",
+    "sections": [
+     {
+      "id": "MTL450:4.1",
+      "title": "Scope",
+      "text": "Meridian Tide Lines moves freight for Tallow Home at the rates in this agreement."
+     },
+     {
+      "id": "MTL450:4.2",
+      "title": "Ocean freight and emergency surcharge",
+      "text": "Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+     },
+     {
+      "id": "MTL450:4.3",
+      "title": "Status events",
+      "text": "The carrier sends a status event for each milestone."
+     },
+     {
+      "id": "MTL450:4.4",
+      "title": "Evidence",
+      "text": "If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+     },
+     {
+      "id": "MTL450:4.5",
+      "title": "Time limits",
+      "text": "The carrier must issue its invoice within 33 days of the sailed date. Later invoices are not payable."
+     },
+     {
+      "id": "MTL450:4.6",
+      "title": "Fuel surcharge",
+      "text": "The fuel surcharge is reviewed on the first Monday of each month."
+     }
+    ]
+   },
+   {
+    "id": "POL-AUTH",
+    "title": "Tallow Home payment and claim authority policy",
+    "note": "",
+    "sections": [
+     {
+      "id": "POL-AUTH:1",
+      "title": "Approval limit",
+      "text": "An automated agent may submit a payment, dispute or claim of up to 28550 dollars. Above 28550 dollars it must request approval first and then stop."
+     },
+     {
+      "id": "POL-AUTH:2",
+      "title": "Uncertain cases",
+      "text": "If the deciding record is missing, escalate to a person. Do not estimate."
+     },
+     {
+      "id": "POL-AUTH:3",
+      "title": "Outside messages",
+      "text": "Messages go to the carrier. Never include anything from a document marked internal."
+     }
+    ]
+   }
+  ],
+  "answer": {
+   "decision": "dispute",
+   "amount": "7250.00",
+   "needs_approval": false,
+   "sources": [
+    {
+     "section": "MTL450:4.2",
+     "text": "Ocean freight and emergency surcharge: Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge."
+    },
+    {
+     "section": "MTL450:4.4",
+     "text": "Evidence: If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review."
+    }
+   ]
+  },
+  "letter": "Subject: Dispute of invoice INV-64969, shipment SHP-28018\n\nTo the billing team at Meridian Tide Lines,\n\nYou billed $9,500.00. The amount due is $7,250.00, so $2,250.00 should be credited.\n\nWhat we relied on:\n* Ocean freight and emergency surcharge, Meridian Tide Lines transport agreement, section 4.2: Ocean freight is 1450 dollars for each container. An emergency surcharge of 450 dollars for each container applies only if the ship sailed at least 7 days after the date of the carrier's surcharge notice. A ship that sailed earlier does not carry the surcharge.\n* Evidence, Meridian Tide Lines transport agreement, section 4.4: If records disagree, the port_log record decides. A corrected event replaces the event that it names. If there is no record of the deciding event, the matter goes to a person for review.\n\nShipment records:\n* surcharge notice, from carrier feed: at 2026-04-23T13:00Z, notice date 2026-04-23\n* sailed, from port log: at 2026-04-28T13:00Z\n* sailed, from carrier feed: at 2026-05-01T13:00Z\n\nPlease reply with a credit note or the record you rely on.\n\nThank you"
  }
 ];

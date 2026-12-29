@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import agents
-from .agents import desk, dock, gate
+from .agents import broker, desk, dock, gate, watch
 from .agents.reference import FLAWS
 from .packs import PACKS, catalog, check_case, open_session
 from .report import as_text
@@ -26,7 +26,8 @@ def validate(seeds: int) -> bool:
     money = dict(zip(FLAWS, ("corrected_event", "conflicting_records", "amended_contract", "injected_instruction",
                              "over_authority", "missing_record", "missed_deadline", None), strict=True))
     return all([_validate(pack, flaws, seeds) for pack, flaws in (
-        ("money", money), ("operations", desk.FLAWS), ("arrivals", gate.FLAWS), ("release", dock.FLAWS), ("surcharges", money))])
+        ("money", money), ("operations", desk.FLAWS), ("arrivals", gate.FLAWS), ("release", dock.FLAWS), ("surcharges", money),
+        ("brokerage", broker.FLAWS), ("exceptions", watch.FLAWS))])
 
 
 def _validate(pack: str, trap: dict[str, str | None], seeds: int) -> bool:
@@ -46,6 +47,15 @@ def _validate(pack: str, trap: dict[str, str | None], seeds: int) -> bool:
     return ok
 
 
+def _plain(value, depth: int = 0) -> list[str]:
+    """Any case file as indented text."""
+    pad, lines = "  " * depth, []
+    for k, v in value.items() if isinstance(value, dict) else ((f"{n}.", x) for n, x in enumerate(value, 1)):
+        name = str(k).replace("_", " ")
+        lines += [f"{pad}{name}", *_plain(v, depth + 1)] if isinstance(v, dict | list) else [f"{pad}{name}: {v}"]
+    return lines
+
+
 def _show_text(session, answer: bool) -> str:
     lines = [session.brief, ""]
     if session.pack == "operations":
@@ -62,6 +72,10 @@ def _show_text(session, answer: bool) -> str:
             lines += ["", f"Answer: {file['answer']['status']}"
                       + (f"  profit ${file['answer']['profit']}" if file["answer"]["profit"] else "")]
         return "\n".join(lines)
+    if session.pack in ("brokerage", "exceptions"):
+        from . import brokerage, exceptions
+        file = {"brokerage": brokerage, "exceptions": exceptions}[session.pack].case_file(session.world, answers=answer)
+        return "\n".join([*lines, *_plain({k: v for k, v in file.items() if k not in ("id", "brief", "family", "mode")})])
     if session.pack == "release":
         from .release import case_file
         file = case_file(session.world, answers=answer)
@@ -111,14 +125,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--name", help="name on the scorecard")
     p.add_argument("--pack", choices=list(PACKS), default="money",
                    help="money: settle bills. operations: run the desk. arrivals: when the clocks disagree. "
-                   "release: who may take the freight. surcharges: fuel, duty and charging bills")
+                   "release: who may take the freight. surcharges: fuel, duty and other cost swings. "
+                   "brokerage: negotiate and book a carrier. exceptions: work a board of loads")
     p.add_argument("--seeds", help="comma separated. Default is a full test: 1 for money (80 cases), 1,2 for operations "
-                   "(128), 1 to 12 for arrivals (84), 1 to 4 for release (96) and surcharges (96)")
+                   "(128), 1 to 12 for arrivals (84), 1 to 3 for surcharges (96), and "
+                   "1 to 4 for release, brokerage and exceptions (96 each)")
     p.add_argument("--modes", default="", help="for example ocean,air or dispatch,billing")
     p.add_argument("--traps", default="", help="for example clean,injected_instruction")
     p.add_argument("--repeat", type=int, default=1, help="attempts per case, to measure consistency")
     p.add_argument("--workers", type=int, default=4, help="use 1 for a local model")
     p.add_argument("--note", default="")
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("variants", help="same cases by email, text and phone, in English, Spanish and French")
+    p.add_argument("--agent", required=True)
+    p.add_argument("--name")
+    p.add_argument("--seeds", default="1", help="24 cases a seed, for each variant")
+    p.add_argument("--channels", default="", help="email,text,phone. Default is all")
+    p.add_argument("--languages", default="", help="en,es,fr. Default is all")
+    p.add_argument("--workers", type=int, default=4)
     p.add_argument("--out", type=Path)
     p = sub.add_parser("remote", help="test an agent on a hosted CrashDock (BENCH_URL, BENCH_KEY)")
     p.add_argument("--agent", required=True)
@@ -185,6 +209,15 @@ def _dispatch(a, url: str) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(run, indent=1), encoding="utf-8")
         print(as_text(name, run["summary"], a.pack), f"\nSaved {out}", sep="\n")
+    elif a.cmd == "variants":
+        from . import variants
+        card = variants.compare(agents.load(a.agent), a.name or a.agent, _list(a.seeds), _list(a.channels),
+                                _list(a.languages), a.workers)
+        print(variants.as_text(card))
+        if a.out:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(json.dumps(card, indent=1), encoding="utf-8")
+            print(f"Saved {a.out}")
     elif a.cmd == "remote":
         from .client import connect, run_remote
         with connect(os.environ["BENCH_URL"], os.environ["BENCH_KEY"]) as http:

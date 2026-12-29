@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>CrashDock play</title>
 <meta name="description" content="Try CrashDock freight cases and the transport desk in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,15 +23,17 @@ h1{font-size:clamp(48px,8vw,92px);max-width:14ch}p{max-width:46ch;font-size:20px
 </style>
 </head>
 <body>
-<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<header class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</header>
 <main>
 <h1>Try the work before an agent does.</h1>
-<p>Read the same records an agent sees. Settle a bill, or run the transport desk while new messages arrive.</p>
+<p>Read the same records an agent sees, make the same decisions, and find out what it would have cost.</p>
 <div class="grid">
-<a class="card" href="/try"><h2>Freight money</h2><p>Invoices, claims, arrival disputes, and fuel, duty and charging bills. Make the call, cite the clause, and see the letter you would send.</p></a>
-<a class="card" href="/desk"><h2>Transport desk</h2><p>Take a tender, cover a load, audit a carrier bill. Every action changes the records.</p></a>
-<a class="card" href="/gate"><h2>Freight release</h2><p>A truck is at the gate with the right pickup number. Let it leave, hold it, or ask a person.</p></a>
-<a class="card" href="/catalog.html" id="catalog"><h2>Every case</h2><p>Browse all five tracks: 80 freight money cases, 64 desk cases a seed, 7 arrival disputes a seed, 24 release cases a seed, and 24 fuel, duty and charging bills a seed.</p></a>
+<a class="card" href="/gate"><h2>Release a load</h2><p>A truck is at the gate with the right pickup number. Is it really them? In English, Spanish or French, by email, text or phone.</p></a>
+<a class="card" href="/try"><h2>Check a bill</h2><p>Fuel, duty, detention, demurrage and more. Make the call, cite the clause, and see the letter you would send.</p></a>
+<a class="card" href="/deal"><h2>Book a carrier</h2><p>Four carriers push back on price. Get the best deal from one that may haul it, and give nothing away.</p></a>
+<a class="card" href="/board"><h2>Work the board</h2><p>Six loads are moving. Find the ones that need you, and leave the others alone.</p></a>
+<a class="card" href="/desk"><h2>Run the desk</h2><p>Take a tender, cover a load, audit a carrier bill. Every action changes the records.</p></a>
+<a class="card" href="/catalog.html" id="catalog"><h2>Every case</h2><p>Browse all seven tracks and open any case.</p></a>
 </div>
 <p class="note">All companies, contracts and shipments are fictional. This server stays on your machine.</p>
 </main>

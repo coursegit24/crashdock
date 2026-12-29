@@ -16,6 +16,7 @@ and do not describe any company named here.
 | Freight release, in transit | After a genuine pickup, a fraudster poses as the broker or customer and sends the driver to another warehouse. [Inbound Logistics](https://www.inboundlogistics.com/articles/cscmp-edge-2026-ai-and-freight-fraud-dominate-conversation-in-nashville/) | Strong. A named risk director, speaking at CSCMP EDGE 2026 |
 | Fuel surcharge | One broker found errors on 4.7 percent of invoices, about 14 dollars a load. [Laneproof](https://www.laneproof.com/blog/freight-fuel-surcharge-disputes-how-to-catch-overcharges) | Weak. One case, from a vendor selling audit software |
 | Import duty | Duties under the emergency powers law ended in February 2026, while others stayed in force. [CargoLinked](https://cargolinked.com/guides/us-tariffs-2026-after-ieepa-ruling) | Strong on the ruling. The rates and end dates in our cases are invented |
+| Carrier booking, exceptions | The rules, prices and bluffs | Not sourced. Reasoned from common practice, and in need of review by a working broker and dispatcher |
 | Charging | Idle fees on truck charging bills | Not sourced. A reasoned pattern that needs confirming with an electric fleet |
 
 The conference research behind the newer tracks is in [INDUSTRY_PROBLEMS.md](INDUSTRY_PROBLEMS.md).

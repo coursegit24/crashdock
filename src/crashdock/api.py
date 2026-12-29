@@ -12,7 +12,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool, PoolTimeout
 from pydantic import BaseModel, Field
 
-from . import __version__, site, store, webhooks
+from . import __version__, guard, site, store, webhooks
 from .packs import PACKS
 
 MAX_BODY = 64 * 1024
@@ -21,7 +21,7 @@ MAX_BODY = 64 * 1024
 class NewRun(BaseModel):
     agent: str = Field(min_length=1, max_length=80, pattern=r"^[\w .:/+-]+$")
     suite: Literal["public", "private"] = "public"
-    pack: Literal["money", "operations", "arrivals", "release", "surcharges"] = "money"
+    pack: Literal["money", "operations", "arrivals", "release", "surcharges", "brokerage", "exceptions"] = "money"
     modes: list[str] | None = Field(default=None, min_length=1, max_length=10)
     listed: bool = Field(default=False, description="Show a full private run on the public leaderboard")
     webhook_url: str | None = Field(default=None, max_length=500)
@@ -81,6 +81,15 @@ def create_app(url: str | None = None) -> FastAPI:
     app = FastAPI(title="CrashDock", version=__version__, lifespan=lifespan)
     app.add_middleware(BodyLimit)
 
+    @app.middleware("http")
+    async def protect(request: Request, call_next):
+        reply = await call_next(request)
+        for name, value in guard.HEADERS.items():
+            reply.headers.setdefault(name, value)
+        if request.url.path.startswith("/api/"):
+            reply.headers.setdefault("Cache-Control", "no-store")   # answers and keys must not stay in a shared cache
+        return reply
+
     def db():
         with pool.connection() as c:
             yield c
@@ -117,7 +126,7 @@ def create_app(url: str | None = None) -> FastAPI:
         return site.render([], store.leaderboard(c))
 
     @app.get("/api/tools")
-    def tools(pack: Literal["money", "operations", "arrivals", "release", "surcharges"] = "money"):
+    def tools(pack: Literal["money", "operations", "arrivals", "release", "surcharges", "brokerage", "exceptions"] = "money"):
         return PACKS[pack]["tools"]
 
     @app.get("/api/leaderboard")
@@ -128,7 +137,7 @@ def create_app(url: str | None = None) -> FastAPI:
     def create(body: NewRun, c: Db, k: Key):
         if body.webhook_url and not webhooks.allowed(body.webhook_url):
             raise HTTPException(422, "This webhook host is not allowed. Ask the operator to add it")
-        if body.webhook_url and body.pack in ("operations", "release"):
+        if body.webhook_url and body.pack not in ("money", "arrivals", "surcharges"):
             raise HTTPException(422, "Webhooks work only with tracks that receive carrier events: money, arrivals and surcharges")
         if bad := set(body.modes or []) - set(PACKS[body.pack]["families"].values()):
             raise HTTPException(422, f"Not in the {body.pack} pack: {', '.join(sorted(bad))}")

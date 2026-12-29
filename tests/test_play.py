@@ -47,7 +47,7 @@ def test_play_serves_pages_and_hides_the_answer(play):
     status, catalog = get(play, "/api/catalog")
     assert json.loads(catalog)["arrivals"]["cases"] == 84
     status, board = get(play, "/scoreboard")
-    assert status == 200 and b"Five tracks" in board
+    assert status == 200 and b"Seven tracks" in board
 
 
 def test_play_grades_a_money_case_and_runs_the_desk(play):

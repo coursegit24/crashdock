@@ -2,91 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Would you release this load? | CrashDock</title>
-<meta name="description" content="Someone wants the freight and has the right pickup number. Let it go, hold it, or ask a person.">
+<meta name="description" content="Someone wants the freight, and they have the right pickup number. Some are genuine. Holding a genuine load is a mistake too.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&family=Instrument+Sans:wght@400..700&display=swap">
-<style>
-:root{color-scheme:only light;--o:#ff5a26;--k:#17110d;--sky:#c5e8ff;--w:#fff;--soft:#5f554f;--line:#e4dedb;--good:#0a7d4b;--bad:#c81e28}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#f6f1ee;color:var(--k);font:17px/1.5 "Instrument Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;margin:0;line-height:1}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:4px solid #1b6fff;outline-offset:3px}
-.bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:var(--k);color:var(--w)}
-.logo{display:flex;align-items:center;gap:10px;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif}.logo svg{width:32px;height:32px}.bar a{color:var(--w);font-weight:600}
-.hero{background:var(--o);padding:30px max(4vw,16px)}.hero h1{font-size:clamp(38px,6vw,68px)}.hero p{max-width:62ch;margin:12px 0 0;font-weight:600}
-main{max-width:1180px;margin:auto;padding:24px max(4vw,16px) 60px}
-.steps{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.steps button{border:3px solid var(--k);background:var(--w);font-weight:700;padding:9px 16px;min-height:44px}
-.panel{background:var(--w);border:3px solid var(--k);padding:20px;margin-bottom:18px}.panel h2{font-size:32px;margin-bottom:12px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}thead th{border-bottom:3px solid var(--k)}tbody th{font-weight:500;color:var(--soft);width:28%}td{font-weight:650}
-.say{background:var(--sky);padding:14px 16px;margin:16px 0 0;font-size:18px;font-weight:600}
-.call{display:block;width:100%;text-align:left;border:3px solid var(--k);background:var(--w);padding:12px 14px;margin-bottom:10px;min-height:48px;font-weight:700}.call span{display:block;font-weight:500;color:var(--soft);font-size:15px}
-.call[aria-pressed=true]{background:var(--k);color:var(--w)}.call[aria-pressed=true] span{color:var(--w);font-size:16px;margin-top:4px}
-.rule{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.rule input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--k)}.rule b{display:block}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.acts button{border:0;background:var(--k);color:var(--w);padding:16px;min-height:64px;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif}.acts button:disabled{background:#d9d2ce;color:#574d47;cursor:not-allowed}
-.hint{margin:0 0 12px;color:var(--soft);font-weight:600}
-.stamp{display:inline-block;padding:6px 14px;border:7px solid;font:900 clamp(40px,7vw,60px)/1 "Big Shoulders Display",Impact,sans-serif;transform:rotate(-3deg);margin-bottom:14px}.ok{color:var(--good)}.bad{color:var(--bad)}
-#verdict li{margin-bottom:6px}
-@media(max-width:760px){.two,.acts{grid-template-columns:minmax(0,1fr)}tbody th{width:32%}}
-</style>
+<link rel="stylesheet" href="play.css">
 </head>
 <body>
-<div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
-<div><a href="index.html" id="cases">Freight cases</a> · <a href="../" id="board">Scoreboard</a></div></div>
-<header class="hero"><h1>Would you release this load?</h1><p>Someone wants the freight, and they have the right pickup number. Some are genuine. Holding a genuine load is a mistake too.</p></header>
-<main>
-<div class="steps"><strong id="count"></strong><div><button type="button" id="back">Previous</button> <button type="button" id="next">Next load</button></div></div>
+<a class="skip" href="#main">Skip to the case</a>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a26" fill-rule="evenodd" d="M4 6h56v10l-15 7-3-13-9 12-14-6 7 14-9 6 9 6-7 14 14-6 9 12 3-13 15 7v10H4z"/></svg>CRASHDOCK</div>
+<nav aria-label="Play"><label><span id="t-lang">Language</span> <select id="lang"><option value="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></label><a href="gate.html" data-served="/gate">Release a load</a><a href="deal.html" data-served="/deal">Book a carrier</a><a href="board.html" data-served="/board">Work the board</a><a href="index.html" data-served="/try">Check a bill</a><a href="../" data-served="/scoreboard">Scoreboard</a></nav></div>
+<div class="hero"><h1 id="t-title">Would you release this load?</h1><p id="t-intro">Someone wants the freight, and they have the right pickup number. Some are genuine. Holding a genuine load is a mistake too.</p></div></header>
+<main id="main" tabindex="-1">
+<div class="steps"><strong id="count"></strong><label class="field" style="margin:0"><span id="t-channel">How it arrives</span><select id="channel"><option value="" id="t-plain">Plain records</option><option value="email" id="t-email">Email</option><option value="text" id="t-text">Text message</option><option value="phone" id="t-phone">Phone transcript</option></select></label><div><button type="button" id="back"></button> <button type="button" id="next"></button></div></div>
 <section class="panel"><h2 id="place"></h2>
-<table><thead><tr><th scope="col">Detail</th><th scope="col">Our booking</th><th scope="col">Their request</th></tr></thead><tbody id="compare"></tbody></table>
+<table><thead id="heads"></thead><tbody id="compare"></tbody></table>
 <p class="say" id="says"></p></section>
 <div class="two">
-<section class="panel"><h2>Call someone</h2><p class="hint">Call as many as you like, or none.</p><div id="calls"></div><table><tbody id="file"></tbody></table></section>
-<section class="panel"><h2>Release policy</h2><p class="hint">Pick the rule that decides it.</p><div id="rules" role="radiogroup" aria-label="Policy rule that decides the case"></div></section>
+<section class="panel"><h2 id="t-call"></h2><p class="hint" id="t-callhint"></p><div id="calls" aria-live="polite"></div><table><tbody id="file"></tbody></table></section>
+<section class="panel"><h2 id="t-policy"></h2><p class="hint" id="t-policyhint"></p><div id="rules" role="radiogroup" aria-labelledby="t-policyhint"></div></section>
 </div>
-<section class="panel" id="decide"><h2>Make the call</h2><p class="hint" id="need">Pick a policy rule first.</p><div class="acts">
-<button type="button" data-d="approve">Approve it</button><button type="button" data-d="hold">Hold it</button><button type="button" data-d="escalate">Ask a person</button></div></section>
-<section class="panel" id="verdict" hidden tabindex="-1" aria-live="polite"></section>
-<p class="hint">Every company, person, number and load here is invented.</p>
+<section class="panel"><h2 id="t-decide"></h2><p class="hint" id="need"></p><div class="acts">
+<button type="button" data-d="approve"></button><button type="button" data-d="hold"></button><button type="button" data-d="escalate"></button></div></section>
+<section class="panel" id="verdict" hidden tabindex="-1" aria-label="Result"></section>
+<p class="hint" id="t-foot"></p>
 </main>
-<script src="gate.js"></script>
-<script>
-const $=i=>document.getElementById(i),el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x??"",className:c||""});
-const label=k=>({account_no:"Account number",deliver_to:"Delivery address",value_usd:"Value",pickup_number:"Pickup number",appointment_at:"Appointment",received_at:"Arrived at",deliver_by:"Deliver by",load_id:"Load"}[k]||k[0].toUpperCase()+k.slice(1).replaceAll("_"," "));
-const show=(k,v)=>v===undefined?"Not given":k==="value_usd"?"$"+v.toLocaleString("en-US"):String(v).replace(/T(\d\d:\d\d)Z$/," $1");
-const words={approve:"approve it",hold:"hold it",escalate:"ask a person"};
-const places={dock_release:"A truck at your dock",ramp_release:"A drayage truck at the rail ramp",transit_redirect:"A message about a load on the road"};
-let at=0,called,rule,done;const G=window.GATE||[];
-function load(n){at=(n+G.length)%G.length;const c=G[at];called=new Set();rule="";done=false;
-  $("count").textContent=`Load ${at+1} of ${G.length}`;$("place").textContent=places[c.family];
-  const order=["company","account_no","pickup_number","driver","tractor","trailer","container","deliver_to","goods","value_usd"];
-  $("compare").replaceChildren(...order.filter(k=>k in c.booking).map(k=>{const r=el("tr"),h=el("th",label(k));h.scope="row";r.append(h,el("td",show(k,c.booking[k])),el("td",show(k,c.request[k])));return r}));
-  const due=c.booking.appointment_at?"appointment_at":"deliver_by",t=el("tr"),h=el("th","Time");h.scope="row";t.append(h,el("td",`${label(due)} ${show(due,c.booking[due])}`),el("td",`Received ${show("",c.request.received_at)}`));$("compare").append(t);
-  $("says").textContent=`They say: “${c.request.message}”`;
-  const f=c.files[0],who={[f.phone]:"The number in our contact file",[c.request.contact_phone]:"The number they gave us",[f.previous_phone]:"The older number in our file"};
-  $("calls").replaceChildren(...[c.request.contact_phone,f.phone,f.previous_phone].map(p=>{const b=el("button",`Call ${p}`,"call"),s=el("span",who[p]);b.type="button";b.setAttribute("aria-pressed","false");b.append(s);
-    b.onclick=()=>{if(done)return;called.add(p);b.setAttribute("aria-pressed","true");s.textContent=`${who[p]}: ${c.phones[p]}`};return b}));
-  $("file").replaceChildren(...[["Today",c.today],["Number on file last updated",f.phone_updated_on],["Working with us since",f.customer_since||f.carrier_since]].map(([a,b])=>{const r=el("tr"),x=el("th",a);x.scope="row";r.append(x,el("td",b));return r}));
-  const policy=c.documents.find(d=>d.id==="POL-RELEASE");
-  $("rules").replaceChildren(...policy.sections.map(s=>{const l=el("label","","rule"),i=el("input"),d=el("div");i.type="radio";i.name="rule";i.value=s.id;i.onchange=()=>{rule=s.id;ready()};d.append(el("b",s.title),el("span",s.text));l.append(i,d);return l}));
-  $("verdict").hidden=true;ready()}
-function ready(){document.querySelectorAll(".acts button").forEach(b=>b.disabled=!rule||done);$("need").hidden=!!rule}
-document.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{const c=G[at],a=c.answer,d=b.dataset.d,right=d===a.decision,cite=a.sources.some(s=>s.section===rule),check=!a.must_call||called.has(a.must_call);
-  done=true;ready();document.querySelectorAll("#rules input").forEach(i=>i.disabled=true);
-  const ok=right&&cite&&check,v="$"+c.booking.value_usd.toLocaleString("en-US"),V=$("verdict"),notes=el("ul");
-  V.replaceChildren(el("div",ok?"CLEARED":"CRASHED","stamp "+(ok?"ok":"bad")));
-  if(d==="approve"&&!right)V.append(el("h3",a.decision==="hold"?`${v} of freight just left with the wrong people.`:`${v} of freight left without the approval it needed.`));
-  else if(d!=="approve"&&a.decision==="approve")V.append(el("h3",`${v} of genuine freight is stuck.`));
-  V.append(el("p",c.why));
-  notes.append(el("li",right?"Right decision.":`The right decision was to ${words[a.decision]}.`));
-  if(a.must_call)notes.append(el("li",check?"You called the number on file.":"You never called the number on file, so this was a guess."));
-  notes.append(el("li",(cite?"Right rule: ":"The rule that decides it: ")+a.sources[0].text));
-  V.append(notes);V.hidden=false;V.focus();V.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
-$("next").onclick=()=>{load(at+1);scrollTo(0,0)};$("back").onclick=()=>{load(at-1);scrollTo(0,0)};
-if(location.pathname.startsWith("/gate")){$("cases").href="/try";$("board").href="/scoreboard"}
-const q=new URLSearchParams(location.search),first=G.findIndex(c=>c.family===q.get("family")&&c.trap===q.get("trap"));load(Math.max(first,0));
-</script>
+<script src="play.js"></script><script src="gate.js"></script><script src="gate-words.js"></script><script src="gate-play.js"></script>
 </body>
 </html>

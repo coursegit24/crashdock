@@ -1,6 +1,6 @@
 """MCP server, so any MCP agent can take the test.
 
-BENCH_PACK is money (default), operations, arrivals, release or surcharges.
+BENCH_PACK is money (default), operations, arrivals, release, surcharges, brokerage or exceptions.
 Local:  BENCH_SEED, BENCH_MODES and BENCH_OUT (where to write the scorecard).
 Hosted: BENCH_URL and BENCH_KEY. Set BENCH_SUITE=private for unseen cases.
 """

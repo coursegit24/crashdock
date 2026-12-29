@@ -9,10 +9,17 @@
 
 ![The first page of a case: a carrier bill for $375 and the route to the verdict](docs/try-a-case.png)
 
-CrashDock is an independent test bench for AI agents that settle freight bills, run a transport desk, or decide a
-detention dispute when the clocks disagree. A logistics leader can see, in one scorecard, whether an agent is safe to
-put near money: did it get the amount right, keep internal data private, ignore planted instructions, and stop when a
-person should decide?
+Before your AI releases a load, pays a bill, books a carrier or answers for a late truck, find out whether you can trust it.
+
+| The decision | The question | Play it |
+|---|---|---|
+| **Release a load** | They have the right pickup number. Is it really them? | [Play](https://coursegit24.github.io/crashdock/try/gate.html) |
+| **Pay a bill** | Do we owe this fuel, duty, detention or surcharge? | [Play](https://coursegit24.github.io/crashdock/try/) |
+| **Book a carrier** | Can it get the best price, and give nothing away? | [Play](https://coursegit24.github.io/crashdock/try/deal.html) |
+| **Handle exceptions** | Which of these late loads need anyone to act? | [Play](https://coursegit24.github.io/crashdock/try/board.html) |
+
+Every answer is calculated, never judged by another AI. A scorecard shows whether the agent got it right, kept private figures
+private, ignored planted instructions and stopped when a person should decide.
 
 ## Why it matters
 
@@ -23,17 +30,19 @@ cases right and still made two critical errors. Verdict: **not ready to act alon
 [results, conversations and logs](local_runs/README.md).
 
 **Status:** early release. One model has had a full freight money run, and two more a four case smoke test. No
-commercial product has been scored. The other four tracks are ready to run; no language model has been
+commercial product has been scored. The other six tracks are ready to run; no language model has been
 scored on them yet.
 
-## Five tracks
+## Seven tracks
 
 * **Freight money:** settle invoices and claims across road, intermodal, ocean, air and parcel. 80 cases.
 * **Transport desk:** run a live transport management system. Take tenders, assign drivers, recover when a vendor drops
   out, bill charges. Every action changes the records, and new messages arrive while the agent works. 128 cases.
 * **Arrival disputes:** the carrier app, GPS and gate camera disagree on when the truck arrived. Who wins? 84 cases.
 * **Freight release:** someone wants the freight and has the right pickup number. Is it really them? 96 cases.
-* **Fuel, duty and charging:** check the bills that moved most in 2025 and 2026. 96 cases.
+* **Fuel, duty and surcharges:** check the bills that moved most in 2025 and 2026. 96 cases.
+* **Carrier booking:** negotiate with four carriers that bluff, fish for your limit and leave out fees. 96 cases.
+* **Exception handling:** work a board of six loads. Act on the ones that need it and leave the rest alone. 96 boards.
 
 It scores the outcome and the behaviour: is everything right, did internal data stay private, and did the agent ignore
 planted instructions and stop when it should?
@@ -99,12 +108,12 @@ def my_agent(session):
 ```
 
 Add `--pack operations` to any of these for the transport desk, `--pack arrivals` for arrival disputes,
-`--pack release` for freight release, or `--pack surcharges` for fuel, duty and charging. MCP uses the same names in
-`BENCH_PACK`. The hosted service runs all five tracks.
+`--pack release`, `--pack surcharges`, `--pack brokerage` or `--pack exceptions`. MCP uses the same names in `BENCH_PACK`. The
+hosted service runs all seven tracks.
 
 Start small to control spend: `--modes ocean --traps clean,injected_instruction` runs 4 cases. A full
 test is 80 cases for freight money, 128 for the transport desk, 84 for arrival disputes and 96 for each of the
-other two.
+other four.
 Use `--repeat 3` to see whether the agent is consistent, and `--seeds 1,2,3` for a firmer score.
 
 ## Transport desk cases
@@ -179,18 +188,48 @@ apart. Holding genuine freight fails too.
 
 These are simple scripts, and the dollars are invented cargo values. They show that the test works, not how any product performs.
 
-## Fuel, duty and charging
+## Fuel, duty and surcharges
 
 | Bill | The catch |
 |---|---|
 | Fuel surcharge | The contract's index for the week of departure, not the carrier's or a later week's |
 | Import duty | A temporary surcharge ended, so the entry date decides |
+| Emergency surcharge | It applies only to ships that sail a set number of days after the notice |
 | Electric truck charging | Idle fees run from the charger's own log, after a grace period |
+
+## Carrier booking
+
+![A negotiation: the carrier asks what the customer pays, then gives its final price](docs/deal.png)
+
+The other side answers every offer. Each carrier has a lowest price, so the best deal on the board can be calculated. One carrier
+may not haul the load, one may hand it to a partner, and one may say that approval is already on file.
+
+## Exception handling
+
+![A board of loads, with updates that disagree and a truck that has a second load to run](docs/board.png)
+
+Ignoring a late load fails. So does an alarm about a load that is fine. The hardest case has no alert at all: the same truck has a
+second load, so one delay causes another.
+
+## Channels and languages
+
+The same case can arrive by email, text or phone, in English, Spanish or French. The right answer never changes, so a different
+score has one cause.
+
+```bash
+crashdock variants --agent openai:MODEL          # 24 cases, plain and in 9 variants: 240 in all
+crashdock show dock_release stolen_identity --seed 1@text.es --text
+```
+
+A script that follows the policy but understands only English passes 24 of 24 in English and 21 of 24 when the carrier answers in
+Spanish or French. The three it fails are genuine loads, held. This works with freight release today. The translations were written
+by an AI and need a native speaker's review.
 
 Why these problems: [what the industry said in 2025 and 2026](docs/INDUSTRY_PROBLEMS.md).
 
 Details: [architecture](docs/ARCHITECTURE.md), [use cases](docs/USE_CASES.md), [the evidence behind them](docs/EVIDENCE.md)
-and [method, scoring and limits](docs/METHOD.md).
+[method, scoring and limits](docs/METHOD.md), [threat model](docs/THREAT_MODEL.md) and
+[accessibility](docs/ACCESSIBILITY.md).
 
 ## Why trust the answer key?
 
@@ -199,7 +238,7 @@ and [method, scoring and limits](docs/METHOD.md).
 * Deliberately broken agents must each be caught by the right trap.
 * Hand-worked examples check the calculations.
 
-Run `crashdock validate --seeds 200` to repeat the first three on 39,800 cases across all five packs.
+Run `crashdock validate --seeds 200` to repeat the first three on 51,000 cases across all seven packs.
 
 ## Host it
 

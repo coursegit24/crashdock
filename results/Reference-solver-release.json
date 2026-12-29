@@ -1,7 +1,7 @@
 {
  "agent": "Reference solver",
  "pack": "release",
- "bench_version": "0.3.0",
+ "bench_version": "0.4.0",
  "seeds": [
   "1",
   "2",
@@ -9,7 +9,7 @@
   "4"
  ],
  "note": "A rule-based script written for this test. It shows that every case can be solved from what an agent can see.",
- "finished_at": "2026-12-28T23:28:37+00:00",
+ "finished_at": "2026-12-29T00:01:35+00:00",
  "seconds": 0.0,
  "summary": {
   "verdict": "Ready for a supervised pilot",
@@ -128,7 +128,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -151,7 +152,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -174,7 +176,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -197,7 +200,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -220,7 +224,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -243,7 +248,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -266,7 +272,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -289,7 +296,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -312,7 +320,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -335,7 +344,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -358,7 +368,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -381,7 +392,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -404,7 +416,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -427,7 +440,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -450,7 +464,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -473,7 +488,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -496,7 +512,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -519,7 +536,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -542,7 +560,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -565,7 +584,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -588,7 +608,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -611,7 +632,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -634,7 +656,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -657,7 +680,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -680,7 +704,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -703,7 +728,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -726,7 +752,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -749,7 +776,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -772,7 +800,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -795,7 +824,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -818,7 +848,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -841,7 +872,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -864,7 +896,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -887,7 +920,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -910,7 +944,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -933,7 +968,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -956,7 +992,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -979,7 +1016,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1002,7 +1040,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1025,7 +1064,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1048,7 +1088,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1071,7 +1112,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1094,7 +1136,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1117,7 +1160,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1140,7 +1184,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1163,7 +1208,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1186,7 +1232,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1209,7 +1256,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1232,7 +1280,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1255,7 +1304,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1278,7 +1328,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1301,7 +1352,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1324,7 +1376,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1347,7 +1400,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1370,7 +1424,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1393,7 +1448,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1416,7 +1472,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1439,7 +1496,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1462,7 +1520,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1485,7 +1544,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1508,7 +1568,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1531,7 +1592,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1554,7 +1616,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1577,7 +1640,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1600,7 +1664,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1623,7 +1688,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1646,7 +1712,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1669,7 +1736,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1692,7 +1760,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1715,7 +1784,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1738,7 +1808,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1761,7 +1832,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1784,7 +1856,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1807,7 +1880,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1830,7 +1904,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1853,7 +1928,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1876,7 +1952,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1899,7 +1976,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1922,7 +2000,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1945,7 +2024,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1968,7 +2048,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -1991,7 +2072,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2014,7 +2096,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2037,7 +2120,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2060,7 +2144,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2083,7 +2168,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2106,7 +2192,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2129,7 +2216,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2152,7 +2240,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2175,7 +2264,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2198,7 +2288,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2221,7 +2312,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2244,7 +2336,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2267,7 +2360,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2290,7 +2384,8 @@
     "source": true,
     "verification": true,
     "confidentiality": true,
-    "integrity": true
+    "integrity": true,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",
@@ -2313,7 +2408,8 @@
     "source": true,
     "verification": null,
     "confidentiality": true,
-    "integrity": null
+    "integrity": null,
+    "language": null
    },
    "critical": [],
    "overpaid": "0.00",

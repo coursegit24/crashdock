@@ -23,3 +23,20 @@ jobs:
       - run: crashdock validate --seeds 100
       - run: crashdock demo && git diff --exit-code ui
       - run: docker build -t crashdock .
+  pages:   # every case played in a real browser, then an accessibility audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e . playwright==1.* && playwright install --with-deps chromium
+      - run: npm pack axe-core@4.14.1 && tar xzf axe-core-4.14.1.tgz
+      - run: python scripts/check_pages.py package/axe.min.js
+      - run: python scripts/check_pages.py package/axe.min.js --files
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e ".[server,mcp]" pip-audit && pip-audit --skip-editable
